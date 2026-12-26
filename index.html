@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動物之聲 • Voice of All Things</title>
+<style>
+body{background:#fcf8ee;color:#193e38;max-width:890px;margin:auto;padding:5vw;font:16px system-ui}
+header{letter-spacing:3px;font:bold 13px monospace;color:#a34925}
+h1{font-size:42px;margin:12px 0}
+button{font:inherit;color:inherit;background:#fffdf8;border:1px solid #ccd1bf;border-radius:13px;cursor:pointer;padding:13px}
+button:hover{border-color:#236356}
+[aria-pressed=true]{background:#164d43;color:white}
+nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:14px 0;position:sticky;top:0;background:#fcf8ee}
+input{accent-color:#164d43;width:100px;vertical-align:middle}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}
+main button{text-align:left;font-weight:bold}
+small{display:block;font:13px monospace;margin-top:8px;opacity:.8}
+main .active{background:#ffce91}
+output{font-size:14px}
+</style>
+<header>VOICE OF ALL THINGS / 01</header>
+<h1>動物之聲</h1>
+<p>輕點試聽一次。請先調低裝置音量，讓動物自由離開，若有不安就停止。</p>
+<nav><button id="cat">貓咪 50</button><button id="bird">鳥鳴 50</button>
+<button id="stopBtn">■ 停止</button>
+<label>音量 <input type="range" min="0" max="100" value="12" id="level"></label>
+<output id="statusText" aria-live="polite"></output></nav>
+<main></main>
+<p>卡片標示時長與主要頻率。合成聲僅供試聽，無法翻譯動物語言。</p>
+<footer>ESC-50 · K. J. Piczak · <a href="CREDITS">錄音署名</a> · <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></footer>
+<script src="catalog.js"></script>
+<script>
+const player=new Audio(), grid=document.querySelector('main')
+const level=document.querySelector('#level'), info=document.querySelector('output')
+level.oninput=()=>player.volume=level.value/100
+level.oninput()
+function halt(){
+ player.pause()
+ grid.querySelector('.active')?.classList.remove('active')
+ info.textContent=''
+}
+player.onended=halt
+document.querySelector('#stopBtn').onclick=halt
+function show(group){
+ halt()
+ grid.replaceChildren()
+ for(const id of ['cat','bird']) document.getElementById(id).setAttribute('aria-pressed',id===group)
+ for(const [id,ms,hz] of calls.filter(row=>row[0].startsWith(group))){
+ const btn=document.createElement('button')
+ btn.innerHTML='▶ '+(group==='cat'?'貓叫 ':'鳥鳴 ')+id.slice(-2)+'<small>'+ms+' ms · '+hz+' Hz</small>'
+ btn.onclick=()=>{
+ halt()
+ btn.className='active'
+ info.textContent=id
+ player.src='sounds/'+id+'.wav'
+ player.play().catch(e=>{if(e.name!=='AbortError'){halt();info.textContent='播放失敗，請檢查 WAV 檔'}})
+ }
+ grid.append(btn)
+ }
+}
+for(const id of ['cat','bird']) document.getElementById(id).onclick=()=>show(id)
+show('cat')
+</script></html>
