@@ -1,0 +1,59 @@
+"""Local web UI regression tests. Requires playwright and Chromium."""
+import shutil
+from threading import Thread
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from playwright.sync_api import sync_playwright
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright() as p:
+    Thread(target=server.serve_forever, daemon=True).start()
+    browser = p.chromium.launch(executable_path=shutil.which('chromium'))
+    page = browser.new_page(viewport=dict(width=375,height=800))
+    page.set_default_timeout(5000)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(f'http://127.0.0.1:{server.server_port}/')
+    for group in ('cat','bird'):
+        page.click('#'+group)
+        assert page.locator('main button').count()==50
+        page.locator('main button').first.click()
+        page.wait_for_function('current?.source?.buffer?.duration>0')
+        page.keyboard.press('Escape')
+        assert page.evaluate('!current && document.body.scrollWidth<=innerWidth')
+        page.fill('#query','37')
+        assert page.locator('main button').count()==1
+        page.fill('#query','')
+    # Hold one pending response while switching and another during stop.
+    page.evaluate('''()=>{
+      const original=window.fetch
+      window.fetch=(url)=>url.endsWith('01.wav')
+        ? new Promise(resolve=>{window.unblock=()=>resolve(original(url))})
+        : original(url)
+      window.started=[]
+      const start=AudioBufferSourceNode.prototype.start
+      AudioBufferSourceNode.prototype.start=function(...args){
+        window.started.push(current.id)
+        return start.apply(this,args)
+      }
+    }''')
+    buttons=page.locator('main button')
+    buttons.first.click()
+    page.wait_for_function('!!window.unblock')
+    buttons.nth(1).click()
+    page.wait_for_function('current?.id==="bird02"')
+    page.evaluate('()=>{unblock();window.unblock=null}')
+    buttons.first.click()
+    page.wait_for_function('!!window.unblock')
+    page.click('#stopBtn')
+    page.evaluate('()=>unblock()')
+    page.wait_for_timeout(350)
+    assert page.evaluate('!current && started.join()==="bird02"')
+    assert not errors, errors
+    browser.close()
+    server.shutdown()
+    print('PASS: mobile, search, both groups, Escape and delayed audio cancellation')

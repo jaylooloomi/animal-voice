@@ -37,12 +37,13 @@ cmake --build build --config Release --parallel 3
 
 ## 測試與更新
 
-於根目錄執行。Python 測試需要 numpy、scipy，宿主測試另需 pedalboard。Windows 可將建置目錄的 voice.exe 複製到根目錄。壓力測試為離線逐區塊計時，執行時間通常短於實際音訊時長。
+於根目錄執行。Python 測試需要 numpy、scipy，宿主測試另需 pedalboard，網頁測試需 playwright 與 Chromium。Windows 可將建置目錄的 voice.exe 複製到根目錄。壓力測試為離線逐區塊計時，執行時間通常短於實際音訊時長。
 
 ~~~sh
 make
 python3 benchmark.py
 python3 test_studio.py
+python3 test_web.py
 python3 test_plugin.py "build/AnimalStudio_artefacts/Release/VST3/Animal Studio.vst3"
 build/stress 1800
 ~~~
