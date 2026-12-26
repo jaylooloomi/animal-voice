@@ -1,11 +1,18 @@
 #include "engine.h"
+#ifdef PROCEDURAL_ONLY
+#include "procedural.h"
+#endif
 #include <chrono>
 #include <fstream>
 #include <iostream>
 using namespace animal;
 int main(int argc, char **argv) {
+#ifdef PROCEDURAL_ONLY
+  auto bank = proceduralBank();
+#else
   std::ifstream data("voices.txt"), detail("detail.txt");
   auto bank = load(data, &detail);
+#endif
   using Clock = std::chrono::steady_clock;
   std::array<Voice, 4> voices;
   const int sr = 48000, block = 128;

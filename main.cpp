@@ -1,4 +1,7 @@
 #include "engine.h"
+#ifdef PROCEDURAL_ONLY
+#include "procedural.h"
+#endif
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
@@ -56,6 +59,9 @@ void wav(const string &path, const vector<double> &audio, int sr, int bits,
 }
 int main(int argc, char **argv) try {
   string choice = argc > 1 ? argv[1] : "list", dir = "sounds", prefix = "";
+#ifdef PROCEDURAL_ONLY
+  dir = "exports";
+#endif
   Params p;
   int sr = rate, bits = 16, copies = 1;
   bool match = false;
@@ -114,13 +120,18 @@ int main(int argc, char **argv) try {
     throw runtime_error("use 16/24 bits and 44100/48000 Hz");
   if (copies > 1 && !p.variation && !p.breath)
     p.variation = .4;
+#ifdef PROCEDURAL_ONLY
+  auto bank = proceduralBank();
+#else
   ifstream in("voices.txt"), detail("detail.txt");
   if (!in)
     throw runtime_error("missing voices.txt");
   if (p.breath && !detail)
     throw runtime_error("missing detail.txt");
+  auto bank = load(in, p.breath ? &detail : nullptr);
+#endif
   int total = 0;
-  for (auto &m : load(in, p.breath ? &detail : nullptr)) {
+  for (auto &m : bank) {
     if (choice != "all" && choice != "list" && choice != m.id)
       continue;
     total++;
@@ -140,7 +151,7 @@ int main(int argc, char **argv) try {
     }
   }
   if (!total)
-    throw runtime_error("usage: voice [list|all|cat01..cat50|bird01..bird50] "
+    throw runtime_error("usage: [list|all|preset-id] "
                         "[pitch] [options]");
 } catch (const exception &e) {
   cerr << e.what() << '\n';

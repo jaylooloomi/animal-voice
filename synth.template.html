@@ -1,0 +1,177 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animal Synth · 動物之聲</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f4f3ed;color:#182e2c;margin:0 auto;max-width:1080px;padding:30px 4vw;font:16px system-ui,sans-serif}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);letter-spacing:-1px;margin:.25em 0 .5em}header,nav,.line,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header,.line{justify-content:space-between}
+strong,small,output{font:600 13px monospace;letter-spacing:.05em}
+strong{color:#1a6953}small{color:#506864}button,select{color:inherit;background:#fffefa;font:inherit;padding:10px 14px;border:1px solid #c6d0c8;border-radius:10px;cursor:pointer}
+button:hover{border-color:#216e5c}button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],#play{background:#155b4b;color:#fff;border-color:#155b4b}
+#stop{color:#92351b}main{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin:18px 0}
+article,aside{border-radius:20px;padding:20px;border:1px solid #d5d9d0;background:#fffefa;min-width:0}
+figure{padding:18px;background:#102f2c;color:#e4fbdf;margin:0 0 20px;border-radius:14px}
+canvas{display:block;width:100%;height:170px;margin:8px 0}
+#duration{color:#a9d6c0}#buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0 20px}
+#buttons button{padding:9px 0}
+label{display:block;margin-bottom:15px}input[type=range]{width:100%;accent-color:#167762;cursor:pointer;margin:9px 0 0}output{color:#14634f}
+select{width:100%;margin:8px 0 14px}.tools{margin-top:10px}p{font-size:14px;color:#435954;line-height:1.6}
+#notice{color:#92351b}#volume{width:90px;margin:0}
+@media(max-width:750px){main{grid-template-columns:1fr}body{padding:18px 4vw}article,aside{padding:14px}canvas{height:105px}nav{position:sticky;top:0;background:#f4f3ed;padding:8px 0;z-index:1}button{padding:9px 11px}}
+</style>
+<header><strong>VOICE OF ALL THINGS</strong><small>48 kHz · 24 BIT</small></header>
+<h1>Animal Synth <span lang="zh-Hant">動物之聲</span></h1>
+<nav><button id="play" disabled>▶ 試聽</button><button id="stop">■ 停止</button>
+<label class="tools" style="margin:0">音量 <input type="range" id="volume" value="10" min="0" max="100"></label>
+<button id="export" disabled>匯出 WAV</button></nav>
+<p id="notice" role="status">正在載入合成器…</p>
+<main><article>
+<figure><div class="line"><span id="title">音訊波形</span><small id="duration"></small></div>
+<canvas width="1000" height="320" aria-label="合成音訊波形"></canvas>
+<div class="line"><span id="code"></span><span id="status" aria-live="polite">待機</span></div></figure>
+<div class="tools"><button id="cat">貓咪</button><button id="bird">鳥鳴</button></div>
+<label>音型<select id="call"></select></label>
+<div>變體</div><div id="buttons"></div>
+<div class="tools"><button id="compare">切換至 B</button><button id="undo">復原</button><button id="reset">重設參數</button></div>
+</article><aside>
+<div id="knobs"></div>
+<div class="tools"><button id="save">儲存設定</button><button id="open">載入設定</button><input hidden type="file" accept=".json" id="file"></div>
+</aside></main>
+<p>這是程序合成音型，無法判讀動物語意。請先用耳機試聽，讓動物自由離開。按 Esc 停止。監聽音量不影響匯出。</p>
+<script>
+const $=id=>document.getElementById(id)
+const names=['拱形喵聲','上揚喵聲','下滑喵聲','兩聲短喵','低聲呢喃','顫音','高音短叫','長音','呼嚕','沙啞低鳴','上滑音','下滑音','哨音','連續短鈴','轉音','咕咕聲','碎鳴','回勾音','振翅顫音','粗鳴']
+const specs=[['音高',.65,1.5,.01,1],['時長',.5,2,.01,1],['音色包絡',.7,1.4,.01,1],['氣息',0,1,.01,.17],['音高微動',0,1,.01,.1],['隨機種子',1,99999,1,42]]
+const defaults=()=>specs.map(s=>s[4])
+let params=[2,...defaults()],other=params.slice(),side='A',historyStack=[],context,playing,token=0,engine,audio,redraw
+function remember(){historyStack.push(params.slice());if(historyStack.length>50)historyStack.shift()}
+function stop(){
+ token++
+ if(playing){
+  const {node,source}=playing,t=context.currentTime
+  node.gain.cancelScheduledValues(t)
+  node.gain.setTargetAtTime(0,t,.001)
+  source.stop(t+.008)
+  playing=null
+ }
+ $('status').textContent='待機'
+}
+function refresh(){
+ stop()
+ const id=params[0],bird=id>=50,which=Math.floor(id/5)
+ $('cat').setAttribute('aria-pressed',!bird)
+ $('bird').setAttribute('aria-pressed',bird)
+ $('call').replaceChildren(...names.map((n,i)=>new Option(n,i)).slice(bird?10:0,bird?20:10))
+ $('call').value=which
+ ;[...$('buttons').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===id%5))
+ $('undo').disabled=!historyStack.length
+ $('compare').textContent=side==='A'?'切換至 B':'切換至 A'
+ $('title').textContent=side+'  /  '+names[which]
+ $('code').textContent=(bird?'avian':'feline')+String(id%50+1).padStart(2,'0')
+ specs.forEach((s,i)=>{$('p'+i).value=params[i+1];$('o'+i).textContent=params[i+1].toFixed(i===5?0:2)})
+ audio=null
+ cancelAnimationFrame(redraw)
+ if(engine)redraw=requestAnimationFrame(render)
+}
+function render(){
+ if(audio)return audio
+ const size=engine.generate(...params)
+ if(!size)throw Error('Invalid settings')
+ audio=new Float32Array(engine.memory.buffer,engine.buffer(),size).slice()
+ $('duration').textContent=(size/48000).toFixed(3)+' s'
+ const g=document.querySelector('canvas').getContext('2d')
+ g.clearRect(0,0,1000,320)
+ g.fillStyle='#2c5048'
+ for(let x=0;x<1000;x+=100)g.fillRect(x,0,1,320)
+ g.fillStyle='#a6efb1'
+ let peak=0
+ for(const y of audio)peak=Math.max(peak,Math.abs(y))
+ for(let i=0;i<500;i++){
+  let lo=0,hi=0
+  for(let j=Math.floor(i*size/500);j<(i+1)*size/500;j++){lo=Math.min(lo,audio[j]);hi=Math.max(hi,audio[j])}
+  g.fillRect(i*2,160-145*hi/peak,1.7,1+145*(hi-lo)/peak)
+ }
+ return audio
+}
+function select(id){remember();params[0]=id;refresh()}
+$('cat').onclick=()=>select(params[0]%50)
+$('bird').onclick=()=>select(50+params[0]%50)
+$('call').onchange=e=>select(5*Number(e.target.value)+params[0]%5)
+for(let i=0;i<5;i++){
+ const b=document.createElement('button')
+ b.textContent=i+1;b.onclick=()=>select(params[0]-params[0]%5+i)
+ $('buttons').append(b)
+}
+specs.forEach(([name,min,max,step],i)=>{
+ const label=document.createElement('label')
+ label.innerHTML='<span class="line">'+name+'<output id="o'+i+'"></output></span><input id="p'+i+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'">'
+ $('knobs').append(label)
+ let pending=false
+ $('p'+i).oninput=e=>{if(!pending)remember();pending=true;params[i+1]=e.target.valueAsNumber;refresh()}
+ $('p'+i).onchange=()=>pending=false
+})
+$('compare').onclick=()=>{[params,other]=[other,params];side=side==='A'?'B':'A';historyStack=[];refresh()}
+$('undo').onclick=()=>{if(historyStack.length)params=historyStack.pop();refresh()}
+$('reset').onclick=()=>{remember();params=[params[0],...defaults()];refresh()}
+$('stop').onclick=stop
+document.onkeydown=e=>{if(e.key==='Escape')stop()}
+document.onvisibilitychange=()=>{if(document.hidden)stop()}
+$('volume').oninput=()=>playing?.node.gain.setTargetAtTime($('volume').value/100,context.currentTime,.005)
+$('play').onclick=async()=>{
+ stop()
+ const ticket=token
+ context??=new AudioContext({latencyHint:'interactive'})
+ await context.resume()
+ if(token!==ticket)return
+ const data=render(),buffer=context.createBuffer(1,data.length,48000)
+ buffer.copyToChannel(data,0)
+ const source=context.createBufferSource(),node=context.createGain()
+ source.buffer=buffer
+ node.gain.value=$('volume').value/100
+ source.connect(node).connect(context.destination)
+ source.onended=()=>{if(token===ticket){playing=null;$('status').textContent='待機'}}
+ playing={source,node}
+ source.start(context.currentTime+.009)
+ $('status').textContent='播放中'
+}
+function download(blob,ext){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob)
+ a.download=$('code').textContent+'-'+params[6]+ext
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$('save').onclick=()=>download(new Blob([JSON.stringify({format:'AnimalSynth1',params})],{type:'application/json'}),'.json')
+$('open').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value=''
+ if(!f)return
+ try{
+  if(f.size>4096)throw Error()
+  const data=JSON.parse(await f.text()),p=data.params
+  if(data.format!=='AnimalSynth1'||!Array.isArray(p)||p.length!==7||!Number.isInteger(p[0])||p[0]<0||p[0]>99||!Number.isInteger(p[6])||!specs.every((s,i)=>Number.isFinite(p[i+1])&&p[i+1]>=s[1]&&p[i+1]<=s[2]))throw Error()
+  remember();params=p;refresh()
+ }catch{$('status').textContent='設定檔無效'}
+}
+$('export').onclick=()=>{
+ const x=render(),bytes=x.length*3
+ const buf=new ArrayBuffer(44+bytes+(bytes%2)),d=new DataView(buf)
+ const ascii=(i,s)=>[...s].forEach((c,j)=>d.setUint8(i+j,c.charCodeAt(0)))
+ ascii(0,'RIFF');ascii(8,'WAVEfmt ');ascii(36,'data')
+ for(const [off,val] of [[4,buf.byteLength-8],[16,16],[24,48000],[28,144000],[40,bytes]])d.setUint32(off,val,true)
+ for(const [off,val] of [[20,1],[22,1],[32,3],[34,24]])d.setUint16(off,val,true)
+ x.forEach((v,i)=>{const s=Math.round(v*8388607);for(let j=0;j<3;j++)d.setUint8(44+i*3+j,s>>(j*8))})
+ download(new Blob([buf],{type:'audio/wav'}),'.wav')
+}
+refresh()
+const noFile=()=>8
+WebAssembly.instantiate(Uint8Array.from(atob('WASM_BASE64'),c=>c.charCodeAt(0)),{wasi_snapshot_preview1:{fd_close:noFile,fd_seek:noFile,fd_write:noFile}}).then(({instance})=>{
+ engine=instance.exports
+ engine._initialize()
+ if(engine.init()!==100)throw Error()
+ refresh();render()
+ $('play').disabled=$('export').disabled=false
+ $('notice').textContent='請先調低裝置音量，若動物表現不安就停止播放。'
+}).catch(()=>{$('notice').textContent='無法啟動，請使用支援 WebAssembly 的瀏覽器。'})
+</script></html>

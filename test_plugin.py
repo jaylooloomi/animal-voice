@@ -4,8 +4,9 @@ import sys
 import numpy as np
 
 synth = load_plugin(sys.argv[1])
+names = ('feline01', 'avian01') if '--procedural' in sys.argv else ('cat01','bird01')
 for rate in (44100, 48000):
-    for name in ('cat01', 'bird01'):
+    for name in names:
         synth.call = name
         synth.breath = .2
         synth.pitch = 1.1
@@ -32,3 +33,10 @@ restored.raw_state = saved
 actual = restored(events, duration=.5, sample_rate=48000, buffer_size=128)
 assert np.array_equal(expected, actual)
 print('Fresh instance: identical audio after state restore')
+
+if '--other' in sys.argv:
+    other = load_plugin(sys.argv[sys.argv.index('--other')+1])
+    other.pitch = .91
+    other.raw_state = saved
+    assert abs(float(other.pitch)-.91) < .002
+    print('Different bank state rejected')

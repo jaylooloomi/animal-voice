@@ -1,4 +1,10 @@
+#ifdef PROCEDURAL_ONLY
+#include "procedural.h"
+constexpr auto stateTag = "AnimalSynth";
+#else
 #include "BinaryData.h"
+constexpr auto stateTag = "AnimalStudio";
+#endif
 #include "engine.h"
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <sstream>
@@ -7,11 +13,15 @@ using namespace juce;
 class Instrument final : public AudioProcessor {
   using State = AudioProcessorValueTreeState;
   static std::vector<animal::Model> readBank() {
+#ifdef PROCEDURAL_ONLY
+    return animal::proceduralBank();
+#else
     std::istringstream data(
         std::string(BinaryData::voices_txt, BinaryData::voices_txtSize));
     std::istringstream detail(
         std::string(BinaryData::detail_txt, BinaryData::detail_txtSize));
     return animal::load(data, &detail);
+#endif
   }
   const std::vector<animal::Model> models = readBank();
   State::ParameterLayout layout() {
@@ -49,7 +59,7 @@ class Instrument final : public AudioProcessor {
 
 public:
   UndoManager undo;
-  State state{*this, &undo, "AnimalStudio", layout()};
+  State state{*this, &undo, stateTag, layout()};
 
 private:
   using Value = std::atomic<float> *;
@@ -141,13 +151,13 @@ public:
   }
   void setStateInformation(const void *bytes, int size) override {
     if (auto xml = getXmlFromBinary(bytes, size);
-        xml && xml->hasTagName("AnimalStudio") &&
+        xml && xml->hasTagName(stateTag) &&
         xml->getIntAttribute("schema", 1) == 1)
       state.replaceState(ValueTree::fromXml(*xml));
   }
   bool hasEditor() const override { return true; }
   AudioProcessorEditor *createEditor() override;
-  const String getName() const override { return "Animal Studio"; }
+  const String getName() const override { return JucePlugin_Name; }
   bool acceptsMidi() const override { return true; }
   bool producesMidi() const override { return false; }
   double getTailLengthSeconds() const override { return 5; }
@@ -165,7 +175,7 @@ class Panel final : public AudioProcessorEditor {
   ValueTree alternate;
   std::unique_ptr<FileChooser> chooser;
   void file(bool writing) {
-    chooser = std::make_unique<FileChooser>("Animal Studio preset", File{},
+    chooser = std::make_unique<FileChooser>(JucePlugin_Name " preset", File{},
                                             "*.animal");
     chooser->launchAsync(
         (writing ? FileBrowserComponent::saveMode |
@@ -185,7 +195,7 @@ class Panel final : public AudioProcessorEditor {
           } else if (f.getSize() < 1000000 && f.loadFileAsData(data)) {
             auto xml = AudioProcessor::getXmlFromBinary(data.getData(),
                                                         int(data.getSize()));
-            if (xml && xml->hasTagName("AnimalStudio") &&
+            if (xml && xml->hasTagName(stateTag) &&
                 xml->getIntAttribute("schema", 1) == 1) {
               synth.setStateInformation(data.getData(), int(data.getSize()));
               return;

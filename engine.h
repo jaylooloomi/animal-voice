@@ -25,6 +25,7 @@ struct Model {
   std::vector<Frame> frames;
   double gain = 1;
 };
+#ifndef PROCEDURAL_ONLY
 inline std::vector<Model> load(std::istream &in,
                                std::istream *detail = nullptr) {
   std::vector<Model> models;
@@ -67,6 +68,7 @@ inline std::vector<Model> load(std::istream &in,
     throw std::runtime_error("empty bank");
   return models;
 }
+#endif
 struct Params {
   double pitch = 1, stretch = 1, breath = 0, variation = 0, formant = 1;
   uint32_t seed = 1;
