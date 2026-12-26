@@ -1,5 +1,6 @@
 """Integration checks for the C++ engine. Run after make, from the repo root."""
 from pathlib import Path
+import sys
 import tempfile
 import subprocess
 import wave
@@ -7,7 +8,7 @@ import numpy as np
 from profile_calls import active_level
 from scipy.io import wavfile
 
-exe = Path('voice.exe' if Path('voice.exe').exists() else 'voice').resolve()
+exe = Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path('voice.exe' if Path('voice.exe').exists() else 'voice').resolve()
 
 
 def run(*args, cwd=None, ok=True):

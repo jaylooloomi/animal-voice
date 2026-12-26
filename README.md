@@ -1,5 +1,7 @@
 # 動物之聲 · Voice of All Things
 
+[自動測試與發布驗收](VALIDATION.md)
+
 **新增純程序合成器** · [離線網頁](synth.html) · [100 組預設、編譯及使用說明](SYNTH.md)
 
 Animal Synth 使用手寫音型與 C++ 振盪器，不讀取 ESC-50。下載後開啟 synth.html 即可調音、A/B 試聽及匯出 WAV。以下 Animal Studio 為原有的錄音重建版本。
