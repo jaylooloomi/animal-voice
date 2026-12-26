@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>匿名自然度聽測</title>
+<style>
+body{max-width:640px;margin:auto;padding:5vw;font:18px system-ui;background:#fcf8ee;color:#193e38}
+button,input,select{padding:10px;font:inherit;margin:5px;border:1px solid #ccd1bf;border-radius:10px}
+button{cursor:pointer;background:#164d43;color:white}
+input{width:85px}
+</style>
+<h1>叫聲自然度聽測</h1>
+<p>請在沒有動物的安靜環境戴耳機，先調低音量。每段按自然度從 0（非常人工）到 100（非常自然）評分。可重聽，Esc 停止。</p>
+<h2></h2><form><section></section><button>下一組</button></form>
+<script>
+const form=document.querySelector('form'),area=document.querySelector('section')
+const player=new Audio()
+player.volume=.2
+let trial=1,rows=['trial,item,score,issue']
+document.onkeydown=e=>{if(e.key==='Escape')player.pause()}
+function render(){
+ document.querySelector('h2').textContent=trial+' / 24'
+ area.replaceChildren()
+ for(const item of 'ABCD'){
+  const div=document.createElement('div')
+  div.innerHTML='<button type="button">▶ '+item+'</button><input type="number" required min="0" max="100" placeholder="分數" aria-label="'+item+' 分數"><select aria-label="'+item+' 主要問題"><option>無</option><option>金屬感</option><option>顫動</option><option>底噪</option><option>尾音突兀</option></select>'
+  div.firstChild.onclick=()=>{player.src=trial+item+'.wav';player.play()}
+  area.append(div)
+ }
+ if(trial===24)form.lastElementChild.textContent='下載評分'
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ player.pause()
+ for(const [i,div] of [...area.children].entries())rows.push([trial,'ABCD'[i],div.children[1].valueAsNumber,div.children[2].value].join(','))
+ if(++trial<=24)return render()
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}))
+ a.download='ratings.csv'
+ a.textContent='再次下載評分'
+ form.replaceChildren(a)
+ a.click()
+}
+render()
+</script></html>

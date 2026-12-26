@@ -1,68 +1,32 @@
-#include <algorithm>
-#include <cmath>
+#include "engine.h"
 #include <filesystem>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
-#include <vector>
+#include <sstream>
 using namespace std;
-constexpr int rate = 44100, hop = 220;
-constexpr double tau = 6.283185307179586;
-struct Peak {
-  double hz, amp, angle, phase;
-  bool used = false;
-};
-using Frame = vector<Peak>;
-
-// Integrate a linear frequency glide, distributing the wrapped phase
-// residual smoothly so both boundary frequencies are preserved.
-void glide(vector<double> &samples, Peak a, Peak &b, double pitch) {
-  double advance = tau * hop / rate;
-  double turn = advance * (a.hz + b.hz) * .5;
-  double residual = remainder(b.angle - a.angle - turn, tau);
-  if (!a.amp) {
-    a.phase = b.angle - turn * pitch;
-    residual = 0;
-  }
-  if (!b.amp)
-    residual = 0;
-  for (int j = 0; j < hop; j++) {
-    double u = double(j) / hop;
-    double phase = a.phase +
-                   pitch * advance * u * (a.hz + .5 * u * (b.hz - a.hz)) +
-                   residual * u * u * (3 - 2 * u);
-    samples[samples.size() - hop + j] +=
-        (a.amp + u * (b.amp - a.amp)) * cos(phase);
-  }
-  b.phase = remainder(a.phase + pitch * turn + residual, tau);
-}
-vector<double> synth(const vector<Frame> &frames, double pitch) {
-  vector<double> audio;
-  Frame prev;
-  for (auto next : frames) {
-    audio.resize(audio.size() + hop);
-    // Strongest partials get first choice. Fade unmatched tracks in/out.
-    for (auto &b : next) {
-      Peak *match = nullptr;
-      double limit = 65 + .035 * b.hz;
-      for (auto &a : prev)
-        if (!a.used && abs(a.hz - b.hz) < limit) {
-          match = &a;
-          limit = abs(a.hz - b.hz);
-        }
-      if (match)
-        match->used = true;
-      glide(audio, match ? *match : Peak{b.hz, 0, 0, 0}, b, pitch);
+using namespace animal;
+void wav(const string &path, const vector<double> &audio, int sr, int bits,
+         bool match) {
+  double peak = 0, energy = 0;
+  for (double s : audio)
+    peak = max(peak, abs(s));
+  if (!peak)
+    throw runtime_error("silent model");
+  size_t active = 0;
+  for (size_t i = 0; i < audio.size(); i += sr / 100) {
+    size_t end = min(audio.size(), i + sr / 100);
+    double sum = 0;
+    for (size_t j = i; j < end; j++)
+      sum += audio[j] * audio[j];
+    if (sum > (end - i) * peak * peak * .001) {
+      energy += sum;
+      active += end - i;
     }
-    for (auto a : prev)
-      if (!a.used) {
-        Peak silent{a.hz, 0, 0, 0};
-        glide(audio, a, silent, pitch);
-      }
-    prev = move(next);
   }
-  return audio;
-}
-void wav(const string &path, const vector<double> &audio) {
+  double gain = match && energy
+                    ? min(.8 / peak, .063095734 * sqrt(active / energy))
+                    : 12000. / 32768 / peak;
   ofstream f(path, ios::binary);
   f.exceptions(ios::failbit | ios::badbit);
   auto put = [&](unsigned v, int n = 2) {
@@ -71,67 +35,113 @@ void wav(const string &path, const vector<double> &audio) {
       v >>= 8;
     }
   };
-  unsigned bytes = audio.size() * 2;
+  unsigned width = bits / 8, bytes = audio.size() * width;
   f << "RIFF";
-  put(36 + bytes, 4);
+  put(36 + bytes + (bytes & 1), 4);
   f << "WAVEfmt ";
   put(16, 4);
   put(1);
   put(1);
-  put(rate, 4);
-  put(rate * 2, 4);
-  put(2);
-  put(16);
+  put(sr, 4);
+  put(sr * width, 4);
+  put(width);
+  put(bits);
   f << "data";
   put(bytes, 4);
-  double peak = 0;
   for (double s : audio)
-    peak = max(peak, abs(s));
-  if (!peak)
-    throw runtime_error("silent model");
-  for (double s : audio)
-    put(lround(s * 12000 / peak));
+    put(lround(s * gain * (1u << (bits - 1))), width);
+  if (bytes & 1)
+    f.put(0);
   f.close();
 }
 int main(int argc, char **argv) try {
-  string choice = argc > 1 ? argv[1] : "list";
-  double pitch = argc > 2 ? stod(argv[2]) : 1;
-  if (!(pitch >= .65 && pitch <= 1.5))
-    throw runtime_error("pitch range 0.65..1.5");
-  ifstream in("voices.txt");
+  string choice = argc > 1 ? argv[1] : "list", dir = "sounds", prefix = "";
+  Params p;
+  int sr = rate, bits = 16, copies = 1;
+  bool match = false;
+  auto number = [](string s, double lo, double hi) {
+    size_t n;
+    double x = stod(s, &n);
+    if (n != s.size() || !(x >= lo && x <= hi))
+      throw runtime_error("invalid value " + s);
+    return x;
+  };
+  for (int i = 2; i < argc; i++) {
+    string k = argv[i];
+    if (k == "--match") {
+      match = true;
+      continue;
+    }
+    if (i == 2 && k.find("--") != 0) {
+      p.pitch = number(k, .65, 1.5);
+      continue;
+    }
+    if (++i == argc)
+      throw runtime_error("missing value");
+    string v = argv[i];
+    auto integer = [&](int lo, int hi) {
+      double x = number(v, lo, hi);
+      if (x != floor(x))
+        throw runtime_error("expected integer");
+      return int(x);
+    };
+    if (k == "--rate")
+      sr = integer(44100, 48000);
+    else if (k == "--bits")
+      bits = integer(16, 24);
+    else if (k == "--seed")
+      p.seed = integer(1, 1000000000);
+    else if (k == "--stretch")
+      p.stretch = number(v, .5, 2);
+    else if (k == "--formant")
+      p.formant = number(v, .7, 1.4);
+    else if (k == "--variation")
+      p.variation = number(v, 0, 1);
+    else if (k == "--breath")
+      p.breath = number(v, 0, 1);
+    else if (k == "--copies")
+      copies = integer(1, 100);
+    else if (k == "--out")
+      dir = v;
+    else if (k == "--prefix" &&
+             v.find_first_not_of("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHI"
+                                 "JKLMNOPQRSTUVWXYZ_-") == string::npos)
+      prefix = v;
+    else
+      throw runtime_error("invalid option " + k);
+  }
+  if ((bits != 16 && bits != 24) || (sr != 44100 && sr != 48000))
+    throw runtime_error("use 16/24 bits and 44100/48000 Hz");
+  if (copies > 1 && !p.variation && !p.breath)
+    p.variation = .4;
+  ifstream in("voices.txt"), detail("detail.txt");
   if (!in)
     throw runtime_error("missing voices.txt");
-  string id, source;
-  int start, count, hz, total = 0;
-  while (in >> id >> source >> start >> count >> hz) {
-    if (count < 1 || count > 1000 ||
-        id.find_first_not_of("catbird0123456789") != string::npos)
-      throw runtime_error("invalid model");
-    vector<Frame> frames(count + 1);
-    for (int i = 0; i < count; i++) {
-      int n;
-      if (!(in >> n) || n < 0 || n > 18)
-        throw runtime_error("invalid frame");
-      for (int j = 0; j < n; j++) {
-        int freq, amp, angle;
-        if (!(in >> freq >> amp >> angle))
-          throw runtime_error("missing peak");
-        frames[i].push_back({double(freq), amp * .0001, angle * .001, 0});
-      }
-    }
-    if (choice != "all" && choice != "list" && choice != id)
+  if (p.breath && !detail)
+    throw runtime_error("missing detail.txt");
+  int total = 0;
+  for (auto &m : load(in, p.breath ? &detail : nullptr)) {
+    if (choice != "all" && choice != "list" && choice != m.id)
       continue;
-    ++total;
-    cout << id << " " << (count + 1) * hop * 1000 / rate << " ms " << hz
-         << " Hz " << source << " " << start << "\n";
-    if (choice != "list") {
-      filesystem::create_directories("sounds");
-      wav("sounds/" + id + ".wav", synth(frames, pitch));
+    total++;
+    cout << m.id << " " << m.frames.size() * hop * 1000 / rate << " ms " << m.hz
+         << " Hz " << m.source << " " << m.start << "\n";
+    if (choice == "list")
+      continue;
+    filesystem::create_directories(dir);
+    for (int i = 0; i < copies; i++) {
+      Params variant = p;
+      variant.seed += i;
+      ostringstream path;
+      path << dir << "/" << prefix << m.id;
+      if (copies > 1)
+        path << "_" << setw(3) << setfill('0') << i + 1;
+      wav(path.str() + ".wav", render(m, variant, sr), sr, bits, match);
     }
   }
   if (!total)
-    throw runtime_error(
-        "usage: voice [list|all|cat01..cat50|bird01..bird50] [pitch]");
+    throw runtime_error("usage: voice [list|all|cat01..cat50|bird01..bird50] "
+                        "[pitch] [options]");
 } catch (const exception &e) {
   cerr << e.what() << '\n';
   return 1;

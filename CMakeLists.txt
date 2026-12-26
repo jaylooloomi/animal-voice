@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.22)
+project(VoiceOfAllThings VERSION 0.4.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_executable(voice main.cpp)
+option(STUDIO "Build desktop instrument and plug-ins" OFF)
+if(STUDIO)
+  include(FetchContent)
+  FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
+                      GIT_TAG 8.0.6 GIT_SHALLOW TRUE)
+  FetchContent_MakeAvailable(JUCE)
+  set(formats Standalone VST3)
+  if(APPLE)
+    list(APPEND formats AU)
+  endif()
+  juce_add_binary_data(Models SOURCES voices.txt detail.txt)
+  set_target_properties(Models PROPERTIES POSITION_INDEPENDENT_CODE ON)
+  juce_add_plugin(AnimalStudio COMPANY_NAME "Voice of All Things"
+    BUNDLE_ID org.voiceofallthings.studio PLUGIN_MANUFACTURER_CODE Vaat PLUGIN_CODE Anim
+    IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE FORMATS ${formats}
+    PRODUCT_NAME "Animal Studio")
+  target_sources(AnimalStudio PRIVATE studio.cpp)
+  target_compile_definitions(AnimalStudio PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+  target_link_libraries(AnimalStudio PRIVATE Models juce::juce_audio_utils)
+endif()
+add_executable(stress stress.cpp)

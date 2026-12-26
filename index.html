@@ -15,47 +15,102 @@ main button{text-align:left;font-weight:bold}
 small{display:block;font:13px monospace;margin-top:8px;opacity:.8}
 main .active{background:#ffce91}
 output{font-size:14px}
+.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.filters input[type=checkbox]{width:auto} select,input[type=search]{font:inherit;padding:8px;border:1px solid #ccd1bf;border-radius:8px;background:white;color:inherit}#count{margin-left:auto}nav{z-index:1}
 </style>
-<header>VOICE OF ALL THINGS / 01</header>
+<header>VOICE OF ALL THINGS / 02</header>
 <h1>動物之聲</h1>
 <p>輕點試聽一次。請先調低裝置音量，讓動物自由離開，若有不安就停止。</p>
 <nav><button id="cat">貓咪 50</button><button id="bird">鳥鳴 50</button>
-<button id="stopBtn">■ 停止</button>
+<button id="stopBtn">■ 停止 Esc</button>
 <label>音量 <input type="range" min="0" max="100" value="12" id="level"></label>
 <output id="statusText" aria-live="polite"></output></nav>
-<main></main>
+<div class="filters"><label><input type="checkbox" checked id="match">音量匹配</label><input type="search" id="query" placeholder="搜尋編號" aria-label="搜尋編號"><select id="length" aria-label="叫聲長度"><option value="">全部時長</option><option>短叫</option><option>中段</option><option>長叫</option></select><span id="count"></span></div><main></main>
 <p>卡片標示時長與主要頻率。合成聲僅供試聽，無法翻譯動物語言。</p>
 <footer>ESC-50 · K. J. Piczak · <a href="CREDITS">錄音署名</a> · <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></footer>
 <script src="catalog.js"></script>
+<script src="levels.js"></script>
 <script>
-const player=new Audio(), grid=document.querySelector('main')
-const level=document.querySelector('#level'), info=document.querySelector('output')
-level.oninput=()=>player.volume=level.value/100
-level.oninput()
+const $=selector=>document.querySelector(selector)
+const grid=$('main'), info=$('output'),level=$('#level')
+let group='cat',current=null,context,serial=0
+function gain(id){
+ return level.value/100*($('#match').checked?levels[id]:1)
+}
+function update(){
+ if(!current)return
+ if(current.node)current.node.gain.setTargetAtTime(gain(current.id),context.currentTime,.004)
+ else current.player.volume=Math.min(1,gain(current.id))
+}
+level.oninput=$('#match').onchange=update
 function halt(){
- player.pause()
+ ++serial
+ const previous=current
+ current=null
  grid.querySelector('.active')?.classList.remove('active')
  info.textContent=''
+ if(!previous)return
+ if(previous.node){
+  const t=context.currentTime
+  previous.node.gain.cancelScheduledValues(t)
+  previous.node.gain.setTargetAtTime(0,t,.001)
+  previous.source.stop(t+.008)
+ }else previous.player.pause()
 }
-player.onended=halt
-document.querySelector('#stopBtn').onclick=halt
-function show(group){
+$('#stopBtn').onclick=halt
+document.addEventListener('keydown',e=>{if(e.key==='Escape')halt()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()})
+async function play(id,button){
  halt()
- grid.replaceChildren()
- for(const id of ['cat','bird']) document.getElementById(id).setAttribute('aria-pressed',id===group)
- for(const [id,ms,hz] of calls.filter(row=>row[0].startsWith(group))){
- const btn=document.createElement('button')
- btn.innerHTML='▶ '+(group==='cat'?'貓叫 ':'鳥鳴 ')+id.slice(-2)+'<small>'+ms+' ms · '+hz+' Hz</small>'
- btn.onclick=()=>{
- halt()
- btn.className='active'
+ const ticket=serial
+ button.className='active'
  info.textContent=id
- player.src='sounds/'+id+'.wav'
- player.play().catch(e=>{if(e.name!=='AbortError'){halt();info.textContent='播放失敗，請檢查 WAV 檔'}})
- }
- grid.append(btn)
+ const done=()=>{if(ticket===serial){current=null;halt()}}
+ try{
+  const url='sounds/'+id+'.wav'
+  if(location.protocol==='file:'||!window.AudioContext){
+   const player=new Audio(url)
+   current={id,player}
+   update()
+   player.onended=done
+   await player.play()
+  }else{
+   context??=new AudioContext({latencyHint:'interactive'})
+   const earliest=context.currentTime+.009
+   await context.resume()
+   const response=await fetch(url)
+   const buffer=await context.decodeAudioData(await response.arrayBuffer())
+   if(ticket!==serial)return
+   const source=context.createBufferSource(),node=context.createGain()
+   source.buffer=buffer
+   source.connect(node).connect(context.destination)
+   const t=Math.max(earliest,context.currentTime)
+   node.gain.setValueAtTime(0,t)
+   node.gain.linearRampToValueAtTime(gain(id),t+.005)
+   source.onended=done
+   current={id,source,node}
+   source.start(t)
+  }
+ }catch(error){
+  if(ticket===serial){halt();info.textContent='播放失敗，請檢查 WAV 檔'}
  }
 }
-for(const id of ['cat','bird']) document.getElementById(id).onclick=()=>show(id)
-show('cat')
+function show(next){
+ halt()
+ group=next
+ grid.replaceChildren()
+ for(const id of ['cat','bird']) $('#'+id).setAttribute('aria-pressed',id===group)
+ for(const [id,ms,hz] of calls){
+  const kind=ms<500?'短叫':ms<1000?'中段':'長叫'
+  if(!id.startsWith(group)||!id.includes($('#query').value.trim().toLowerCase()))continue
+  if($('#length').value&&$('#length').value!==kind)continue
+  const btn=document.createElement('button')
+  btn.innerHTML='▶ '+(group==='cat'?'貓叫 ':'鳥鳴 ')+id.slice(-2)+' · '+kind+'<small>'+ms+' ms · '+hz+' Hz</small>'
+  btn.onclick=()=>play(id,btn)
+  grid.append(btn)
+ }
+ $('#count').textContent=grid.children.length+' 段'
+}
+for(const id of ['cat','bird']) $('#'+id).onclick=()=>{$('#query').value='';show(id)}
+$('#query').oninput=$('#length').onchange=()=>show(group)
+show(group)
 </script></html>

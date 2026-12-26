@@ -1,2 +1,6 @@
 /voice
 __pycache__/
+/build/
+/exports/
+/sessions/
+*.animal
