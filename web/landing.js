@@ -295,7 +295,7 @@ const curated = {
 let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
-  return "synth.html?v=curated8&animal=" + animal + "&preset=" + slot;
+  return "synth.html?v=toys9&animal=" + animal + "&preset=" + slot;
 }
 function updateDesignCall() {
   const slot = lastPlayed.get(group);
@@ -331,8 +331,10 @@ function show(next) {
       continue;
     matches++;
     if (lengthFilter.value && lengthFilter.value !== kind) continue;
+    const animal = ["cat","dog","java","capy","parrot","guinea","bird"].indexOf(group);
+    const face = animal === 0 ? 8 + Math.floor(preset / 5) % 8 : animal;
     const html =
-      '<span class="label">' +
+      '<i aria-hidden="true" class="toy t' + face + '"></i><span class="label">' +
       species +
       '<span class="icon"></span></span>' +
       "<small>" + name + " · " + kind + "</small>" +
