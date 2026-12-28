@@ -70,6 +70,118 @@ figure{padding:12px;font-size:14px}
 input,button,select{scroll-margin-top:136px}
 }
 @media(max-width:370px){button,.tools button{font-size:14px}.brand svg{display:none}.home{gap:4px}}
+
+.github{display:grid;place-items:center;color:inherit;width:44px;height:44px;flex:none;border-radius:50%}
+.github:hover{background:#ffffff85}
+@media(max-width:500px){
+ header,header nav{gap:3px;padding-inline:0}
+ header .brand b{font-size:19px}
+ header .brand svg{display:none}
+ header nav .primary,header .home{padding:7px 10px;gap:5px}
+}
+
+.home{margin-left:auto}
+nav label{flex-wrap:nowrap}
+nav #volume{width:auto}
+h1{font-size:clamp(28px,3vw,42px)}
+#animals .face{width:min(74%,88px)}
+#animals button{font-size:clamp(15px,1.4vw,19px)}
+aside .tools{margin:0;flex-wrap:nowrap}
+aside .tools button{flex:none}
+main{grid-template-columns: 4fr 5fr;gap:18px;margin-top:22px}
+h2{font-size:20px;margin:0}
+article,aside{display:flex;flex-direction:column;gap:16px;padding:20px}
+figure{margin:0;padding:12px 16px}
+canvas{height:88px}
+#portrait{max-width:90px}
+#call{margin:0;flex:1}
+#buttons{margin:0;flex:1;gap:0;background:#eae2d4;border-radius:16px;padding:3px}
+#buttons button{border:none;border-radius:14px;background:transparent;box-shadow:none}
+#buttons button[aria-pressed=true]{background:var(--gold);box-shadow:0 2px 5px #aa742547}
+#knobs{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin:auto 0}
+#knobs label{margin:0;min-width:0}
+#knobs input{display:block;height:40px}
+.line button,.files button{background:transparent;box-shadow:none;border:0;border-radius:12px;padding:8px 12px;font-size:15px;color:#304c74}
+.line button:not(:disabled):hover,.files button:hover{background:#fff}
+#compare{border:1px solid #deceba}
+.files{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px auto 12px;padding:5px 20px;border-radius:24px;background:#ffffffa6;width:fit-content}
+.files strong{border-right:1px solid #92b4cd;padding-right:18px}
+#notice{margin:12px auto}
+#notice:empty{display:none}
+@media(max-width:800px){
+ main{grid-template-columns:1fr}
+ article,aside{padding:14px;gap:12px}
+ #animals .face{width:min(72%,66px)}
+ #animals{margin-bottom:11px}
+ #knobs{gap:12px 18px}
+ .files{gap:4px;padding:4px 9px}
+ .files strong{padding-right:8px}
+ .files button,.line button{padding:7px}
+ canvas{height:68px}
+ #volume{min-width:0}
+}
+@media(max-width:380px){#knobs{column-gap:12px;font-size:14px}output{padding:2px 6px}}
+#lang{margin:0 0 0 auto;width:108px;padding:6px 10px;font-size:15px;border-radius:24px}
+.home{margin-left:0;width:162px;justify-content:center}
+nav button{width:132px;padding-inline:4px}
+nav label #volLabel{width:66px}
+#animals button{line-height:1.25}
+#animals .species{display:grid;place-items:center;height:2.6em}
+#animals button[aria-pressed=true]:before{inset:57% 2% 0}
+#title{line-height:1.25;min-height:2.5em;display:flex;align-items:center}
+#duration{flex:none}
+#compare{width:135px}
+#kind,#variant{width:62px}
+#knobs .line{height:34px;gap:4px}
+.files strong{width:106px;text-align:center}
+.files button{width:105px}
+aside .tools button{width:86px}
+#status{text-align:right}
+@media(max-width:800px){
+ nav button{width:100%}
+ #animals button{font-size:14px}
+ #animals button[aria-pressed=true]:before{inset:51% 0 0}
+ #compare{width:106px}
+ #knobs .line{height:36px;line-height:1.12;font-size:14px}
+ #knobs output{font-size:12px;padding-inline:5px}
+ aside .tools button{width:64px}
+ .line h2{font-size:17px}
+ #kind,#variant{width:51px;font-size:14px}
+ .files strong,.files button{width:82px;font-size:14px}
+ #animals{row-gap:4px}
+ #lang{width:88px;padding:4px;font-size:14px}
+ .home{width:108px;font-size:14px;padding:5px}
+ .home svg{display:none}
+}
+@media(max-width:560px){
+ header{gap:2px}
+ header .brand svg{display:none}
+ header .brand b{font-size:16px;line-height:1.05}
+ #lang{width:78px;padding:0;font-size:14px}
+ .home{width:78px;font-size:13px}
+ nav button{font-size:14px}
+ #animals button{font-size:13px}
+ #animals .species{height:36px}
+ #animals button[aria-pressed=true]:before{inset:54% 0 0}
+ #title{font-size:13px}
+ #status{font-size:12px}
+ #call{padding-inline:7px}
+}
+#call{height:48px;padding-block:4px}
+#percent{width:64px;flex:none;text-align:center;padding-inline:4px}
+#volLabel{flex:none}
+#title{height:42px;line-height:20px;min-height:0}
+figure .line:last-child{height:26px}
+#knobs .line output{flex:none}
+aside .tools button{white-space:nowrap;padding-inline:0;font-size:14px}
+#animals .species{overflow-wrap:normal;word-break:keep-all}
+@media(max-width:560px){
+ #animals .species{font-size:12px}
+ #title{line-height:18px}
+ #kind,#variant{width:43px}
+ #call{font-size:16px}
+ #knobs .line{font-size:13px}
+}
 </style>
 <header><div class="brand"><svg width="38" height="36" viewBox="0 0 42 36" aria-hidden="true">
           <path
@@ -82,31 +194,34 @@ input,button,select{scroll-margin-top:136px}
         </svg>
         <b>動物之聲</b><small>VOICE OF<br />ALL THINGS</small>
       </div>
-<a class="home" href="./?v=studio10"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a></header>
+<select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
+<a class="home" href="./?v=desk13"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
 <h1>動物合成器</h1>
 <div id="animals" role="group" aria-label="選擇動物"></div>
-<nav><button id="play" disabled>▶ 試聽</button><button id="stop">■ 停止</button>
-<label class="tools" style="margin:0">音量 <output id="percent">55%</output><input type="range" id="volume" value="55" min="0" max="100"></label>
+<nav><button id="play" disabled>▶︎ 試聽</button><button id="stop">■ 停止</button>
+<label class="tools" style="margin:0"><span id="volLabel">音量</span> <output id="percent">55%</output><input type="range" id="volume" value="55" min="0" max="100"></label>
 <button id="export" disabled>匯出 WAV</button></nav>
-<p id="notice" role="status">正在載入合成器…</p>
+
 <main><article>
+<div class="line"><h2>選擇叫聲</h2><button id="compare">切換至 B</button></div>
 <figure><div class="line"><span id="title">音訊波形</span><small id="duration"></small></div>
 <div class="scope"><i class="face" id="portrait" aria-hidden="true"></i><canvas width="1000" height="320" aria-label="合成音訊波形"></canvas></div>
 <div class="line"><span id="code"></span><span id="status" aria-live="polite">待機</span></div></figure>
 
-<label>音型<select id="call"></select></label>
-<div>變體</div><div id="buttons"></div>
-<div class="tools"><button id="compare">切換至 B</button><button id="undo">復原</button><button id="reset">重設參數</button></div>
+<label class="line"><span id="kind">音型</span><select id="call"></select></label>
+<div class="line"><span id="variant">版本</span><div id="buttons" role="group" aria-label="叫聲版本"></div></div>
 </article><aside>
+<div class="line"><h2>調整聲音</h2><div class="tools"><button id="undo">↶ 復原</button><button id="reset">重設參數</button></div></div>
 <div id="knobs"></div>
-<div class="tools"><button id="save">儲存設定</button><button id="open">載入設定</button><input hidden type="file" accept=".json" id="file"></div>
 </aside></main>
-<p>全部音型由 C++ 即時合成，不含錄音取樣，無法判讀動物語意。請先用耳機試聽，讓動物自由離開。按 Esc 停止。監聽音量不影響匯出。</p>
+<div class="files"><strong>設定檔</strong><button id="save">儲存設定</button><button id="open">載入設定</button><input hidden type="file" accept=".json" id="file"></div>
+<p id="notice" role="status">正在載入合成器…</p>
+<p>請先調低音量，動物若有不安請立即停止。試聽音量不影響 WAV 匯出。</p>
 <script>
 const $=id=>document.getElementById(id)
 const names=['拱形喵聲','上揚喵聲','下滑喵聲','兩聲短喵','低聲呢喃','顫音','高音短叫','長音','呼嚕','沙啞低鳴','上滑音','下滑音','哨音','連續短鈴','轉音','咕咕聲','碎鳴','回勾音','振翅顫音','粗鳴']
 const groups=['cat','bird','dog','java','capy','parrot','guinea']
-const labels=['貓咪','通用鳥鳴','狗狗','白文鳥','水豚','鸚鵡','天竺鼠']
+
 names.push(...PET_NAMES)
 const specs=[['音高',.65,1.5,.01,1],['時長',.5,2,.01,1],['音色包絡',.7,1.4,.01,1],['氣息',0,1,.01,.17],['音高微動',0,1,.01,.1],['隨機種子',1,99999,1,42]]
 const defaults=()=>specs.map(s=>s[4])
@@ -121,6 +236,230 @@ function showFace(el,group,call){
  el.style.backgroundPosition=(call*100/9)+'% '+(displayOrder.indexOf(group)*100/6)+'%'
 }
 $('volume').addEventListener('input',()=>{$('percent').textContent=$('volume').value+'%'})
+const translations={
+ "heading": [
+  "動物合成器",
+  "Animal Synth",
+  "動物シンセ",
+  "동물 소리 합성기"
+ ],
+ "brand": [
+  "動物之聲",
+  "Voices",
+  "動物の声",
+  "동물 소리"
+ ],
+ "home": [
+  "音效板",
+  "Library",
+  "音声一覧",
+  "소리 목록"
+ ],
+ "play": [
+  "▶︎ 試聽",
+  "▶︎ Play",
+  "▶︎ 再生",
+  "▶︎ 재생"
+ ],
+ "stop": [
+  "■ 停止",
+  "■ Stop",
+  "■ 停止",
+  "■ 정지"
+ ],
+ "volLabel": [
+  "音量",
+  "Volume",
+  "音量",
+  "음량"
+ ],
+ "export": [
+  "匯出 WAV",
+  "Save WAV",
+  "WAV 保存",
+  "WAV 저장"
+ ],
+ "choose": [
+  "選擇叫聲",
+  "Choose call",
+  "鳴き声",
+  "소리 선택"
+ ],
+ "compare": [
+  "切換至",
+  "Switch to",
+  "切替先",
+  "전환"
+ ],
+ "kind": [
+  "音型",
+  "Call",
+  "種類",
+  "소리"
+ ],
+ "variant": [
+  "版本",
+  "Take",
+  "番号",
+  "버전"
+ ],
+ "edit": [
+  "調整聲音",
+  "Fine-tune",
+  "音の調整",
+  "소리 조절"
+ ],
+ "undo": [
+  "↶ 復原",
+  "↶ Undo",
+  "↶ 戻す",
+  "↶ 취소"
+ ],
+ "reset": [
+  "重設",
+  "Reset",
+  "リセット",
+  "초기화"
+ ],
+ "files": [
+  "設定檔",
+  "Presets",
+  "設定",
+  "설정"
+ ],
+ "save": [
+  "儲存設定",
+  "Save",
+  "保存",
+  "저장"
+ ],
+ "open": [
+  "載入設定",
+  "Load",
+  "読込",
+  "불러오기"
+ ],
+ "note": [
+  "請先調低音量，動物若有不安請立即停止。試聽音量不影響 WAV 匯出。",
+  "Start quietly. Stop if the animal seems distressed. Preview volume does not affect WAV export.",
+  "音量を下げてから再生し、動物が不安そうな場合はすぐに停止してください。試聴音量は WAV 出力に影響しません。",
+  "작은 음량으로 시작하고 동물이 불안해하면 즉시 멈추세요. 재생 음량은 WAV 저장에 영향을 주지 않습니다."
+ ],
+ "animals": [
+  "選擇動物",
+  "Choose animal",
+  "動物を選択",
+  "동물 선택"
+ ],
+ "wave": [
+  "合成音訊波形",
+  "Waveform",
+  "波形",
+  "파형"
+ ],
+ "repo": [
+  "GitHub 專案",
+  "GitHub repository",
+  "GitHub リポジトリ",
+  "GitHub 저장소"
+ ],
+ "language": [
+  "語言",
+  "Language",
+  "言語",
+  "언어"
+ ],
+ "loading": [
+  "正在載入合成器…",
+  "Loading…",
+  "読み込み中…",
+  "불러오는 중…"
+ ],
+ "error": [
+  "請使用支援 WebAssembly 的瀏覽器。",
+  "Use a browser with WebAssembly support.",
+  "WebAssembly 対応ブラウザをご利用ください。",
+  "WebAssembly 지원 브라우저를 사용하세요."
+ ],
+ "idle": [
+  "待機",
+  "Ready",
+  "待機中",
+  "대기"
+ ],
+ "failed": [
+  "無法播放，請匯出 WAV 或換瀏覽器",
+  "Playback failed. Save WAV.",
+  "再生できません。WAV 保存をお試しください。",
+  "재생 실패. WAV로 저장하세요."
+ ],
+ "active": [
+  "播放中",
+  "Playing",
+  "再生中",
+  "재생 중"
+ ],
+ "muted": [
+  "音量為零，請調高音量",
+  "Turn up the volume",
+  "音量を上げてください",
+  "음량을 높이세요"
+ ],
+ "starting": [
+  "準備播放",
+  "Starting",
+  "準備中",
+  "준비 중"
+ ],
+ "invalid": [
+  "設定檔無效",
+  "Invalid preset",
+  "無効な設定",
+  "잘못된 설정"
+ ],
+ "species": [
+  "貓咪,鳥鳴,狗狗,白文鳥,水豚,鸚鵡,天竺鼠",
+  "Cat,Birds,Dog,Java sparrow,Capybara,Parrot,Guinea pig",
+  "ネコ,野鳥,イヌ,白文鳥,カピバラ,インコ,モルモット",
+  "고양이,새소리,강아지,흰문조,카피바라,앵무새,기니피그"
+ ],
+ "knobs": [
+  "音高,時長,音色包絡,氣息,音高微動,隨機種子",
+  "Pitch,Duration,Timbre,Breath,Pitch drift,Seed",
+  "音の高さ,長さ,音色,息の量,揺らぎ,シード",
+  "음높이,길이,음색,숨소리,떨림,시드"
+ ]
+}
+const callNames={'zh-Hant':names,...{"en": ["Rise-fall meow", "Rising meow", "Falling meow", "Two short mews", "Soft murmur", "Trill", "High mew", "Long meow", "Purr", "Hoarse growl", "Upward glide", "Downward glide", "Whistle", "Bell trills", "Warble", "Coo", "Chatter", "Hooked note", "Wing flutter", "Rasp", "Short bark", "Double bark", "Deep bark", "Bark series", "Growl", "Whimper", "Long howl", "Yelp", "Soft bark", "Bark to howl", "Single chirp", "Double chirp", "Crisp chirp", "Rising whistle", "Falling whistle", "Bouncy notes", "Low chirp", "Short warble", "Trill", "Fast chatter", "Soft whistle", "Double whistle", "Thin chirp", "Low grunt", "Short bark", "Low call", "Nasal call", "Long whistle", "Pulsing hum", "Short rasp", "Budgie · Chirp", "Budgie · Chat", "Budgie · Warble", "Budgie · Chirps", "Budgie · Rasp", "Cockatiel · Rise", "Cockatiel · Long", "Cockatiel · Loop", "Cockatiel · Trill", "Cockatiel · Rasp", "Long wheek", "Short wheek", "Low purr", "Chutting", "Soft hum", "Rising squeak", "Double squeak", "Trill", "Low rumble", "Rapid chirps"], "ja": ["山なりのミャー", "上がるミャー", "下がるミャー", "短いニャッ二声", "小さなつぶやき", "トリル", "高く短い声", "長いミャー", "ゴロゴロ", "かすれた低い声", "上昇音", "下降音", "口笛", "連続する鈴の音", "さえずり", "クークー", "小刻みな声", "折り返す音", "羽ばたくような震え", "しわがれ声", "短いワン", "ワンワン", "低い吠え声", "連続吠え", "うなり声", "クンクン", "遠吠え", "キャン", "小さなワン", "吠えてから遠吠え", "一声のチュン", "二声のチュン", "澄んだ短い声", "上がる口笛", "下がる口笛", "跳ねる音", "低いチュン", "短いさえずり", "震え声", "速いさえずり", "小さな口笛", "二声の口笛", "細い鳴き声", "低いグーグー", "短い吠え声", "低い鳴き声", "鼻にかかる声", "長い口笛", "脈打つ低音", "短いしわがれ声", "セキセイインコ・短い声", "セキセイインコ・おしゃべり", "セキセイインコ・さえずり", "セキセイインコ・連続鳴き", "セキセイインコ・かすれ声", "オカメインコ・上がる口笛", "オカメインコ・長い口笛", "オカメインコ・回る音", "オカメインコ・震える口笛", "オカメインコ・しわがれ声", "長いキュー", "短いキュッ", "低いゴロゴロ", "プップッ", "小さな鼻歌", "上がるキーキー", "キュッキュッ", "震える鳴き声", "低いゴーッという声", "せわしい鳴き声"], "ko": ["오르내리는 야옹", "올라가는 야옹", "내려가는 야옹", "짧게 두 번 야옹", "낮은 속삭임", "떨림 소리", "짧고 높은 울음", "긴 야옹", "골골송", "쉰 저음", "올림음", "내림음", "휘파람", "연속 방울음", "지저귐", "구구 소리", "재잘거림", "꺾이는 소리", "날갯짓 떨림", "거친 울음", "짧은 짖음", "두 번 짖기", "낮게 짖기", "연속 짖기", "으르렁", "낑낑거림", "긴 하울링", "깽 소리", "약한 짖음", "짖고 하울링", "한 번 짹", "두 번 짹", "맑고 짧은 울음", "올라가는 휘파람", "내려가는 휘파람", "톡톡 튀는 소리", "낮게 짹", "짧은 지저귐", "떨리는 울음", "빠른 재잘거림", "약한 휘파람", "두 번 휘파람", "가느다란 울음", "낮은 꿀꿀 소리", "짧은 짖음", "낮은 울음", "콧소리", "긴 휘파람", "맥동하는 저음", "짧고 거친 울음", "사랑앵무 · 짧은 짹", "사랑앵무 · 재잘거림", "사랑앵무 · 지저귐", "사랑앵무 · 연속 짹", "사랑앵무 · 쉰 울음", "왕관앵무 · 올림 휘파람", "왕관앵무 · 긴 휘파람", "왕관앵무 · 굽이치는 소리", "왕관앵무 · 떨림 휘파람", "왕관앵무 · 거친 울음", "긴 삐익", "짧은 삑", "낮은 그르렁", "짧은 꾸르륵", "작은 흥얼거림", "올라가는 찍 소리", "두 번 찍", "떨리는 울음", "낮은 울림", "빠른 짹짹 소리"]}}
+const languages=['zh-Hant','en','ja','ko']
+let locale='zh-Hant',statusKey='idle',noticeKey='loading'
+function tr(key){return translations[key][languages.indexOf(locale)]}
+function setStatus(key){statusKey=key;$('status').textContent=tr(key)}
+function setNotice(key){noticeKey=key;$('notice').textContent=key?tr(key):''}
+function updateCall(){
+ const which=Math.floor(params[0]/5),group=Math.floor(which/10)
+ const list=callNames[locale]
+ $('call').replaceChildren(...list.slice(group*10,group*10+10).map((n,i)=>new Option(n,group*10+i)))
+ $('call').value=which
+ $('compare').textContent=tr('compare')+' '+(side==='A'?'B':'A')
+ $('title').textContent=side+' / '+tr('species').split(',')[group]+' · '+list[which]
+}
+function translate(lang){
+ locale=languages.includes(lang)?lang:'zh-Hant'
+ document.documentElement.lang=locale
+ document.title=tr('heading')+' · '+tr('brand')
+ $('lang').value=locale
+ for(const id of ['play','stop','volLabel','export','kind','variant','undo','reset','save','open'])$(id).textContent=tr(id)
+ for(const [selector,key] of Object.entries({'h1':'heading','.brand b':'brand','article h2':'choose','aside h2':'edit','.files strong':'files','#notice+p':'note'}))
+   document.querySelector(selector).textContent=tr(key)
+ document.querySelector('.home').lastChild.nodeValue=tr('home')
+ document.querySelector('.github').title=tr('repo')
+ for(const [selector,key] of Object.entries({'#animals':'animals','canvas':'wave','#buttons':'variant','#lang':'language','.github':'repo'}))
+   document.querySelector(selector).setAttribute('aria-label',tr(key))
+ tr('species').split(',').forEach((n,i)=>$(groups[i]).querySelector('.species').textContent=n)
+ tr('knobs').split(',').forEach((n,i)=>$('o'+i).parentElement.firstChild.nodeValue=n)
+ setStatus(statusKey);setNotice(noticeKey);updateCall()
+}
 function remember(){historyStack.push(params.slice());if(historyStack.length>50)historyStack.shift()}
 function stop(){
  token++
@@ -137,7 +476,7 @@ function stop(){
   source.stop(t+.008)
   playing=null
  }
- $('status').textContent='待機'
+ setStatus('idle')
 }
 function refresh(){
  stop()
@@ -145,12 +484,9 @@ function refresh(){
  showFace($('portrait'),group,which%10)
  $('animals').querySelectorAll('.face').forEach((el,row)=>showFace(el,displayOrder[row],displayOrder[row]===group?which%10:0))
  groups.forEach((key,i)=>$(key).setAttribute('aria-pressed',i===group))
- $('call').replaceChildren(...names.map((n,i)=>new Option(n,i)).slice(group*10,group*10+10))
- $('call').value=which
+ updateCall()
  ;[...$('buttons').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===id%5))
  $('undo').disabled=!historyStack.length
- $('compare').textContent=side==='A'?'切換至 B':'切換至 A'
- $('title').textContent=side+' / '+labels[group]+' · '+names[which]
  $('code').textContent=(['feline','avian'][group]||groups[group])+String(id%50+1).padStart(2,'0')
  specs.forEach((s,i)=>{$('p'+i).value=params[i+1];$('o'+i).textContent=params[i+1].toFixed(i===5?0:2)})
  audio=null
@@ -181,7 +517,7 @@ function select(id){remember();params[0]=id;refresh()}
 displayOrder.forEach(i=>{
  const id=groups[i]
  const b=document.createElement('button')
- b.id=id;b.textContent=id==='bird'?'鳥鳴':labels[i]
+ b.id=id;b.innerHTML='<span class="species"></span>'
  const face=document.createElement('i')
  face.className='face';face.setAttribute('aria-hidden','true')
  b.prepend(face)
@@ -218,7 +554,7 @@ $('volume').oninput=()=>{
 function fail(ticket){
  if(token!==ticket)return
  stop()
- $('status').textContent='無法播放，請匯出 WAV 或換瀏覽器'
+ setStatus('failed')
 }
 function nativePlay(ticket){
  if(token!==ticket)return
@@ -235,15 +571,15 @@ function nativePlay(ticket){
   player.play().then(()=>{
    if(token!==ticket)return
    clearTimeout(timer)
-   $('status').textContent='播放中'
+   setStatus('active')
   }).catch(()=>fail(ticket))
  }catch{fail(ticket)}
 }
 $('play').onclick=async()=>{
  stop()
- if(!volume()){$('status').textContent='音量為零，請調高音量';return}
+ if(!volume()){setStatus('muted');return}
  const ticket=token
- $('status').textContent='準備播放'
+ setStatus('starting')
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
  try{
   if(!context||context.state==='closed')context=new AudioContext({latencyHint:'interactive'})
@@ -258,10 +594,10 @@ $('play').onclick=async()=>{
   source.buffer=buffer
   node.gain.value=volume()
   source.connect(node).connect(context.destination)
-  source.onended=()=>{if(token===ticket){playing=null;$('status').textContent='待機'}}
+  source.onended=()=>{if(token===ticket){playing=null;setStatus('idle')}}
   source.start(context.currentTime+.009)
   playing={source,node}
-  $('status').textContent='播放中'
+  setStatus('active')
  }catch{if(!playing)nativePlay(ticket)}
 }
 function download(blob,ext){
@@ -280,7 +616,7 @@ $('file').onchange=async e=>{
   const data=JSON.parse(await f.text()),p=data.params
   if(data.format!=='AnimalSynth1'||!Array.isArray(p)||p.length!==7||!Number.isInteger(p[0])||p[0]<0||p[0]>=names.length*5||!Number.isInteger(p[6])||!specs.every((s,i)=>Number.isFinite(p[i+1])&&p[i+1]>=s[1]&&p[i+1]<=s[2]))throw Error()
   remember();params=p;refresh()
- }catch{$('status').textContent='設定檔無效'}
+ }catch{setStatus('invalid')}
 }
 function wav(x,width){
  const bytes=x.length*width
@@ -293,6 +629,13 @@ function wav(x,width){
  return new Blob([buf],{type:'audio/wav'})
 }
 $('export').onclick=()=>download(wav(render(),3),'.wav')
+let savedLanguage
+try{savedLanguage=localStorage.getItem('synthLanguage')}catch{}
+translate(query.get('lang')||savedLanguage)
+$('lang').onchange=()=>{
+ translate($('lang').value)
+ try{localStorage.setItem('synthLanguage',locale)}catch{}
+}
 refresh()
 const noFile=()=>8
 WebAssembly.instantiate(Uint8Array.from(atob('WASM_BASE64'),c=>c.charCodeAt(0)),{wasi_snapshot_preview1:{fd_close:noFile,fd_seek:noFile,fd_write:noFile}}).then(({instance})=>{
@@ -301,6 +644,6 @@ WebAssembly.instantiate(Uint8Array.from(atob('WASM_BASE64'),c=>c.charCodeAt(0)),
  if(engine.init()!==names.length*5)throw Error()
  refresh();render()
  $('play').disabled=$('export').disabled=false
- $('notice').textContent='請先調低裝置音量，若動物表現不安就停止播放。'
-}).catch(()=>{$('notice').textContent='無法啟動，請使用支援 WebAssembly 的瀏覽器。'})
+ setNotice('')
+}).catch(()=>{setNotice('error')})
 </script></html>

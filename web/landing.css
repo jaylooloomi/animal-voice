@@ -1273,3 +1273,12 @@ footer div {
   border-radius: 18px;
   pointer-events: none;
 }
+
+.github{display:grid;place-items:center;color:inherit;width:44px;height:44px;flex:none;border-radius:50%}
+.github:hover{background:#ffffff85}
+@media(max-width:500px){
+ header,header nav{gap:3px;padding-inline:0}
+ header .brand b{font-size:19px}
+ header .brand svg{display:none}
+ header nav .primary,header .home{padding:7px 10px;gap:5px}
+}

@@ -278,7 +278,7 @@ const curated = {
 let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
-  return "synth.html?v=board12&animal=" + animal + "&preset=" + slot;
+  return "synth.html?v=desk13&animal=" + animal + "&preset=" + slot;
 }
 function updateDesignCall() {
   const slot = lastPlayed.get(group);
