@@ -32,6 +32,7 @@ function report(message, id = "") {
   info.textContent = id ? id + " " + message : "";
 }
 function update() {
+  level.style.setProperty("--fill", level.value + "%");
   $("#percent").textContent = level.value + "%";
   if (!current) return;
   if (current.node) {
@@ -290,7 +291,7 @@ const curated = {
 let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
-  return "synth.html?v=studio10&animal=" + animal + "&preset=" + slot;
+  return "synth.html?v=clay11&animal=" + animal + "&preset=" + slot;
 }
 function updateDesignCall() {
   const slot = lastPlayed.get(group);
@@ -310,6 +311,7 @@ function show(next) {
   const key = query.value.trim().toLowerCase().replace(/\s/g, "");
   const numbered = /[0-9]/.test(key);
   const expanded = allVariants || numbered;
+  grid.classList.toggle("featured", !expanded);
   for (const badge of document.querySelectorAll(".groups span"))
     badge.textContent = allVariants ? 50 : 10;
   let matches = 0;
@@ -374,6 +376,8 @@ for (const id of Object.keys(categories))
 for (const mode of ["picks", "variants"]) {
   $("#" + mode).onclick = () => {
     allVariants = mode === "variants";
+    if (allVariants) grid.before($(".filters"));
+    else grid.after($(".filters"));
     $("#picks").setAttribute("aria-pressed", !allVariants);
     $("#variants").setAttribute("aria-pressed", allVariants);
     query.value = "";
