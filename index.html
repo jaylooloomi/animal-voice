@@ -1,117 +1,82 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>動物之聲 • Voice of All Things</title>
-<style>
-body{background:#fcf8ee;color:#193e38;max-width:890px;margin:auto;padding:5vw;font:16px system-ui}
-header{letter-spacing:3px;font:bold 13px monospace;color:#a34925}
-h1{font-size:42px;margin:12px 0}
-button{font:inherit;color:inherit;background:#fffdf8;border:1px solid #ccd1bf;border-radius:13px;cursor:pointer;padding:13px}
-button:hover{border-color:#236356}
-[aria-pressed=true]{background:#164d43;color:white}
-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:14px 0;position:sticky;top:0;background:#fcf8ee}
-input{accent-color:#164d43;width:100px;vertical-align:middle}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}
-main button{text-align:left;font-weight:bold}
-small{display:block;font:13px monospace;margin-top:8px;opacity:.8}
-main .active{background:#ffce91}
-output{font-size:14px}
-.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.filters input[type=checkbox]{width:auto} select,input[type=search]{font:inherit;padding:8px;border:1px solid #ccd1bf;border-radius:8px;background:white;color:inherit}#count{margin-left:auto}nav{z-index:1}
-</style>
-<header>VOICE OF ALL THINGS / 02</header>
-<h1>動物之聲</h1>
-<p><a href="synth.html">開啟 Animal Synth · 自訂音色與匯出 WAV</a></p>
-<p>輕點試聽一次。請先調低裝置音量，讓動物自由離開，若有不安就停止。</p>
-<nav><button id="cat">貓咪 50</button><button id="bird">鳥鳴 50</button>
-<button id="stopBtn">■ 停止 Esc</button>
-<label>音量 <input type="range" min="0" max="100" value="12" id="level"></label>
-<output id="statusText" aria-live="polite"></output></nav>
-<div class="filters"><label><input type="checkbox" checked id="match">音量匹配</label><input type="search" id="query" placeholder="搜尋編號" aria-label="搜尋編號"><select id="length" aria-label="叫聲長度"><option value="">全部時長</option><option>短叫</option><option>中段</option><option>長叫</option></select><span id="count"></span></div><main></main>
-<p>卡片標示時長與主要頻率。合成聲僅供試聽，無法翻譯動物語言。</p>
-<footer>ESC-50 · K. J. Piczak · <a href="CREDITS">錄音署名</a> · <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></footer>
+<meta name="theme-color" content="#faf8ef">
+<meta name="description" content="試聽 50 段貓叫與 50 段鳥鳴，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。">
+<title>動物之聲 · Voice of All Things</title>
+<link rel="stylesheet" href="landing.css">
+</head>
+<body id="top">
+<header>
+  <a href="#top" class="brand" aria-label="動物之聲首頁">
+    <svg width="38" height="36" viewBox="0 0 42 36" aria-hidden="true"><path d="M3 16v5M9 11v15M15 4v28M21 12v12M27 7v22M33 13v10M39 16v4" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>
+    <span>VOICE OF<br>ALL THINGS</span>
+  </a>
+  <nav aria-label="主要連結">
+    <a href="#library">試聽音庫</a>
+    <a href="review.html">實測報告</a>
+    <a class="repo" href="https://github.com/jaylooloomi/voice-of-all-things">GitHub ↗</a>
+  </nav>
+</header>
+<section class="hero" aria-labelledby="name">
+  <div class="intro">
+    <span class="tag">ANIMAL SOUND STUDIO</span>
+    <h1 id="name">動物之聲</h1>
+    <p>從一聲短喵，到一串鳥鳴。試聽 100 段叫聲，或親手調整音高、時長與氣息，做出自己的聲音。</p>
+    <div class="actions">
+      <a class="primary" href="synth.html">開啟合成器 <span>↗</span></a>
+      <a class="secondary" href="#library">探索音庫 <span>↓</span></a>
+    </div>
+    <small>瀏覽器即可調音　·　支援離線　·　24 位元 WAV 匯出</small>
+  </div>
+  <div class="feature">
+    <img width="1536" height="1024" src="assets/cat-and-bird.webp" alt="黑白貓仰頭，與枝頭橘色小鳥相互鳴叫">
+    <div id="samples" aria-label="精選試聽"></div>
+  </div>
+</section>
+<noscript>請開啟 JavaScript 以使用音庫播放器。</noscript>
+<section id="library" aria-labelledby="library-title">
+  <div class="heading">
+    <div><span class="tag">ANIMAL STUDIO</span><h2 id="library-title">試聽音庫</h2></div>
+    <p>先調低裝置音量，每次播放一段。動物若有不安，請立即停止。</p>
+  </div>
+  <div class="controls">
+    <div class="tools">
+      <div class="groups" role="group" aria-label="選擇動物">
+        <button id="cat">貓咪 <span>50</span></button><button id="bird">鳥鳴 <span>50</span></button>
+      </div>
+      <div class="playback">
+        <output id="statusText" aria-live="polite"></output>
+        <label>音量 <input type="range" min="0" max="100" value="12" id="level"></label>
+        <label title="依有效發聲段的平均能量調整播放音量"><input type="checkbox" checked id="match">音量匹配</label>
+        <button id="stopBtn">■ 停止 <kbd>Esc</kbd></button>
+      </div>
+    </div>
+    <div class="filters">
+      <input type="search" id="query" placeholder="搜尋編號" aria-label="搜尋編號">
+      <select id="length" aria-label="叫聲長度"><option value="">全部時長</option><option value="短叫">短叫 · 小於 0.5 秒</option><option value="中段">中段 · 0.5 至未滿 1 秒</option><option value="長叫">長叫 · 1 秒以上</option></select>
+      <span id="count" aria-live="polite"></span>
+    </div>
+  </div>
+  <main aria-label="聲音列表"></main>
+  <div id="empty" hidden><p></p><button class="secondary"></button></div>
+  <p class="hint">波形顯示各段的相對振幅。卡片標示時長和主要頻率，點同一張卡片可停止播放。</p>
+</section>
+<section class="insights">
+  <div><span class="tag">FIELD NOTES</span><h2>用起來如何？</h2>
+    <p>3 位 AI 代理分別操作桌面調音、手機觸控模擬與音庫搜尋。從 9 張截圖回看操作過程，聽聽同一聲貓叫的兩個調音版本。</p>
+  </div>
+  <a class="primary" href="review.html">查看實測報告 <span>↗</span></a>
+</section>
+<footer>
+  <p>音庫使用 K. J. Piczak 的 <a href="https://github.com/karolpiczak/ESC-50">ESC-50</a> 錄音重建，依 <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a> 限非商用。<a href="CREDITS">錄音署名</a></p>
+  <p>合成器另用純程序音型。動物語意與溝通效果尚未驗證，請勿引誘野鳥。</p>
+  <div><a href="https://github.com/jaylooloomi/voice-of-all-things#readme">專案說明 ↗</a><a href="https://github.com/jaylooloomi/voice-of-all-things/archive/refs/heads/main.zip">下載專案 ZIP ↓</a><a href="#top">回到頂端 ↑</a></div>
+</footer>
 <script src="catalog.js"></script>
 <script src="levels.js"></script>
-<script>
-const $=selector=>document.querySelector(selector)
-const grid=$('main'), info=$('output'),level=$('#level')
-let group='cat',current=null,context,serial=0
-function gain(id){
- return level.value/100*($('#match').checked?levels[id]:1)
-}
-function update(){
- if(!current)return
- if(current.node)current.node.gain.setTargetAtTime(gain(current.id),context.currentTime,.004)
- else current.player.volume=Math.min(1,gain(current.id))
-}
-level.oninput=$('#match').onchange=update
-function halt(){
- ++serial
- const previous=current
- current=null
- grid.querySelector('.active')?.classList.remove('active')
- info.textContent=''
- if(!previous)return
- if(previous.node){
-  const t=context.currentTime
-  previous.node.gain.cancelScheduledValues(t)
-  previous.node.gain.setTargetAtTime(0,t,.001)
-  previous.source.stop(t+.008)
- }else previous.player.pause()
-}
-$('#stopBtn').onclick=halt
-document.addEventListener('keydown',e=>{if(e.key==='Escape')halt()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()})
-async function play(id,button){
- halt()
- const ticket=serial
- button.className='active'
- info.textContent=id
- const done=()=>{if(ticket===serial){current=null;halt()}}
- try{
-  const url='sounds/'+id+'.wav'
-  if(location.protocol==='file:'||!window.AudioContext){
-   const player=new Audio(url)
-   current={id,player}
-   update()
-   player.onended=done
-   await player.play()
-  }else{
-   context??=new AudioContext({latencyHint:'interactive'})
-   const earliest=context.currentTime+.009
-   await context.resume()
-   const response=await fetch(url)
-   const buffer=await context.decodeAudioData(await response.arrayBuffer())
-   if(ticket!==serial)return
-   const source=context.createBufferSource(),node=context.createGain()
-   source.buffer=buffer
-   source.connect(node).connect(context.destination)
-   const t=Math.max(earliest,context.currentTime)
-   node.gain.setValueAtTime(0,t)
-   node.gain.linearRampToValueAtTime(gain(id),t+.005)
-   source.onended=done
-   current={id,source,node}
-   source.start(t)
-  }
- }catch(error){
-  if(ticket===serial){halt();info.textContent='播放失敗，請檢查 WAV 檔'}
- }
-}
-function show(next){
- halt()
- group=next
- grid.replaceChildren()
- for(const id of ['cat','bird']) $('#'+id).setAttribute('aria-pressed',id===group)
- for(const [id,ms,hz] of calls){
-  const kind=ms<500?'短叫':ms<1000?'中段':'長叫'
-  if(!id.startsWith(group)||!id.includes($('#query').value.trim().toLowerCase()))continue
-  if($('#length').value&&$('#length').value!==kind)continue
-  const btn=document.createElement('button')
-  btn.innerHTML='▶ '+(group==='cat'?'貓叫 ':'鳥鳴 ')+id.slice(-2)+' · '+kind+'<small>'+ms+' ms · '+hz+' Hz</small>'
-  btn.onclick=()=>play(id,btn)
-  grid.append(btn)
- }
- $('#count').textContent=grid.children.length+' 段'
-}
-for(const id of ['cat','bird']) $('#'+id).onclick=()=>{$('#query').value='';show(id)}
-$('#query').oninput=$('#length').onchange=()=>show(group)
-show(group)
-</script></html>
+<script src="waveforms.js"></script>
+<script src="landing.js"></script>
+</body></html>

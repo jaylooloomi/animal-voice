@@ -18,6 +18,27 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(f'http://127.0.0.1:{server.server_port}/')
+    for width in (320, 390, 768, 1360):
+        page.set_viewport_size(dict(width=width,height=880))
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert page.locator("main svg.wave").count()==50
+    page.locator("#samples button").last.click()
+    page.wait_for_function("current?.id==='bird06'")
+    page.locator("#samples button").last.click()
+    assert page.evaluate("!current")
+    page.click('a[href="#library"] >> nth=0')
+    page.fill('#query','37')
+    page.select_option('#length','長叫')
+    assert page.locator('#empty').is_visible()
+    page.click('#empty button')
+    assert page.locator('main button').count()==1
+    assert page.locator('main button').get_attribute('data-call')=='cat37'
+    page.select_option('#length','短叫')
+    page.click('#bird')
+    assert page.input_value('#query')==page.input_value('#length')==''
+    page.fill('#query','鳥鳴 37')
+    assert page.locator('main button').get_attribute('data-call')=='bird37'
+    page.set_viewport_size(dict(width=375,height=800))
     for group in ('cat','bird'):
         page.click('#'+group)
         assert page.locator('main button').count()==50

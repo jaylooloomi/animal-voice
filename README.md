@@ -1,65 +1,96 @@
 # 動物之聲 · Voice of All Things
 
-[自動測試與發布驗收](VALIDATION.md)
+用 C++17 合成貓叫與鳥鳴。你可以先從 **50 段貓叫、50 段鳥鳴** 裡挑一段試聽，也可以在瀏覽器設計自己的叫聲，對照 A/B 版本，再匯出 48 kHz、24 位元 WAV。
 
-**新增純程序合成器** · [離線網頁](synth.html) · [100 組預設、編譯及使用說明](SYNTH.md)
+**[下載完整專案 ZIP](https://github.com/jaylooloomi/voice-of-all-things/archive/refs/heads/main.zip)**　·　[下載單檔合成器](https://github.com/jaylooloomi/voice-of-all-things/raw/refs/heads/main/synth.html)　·　[下載使用體驗報告](https://github.com/jaylooloomi/voice-of-all-things/raw/refs/heads/main/review.html)
 
-Animal Synth 使用手寫音型與 C++ 振盪器，不讀取 ESC-50。下載後開啟 synth.html 即可調音、A/B 試聽及匯出 WAV。以下 Animal Studio 為原有的錄音重建版本。
+![動物之聲首頁，包含貓叫與鳥鳴試聽、合成器入口和音庫波形](assets/landing.jpg)
 
-**Animal Studio 0.4 開發預覽版** · [安裝、調音與外掛手冊](STUDIO.md) · [測試結果與產品路線圖](ROADMAP.md)
+## 第一次使用
 
-支援四聲部 MIDI、獨立音高和時長、氣息、固定種子、批次 24 位元匯出。下方是最簡試聽方式。
+下載 ZIP 並完整解壓，雙擊 **`index.html`**。直接在 GitHub 點開 HTML 檔會看到原始碼，請先將檔案存到本機。
 
-C++17 加法合成器，附 50 段貓叫、50 段鳥鳴和繁體中文試聽頁。每段取自不同的錄音時間區間，同一錄音可有多段。這些編號不代表不同物種、個體或語意。
+| 想做什麼 | 開啟哪個檔案 | 可以試試 |
+|---|---|---|
+| 聽一段叫聲 | `index.html` | 按「聽貓叫」或「聽鳥鳴」。往下可依編號及時長篩選，再按一次同張卡片或 Esc 停止。 |
+| 設計音色 | `synth.html` | 選「拱形喵聲」變體 3，切到 B，把音高設為 0.88、時長設為 1.28，再與 A 比較。 |
+| 查看操作實測 | `review.html` | 查看 3 位 AI 代理的桌面、觸控模擬與音庫操作紀錄，放大 9 張截圖，試聽 2 段原始匯出。 |
 
-## 試聽
+合成器與實測報告都可單檔離線開啟。首頁需要保留同目錄的樣式、腳本、`assets/` 和 `sounds/`。如果瀏覽器限制本機播放，可在專案根目錄執行下列指令，再開啟 [本機首頁](http://127.0.0.1:8000/)。
 
-[下載 ZIP](https://github.com/jaylooloomi/voice-of-all-things/archive/refs/heads/main.zip)，解壓後保留目錄結構，開啟 index.html。若瀏覽器限制本機檔案，在專案目錄執行以下指令，再開啟 [本機試聽頁](http://127.0.0.1:8000/)。
-
-```sh
+~~~sh
 python3 -m http.server 8000 --bind 127.0.0.1
-```
+~~~
 
-先用耳機自己聽。若有貓在場，請把裝置音量調低，保持距離，只播一次並觀察。若牠躲避、壓耳或焦躁就停止。部分來源包含嚎叫，可能令動物緊張。請勿用於引誘野鳥。本工具沒有驗證動物語意或溝通效果。
+> **請先調低裝置音量。** 若有貓在場，請保持距離，讓牠自由離開。若牠躲避、壓耳或焦躁就停止。請勿用來引誘野鳥。叫聲編號代表不同片段或設定，尚未驗證動物語意或溝通效果。
 
-## 編譯與調音
+## 選擇合成方式
 
-在專案根目錄執行。合成只需要支援 C++17 的編譯器與標準函式庫。
+| | Animal Studio · 錄音重建 | Animal Synth · 純程序合成 |
+|---|---|---|
+| 聲音來源 | 分析 ESC-50 錄音，再由振盪器重建 | 手寫 20 種音型，每種 5 個變體 |
+| 瀏覽器 | 首頁音庫，100 段預先合成的 WAV | C++ 編譯為 WebAssembly，100 組可調預設 |
+| 識別碼 | `cat01`–`cat50`、`bird01`–`bird50` | `feline01`–`feline50`、`avian01`–`avian50` |
+| 適合用途 | 按波形、時長與主要頻率挑選片段 | 調整音高、時長、音色、氣息、微動和種子 |
+| 操作文件 | [Studio 手冊](STUDIO.md) | [Synth 音型索引與手冊](SYNTH.md) |
 
-```sh
+兩版都提供 C++ 命令列工具，另可透過 JUCE 建置四聲部 MIDI 桌面樂器和 VST3。**目前為開發預覽版**。Linux 已完成編譯與 VST3 宿主測試，Windows、macOS 原生驗收及 AU 驗證仍待完成。網頁報告記錄的是版本 `4909e3d`，新版首頁已加入零結果提示和清除時長限制的按鈕。
+
+## 用 C++ 批次匯出
+
+只需支援 C++17 的編譯器與標準函式庫。請從專案根目錄執行範例，輸出至 `exports/`，保留網站內建音檔。
+
+~~~sh
+# Animal Studio，音高降至 0.92 倍，時長不變
 g++ -O3 -std=c++17 main.cpp -o voice
 ./voice list
-./voice cat01 0.92
-./voice bird07 1.08
-./voice all
-```
+./voice cat01 0.92 --match --out exports
 
-第二個參數是頻率倍率（0.65 到 1.5，預設 1），時長保持不變。會覆寫 sounds/ 中同名 WAV，重新執行 all 可還原。網頁播放預先合成的檔案，改音後請重新整理。卡片顯示預設模型的時長與強音區主頻中位數，主頻不一定等於基頻。
+# Animal Synth，產生五個有細微音高變化的鳥鳴版本
+g++ -O3 -std=c++17 -DPROCEDURAL_ONLY main.cpp -o synth
+./synth avian23 --variation 0.3 --seed 18 --copies 5 --rate 48000 --bits 24 --out exports
+~~~
 
-靈感來自 [Firing Order](https://github.com/Meenic/firing-order)。此處採用錄音分析後再合成。analyze.py 按音量包絡切段，以頻譜能量集中度、強度及時長排序，每個來源檔最多取四段。每 220 個取樣點取一次 1024 點 Hann 窗，保留最多 18 個頻譜峰的頻率、振幅和相位。main.cpp 追蹤相鄰幀的峰值，以連續相位振盪器、線性滑音與平滑相位修正重建波形。執行時只讀 voices.txt，不需原始錄音。背景聲可能殘留，快速顫音和大幅移調可能產生失真。
+音高倍率範圍為 0.65 到 1.5，預設為 1。輸出會覆寫同名檔案。省略 `--out` 時，Studio 會寫入 `sounds/`，Synth 會寫入 `exports/`。若更動首頁音檔，執行 `python3 waveforms.py` 更新波形。音量校正與時長仍以原模型為準。
+
+## 聲音如何重建
+
+設計靈感來自 [Firing Order](https://github.com/Meenic/firing-order)。Studio 的 `analyze.py` 根據音量包絡切段，以頻譜能量集中度、強度及時長排序，每個來源檔最多取四段。每 220 個取樣點分析一個 1024 點 Hann 窗，保留最多 18 個頻譜峰的頻率、振幅和相位。
+
+`engine.h` 追蹤相鄰幀的峰值，以連續相位振盪器、線性滑音與平滑相位修正合成波形。Studio 預設從 `voices.txt` 載入，氣息效果另讀 `detail.txt`，執行時不需要原始錄音。背景聲可能殘留，快速顫音和大幅移調可能產生失真。Synth 則從 `procedural.h` 建立分音。
 
 ## 驗證與重建
 
-Python 需安裝 numpy、scipy。完整重建另需 GNU Make、awk 和 [ESC-50](https://github.com/karolpiczak/ESC-50) 的 audio 目錄。
+[自動測試及發布驗收](VALIDATION.md) · [匿名聽測流程](STUDIO.md#盲測操作) · [產品路線圖](ROADMAP.md)
 
-```sh
-python3 verify.py
-python3 analyze.py /path/to/ESC-50/audio
-make render
-python3 verify.py /path/to/ESC-50/audio
-```
+預設音庫有 100 段不同的 44.1 kHz、單聲道、16 位元 PCM。卡片波形是各段獨立正規化的振幅概覽，不能直接比較音量。`catalog.txt` 記錄編號、時長、強音區主頻中位數、來源檔和起始幀。主頻不一定是基頻。
 
-預設輸出 100 個不同的 44.1 kHz 單聲道 16 位元 PCM，峰值 12000。catalog.txt 逐行記錄編號、時長、主頻、來源檔及起始幀（乘 220 再除 44100 得秒數）。
-
-與建模來源對齊後，計算分析頻帶內的幅度頻譜與能量包絡餘弦相似度。貓叫約 215–9240 Hz，鳥鳴約 1292–9240 Hz。
+以下為 Studio 預設輸出與建模來源對齊後的餘弦相似度。分析範圍為貓叫約 215–9240 Hz、鳥鳴約 1292–9240 Hz。
 
 | 類別 | 頻譜中位數 | 頻譜最低 | 包絡中位數 |
 |---|---:|---:|---:|
 | 貓叫 | 0.9963 | 0.9851 | 0.9993 |
 | 鳥鳴 | 0.9700 | 0.9447 | 0.9962 |
 
-這是對同一來源的重建測試，未進行人耳盲測或動物行為實驗。
+這些數字只衡量同一來源的重建結果，無法代表人耳自然度、純程序版品質或動物反應。
+
+<details>
+<summary>從 ESC-50 重新產生模型、音檔和波形</summary>
+
+需要 Python 3、NumPy、SciPy、GNU Make、awk、C++17 及 [ESC-50](https://github.com/karolpiczak/ESC-50) 的 audio 目錄。執行前請備份手動修改的音檔及 `review.csv`，重建會覆寫它們。
+
+~~~sh
+python3 verify.py
+python3 analyze.py /path/to/ESC-50/audio
+make render
+python3 profile_calls.py /path/to/ESC-50/audio
+python3 verify.py /path/to/ESC-50/audio
+~~~
+
+</details>
 
 ## 來源與授權
 
-K. J. Piczak, *ESC: Dataset for Environmental Sound Classification*, ACM Multimedia 2015. [資料集與原始署名](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE)。本專案將片段裁切、分析成參數後重新合成。模型資料及合成音檔依 [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) 提供，限非商業使用，轉載請保留 [原作者及個別授權](CREDITS)。署名表使用舊版 .ogg 名稱，對應 WAV 檔名去掉最後的類別編號。
+K. J. Piczak, *ESC: Dataset for Environmental Sound Classification*, ACM Multimedia 2015. [資料集與原始署名](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE)。Studio 的 ESC-50 衍生模型與音檔依 [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) 提供，限非商業使用。轉載請保留 [原作者及個別授權](CREDITS)。署名表沿用舊版 .ogg 名稱，對應 WAV 檔名去掉最後的類別編號。
+
+Animal Synth 無需 ESC-50 資料。商用及散布前仍須核實程式碼、JUCE 和工具鏈的授權條件。
