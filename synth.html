@@ -121,7 +121,37 @@ canvas{height:88px}
  #volume{min-width:0}
 }
 @media(max-width:380px){#knobs{column-gap:12px;font-size:14px}output{padding:2px 6px}}
-#lang{margin:0 0 0 auto;width:108px;padding:6px 10px;font-size:15px;border-radius:24px}
+select{
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffdc40'/%3E%3Cpath d='m7.8 10.3 4.2 4.1 4.2-4.1' fill='none' stroke='%23152a50' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6'/%3E%3C/svg%3E");
+  -webkit-appearance:none;
+  appearance:none;
+}
+#call{
+  background:var(--arrow) right 11px center/24px no-repeat,white;
+  padding-inline:14px 44px;
+}
+@media(max-width:560px){
+  #call{padding-inline:8px 32px;background-position:right 6px center;background-size:21px}
+}
+#lang{
+  --globe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23152a50' stroke-width='1.9'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.4' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E");
+
+  appearance:none;
+  -webkit-appearance:none;
+  margin:0 0 0 auto;
+  width:138px;
+  height:46px;
+  padding:0 35px;
+  border-radius:24px;
+  border:1px solid #fff;
+  font-size:15px;
+  text-align:center;
+  text-align-last:center;
+  background:var(--globe) left 12px center/21px no-repeat,var(--arrow) right 9px center/24px no-repeat,var(--cream);
+  box-shadow:inset 0 2px white,0 3px #dcb888,0 5px 10px #17396129;
+}
+#lang:hover{border-color:#e3aa34}
+#lang:focus-visible{outline:2px solid #16335f;outline-offset:3px}
 .home{margin-left:0;width:162px;justify-content:center}
 nav button{width:132px;padding-inline:4px}
 nav label #volLabel{width:66px}
@@ -149,7 +179,7 @@ aside .tools button{width:86px}
  #kind,#variant{width:51px;font-size:14px}
  .files strong,.files button{width:82px;font-size:14px}
  #animals{row-gap:4px}
- #lang{width:88px;padding:4px;font-size:14px}
+ #lang{width:119px;padding:0 29px;font-size:14px;background-size:17px,20px,auto;background-position:left 8px center,right 6px center,center}
  .home{width:108px;font-size:14px;padding:5px}
  .home svg{display:none}
 }
@@ -157,7 +187,7 @@ aside .tools button{width:86px}
  header{gap:2px}
  header .brand svg{display:none}
  header .brand b{font-size:16px;line-height:1.05}
- #lang{width:78px;padding:0;font-size:14px}
+ #lang{width:110px;padding:0 24px;background-position:left 6px center,right 4px center,center}
  .home{width:78px;font-size:13px}
  nav button{font-size:14px}
  #animals button{font-size:13px}
@@ -165,7 +195,6 @@ aside .tools button{width:86px}
  #animals button[aria-pressed=true]:before{inset:54% 0 0}
  #title{font-size:13px}
  #status{font-size:12px}
- #call{padding-inline:7px}
 }
 #call{height:48px;padding-block:4px}
 #percent{width:64px;flex:none;text-align:center;padding-inline:4px}
@@ -178,10 +207,12 @@ aside .tools button{white-space:nowrap;padding-inline:0;font-size:14px}
 @media(max-width:560px){
  #animals .species{font-size:12px}
  #title{line-height:18px}
- #kind,#variant{width:43px}
+ #kind,#variant{width:34px}
+ article label.line{gap:5px}
  #call{font-size:16px}
  #knobs .line{font-size:13px}
 }
+@media(max-width:360px){#kind{position:absolute;clip-path:inset(50%)}header .brand b{font-size:15px;white-space:nowrap}header .home{width:74px;padding-inline:1px;white-space:nowrap;font-size:13px}header{gap:1px}#lang{width:106px}}
 </style>
 <header><div class="brand"><svg width="38" height="36" viewBox="0 0 42 36" aria-hidden="true">
           <path
@@ -195,7 +226,7 @@ aside .tools button{white-space:nowrap;padding-inline:0;font-size:14px}
         <b>動物之聲</b><small>VOICE OF<br />ALL THINGS</small>
       </div>
 <select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
-<a class="home" href="./?v=desk13"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
+<a class="home" href="./?v=picker14"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
 <h1>動物合成器</h1>
 <div id="animals" role="group" aria-label="選擇動物"></div>
 <nav><button id="play" disabled>▶︎ 試聽</button><button id="stop">■ 停止</button>

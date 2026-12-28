@@ -9,7 +9,7 @@
       content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。"
     />
     <title>動物之聲 · Voice of All Things</title>
-    <link rel="stylesheet" href="web/landing.css?v=desk13" />
+    <link rel="stylesheet" href="web/landing.css?v=picker14" />
   </head>
   <body id="top">
     <header>
@@ -29,7 +29,7 @@
         <a href="#library">試聽音庫</a>
         <a
           class="primary"
-          href="synth.html?v=desk13&amp;animal=cat&amp;preset=5"
+          href="synth.html?v=picker14&amp;animal=cat&amp;preset=5"
           ><svg
             width="24"
             height="24"
@@ -127,9 +127,9 @@
         />
         <select id="length" aria-label="叫聲長度">
           <option value="">全部時長</option>
-          <option value="短叫">短叫 · 小於 0.5 秒</option>
-          <option value="中段">中段 · 0.5 至未滿 1 秒</option>
-          <option value="長叫">長叫 · 1 秒以上</option>
+          <option value="短叫">短叫 &lt; 0.5 秒</option>
+          <option value="中段">中段 0.5–1 秒</option>
+          <option value="長叫">長叫 ≥ 1 秒</option>
         </select>
         <span id="count" aria-live="polite"></span>
         <label class="volume"
@@ -163,6 +163,6 @@
       </div>
     </footer>
     <script src="pets.js?v=desk13"></script>
-    <script src="web/landing.js?v=desk13"></script>
+    <script src="web/landing.js?v=picker14"></script>
   </body>
 </html>
