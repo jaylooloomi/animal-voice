@@ -9,7 +9,7 @@
       content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。"
     />
     <title>動物之聲 · Voice of All Things</title>
-    <link rel="stylesheet" href="web/landing.css?v=clay11" />
+    <link rel="stylesheet" href="web/landing.css?v=board12" />
   </head>
   <body id="top">
     <header>
@@ -29,7 +29,7 @@
         <a href="#library">試聽音庫</a>
         <a
           class="primary"
-          href="synth.html?v=clay11&amp;animal=cat&amp;preset=5"
+          href="synth.html?v=board12&amp;animal=cat&amp;preset=5"
           ><svg
             width="24"
             height="24"
@@ -83,6 +83,7 @@
         </button>
       </div>
       <div class="controls">
+        <output id="statusText" aria-live="polite"></output>
         <div class="tray">
           <span class="device">裝置音量鍵</span>
           <label class="volume"
@@ -108,15 +109,20 @@
           </div>
         </div>
         <p hidden id="audioError" role="alert">
-          播放失敗，請檢查媒體音量。<a target="_blank" rel="noopener"></a>
+          播放失敗，請檢查媒體音量。<a
+            id="direct"
+            target="_blank"
+            rel="noopener"
+          ></a>
         </p>
       </div>
       <main aria-label="聲音列表"></main>
-      <div class="filters">
+      <div class="filters" role="search" aria-label="音庫工具">
+        <b>音庫工具</b>
         <input
           type="search"
           id="query"
-          placeholder="編號或音型"
+          placeholder="搜尋編號或音型"
           aria-label="搜尋編號或音型"
         />
         <select id="length" aria-label="叫聲長度">
@@ -129,7 +135,7 @@
         <label class="volume"
           ><input type="checkbox" checked id="match" />音量匹配</label
         >
-        <output id="statusText" aria-live="polite"></output>
+
         <a id="designCall">調整這類聲音 ↗</a>
         <strong hidden id="category"></strong>
       </div>
@@ -137,30 +143,15 @@
         <p></p>
         <button class="secondary"></button>
       </div>
-      <p class="hint">
-        波形顯示各段的相對振幅。輸入原編號可搜尋全部版本，點同一張卡片可停止播放。
-      </p>
     </section>
     <section class="feature">
       <h2>人氣試聽</h2>
       <div id="samples" aria-label="精選試聽"></div>
-      <div class="quick">
-        <label class="volume"
-          >音量 <input type="range" min="0" max="100" value="55" id="heroLevel"
-        /></label>
-        <span class="device">請用裝置音量鍵</span>
-        <span id="heroStatus" role="status">點選試聽</span>
-        <a id="direct" hidden target="_blank" rel="noopener">開啟 WAV ↗</a>
-      </div>
     </section>
     <footer>
       <p>
-        7 類動物、70 種叫聲，全部由 C++
-        合成。請先降低音量，動物若有不安請立即停止。
-      </p>
-      <p>
-        首頁與合成器使用同一套 C++
-        聲源與共鳴模型。動物語意與溝通效果尚未驗證，請勿引誘野鳥。
+        70 種叫聲由 C++
+        合成，動物溝通效果尚未驗證。請先調低音量，動物若有不安請立即停止。
       </p>
       <div>
         <a href="https://github.com/jaylooloomi/voice-of-all-things#readme"
@@ -171,7 +162,7 @@
         ><a href="#top">回到頂端 ↑</a>
       </div>
     </footer>
-    <script src="pets.js?v=clay11"></script>
-    <script src="web/landing.js?v=clay11"></script>
+    <script src="pets.js?v=board12"></script>
+    <script src="web/landing.js?v=board12"></script>
   </body>
 </html>

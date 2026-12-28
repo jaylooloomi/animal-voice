@@ -2,8 +2,6 @@ const $ = (selector) => document.querySelector(selector);
 const grid = $("main"),
   info = $("#statusText"),
   level = $("#level");
-const heroLevel = $("#heroLevel"),
-  heroStatus = $("#heroStatus");
 let petURL;
 const categories = petGroups;
 let group = "cat",
@@ -28,10 +26,11 @@ function gain(id) {
   );
 }
 function report(message, id = "") {
-  heroStatus.textContent = message;
+  info.toggleAttribute("data-alert", message === "請調高音量" || message.startsWith("合成失敗"));
   info.textContent = id ? id + " " + message : "";
 }
 function update() {
+  if (!current) report("");
   level.style.setProperty("--fill", level.value + "%");
   $("#percent").textContent = level.value + "%";
   if (!current) return;
@@ -47,15 +46,7 @@ function update() {
   if (current.started)
     report(level.valueAsNumber ? "播放中" : "靜音", current.id);
 }
-level.oninput = () => {
-  heroLevel.value = level.value;
-  update();
-};
-heroLevel.oninput = () => {
-  level.value = heroLevel.value;
-  update();
-};
-$("#match").onchange = update;
+level.oninput = $("#match").onchange = update;
 
 function halt(message = "點選試聽", id = "") {
   const prev = current;
@@ -124,9 +115,6 @@ function failed(clip) {
   const link = message.querySelector("a");
   link.href = clip.url;
   link.textContent = "直接開啟 " + clip.id + ".wav";
-  const heroLink = $("#direct");
-  heroLink.href = clip.url;
-  heroLink.hidden = false;
 }
 // The backup path is independent of the media element's streaming decoder.
 // Stop or a later selection invalidates every pending asynchronous step.
@@ -177,7 +165,6 @@ function play(id, button) {
   }
   halt();
   $("#audioError").hidden = true;
-  $("#direct").hidden = true;
   if (!level.valueAsNumber && !deviceVolume) {
     report("請調高音量", id);
     return;
@@ -260,15 +247,15 @@ function clip(id, html, style, label) {
   button.onclick = () => play(id, button);
   return button;
 }
-for (const [id, title] of [
-  ["cat05", "貓咪 05"],
-  ["dog03", "狗狗 03"],
-  ["bird06", "鳥鳴 06"],
+for (const [id, title, portrait] of [
+  ["cat05", "貓咪 05",0],
+  ["dog03", "狗狗 03",1],
+  ["bird06", "鳥鳴 06",6],
 ]) {
   $("#samples").append(
     clip(
       id,
-      '<span class="icon"></span>' + title + wave(id),
+      '<i aria-hidden="true" class="toy t'+portrait+'"></i><span>'+title+'</span>'+wave(id)+'<span class="icon"></span>',
       "sample",
       title + " " + id,
     ),
@@ -291,7 +278,7 @@ const curated = {
 let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
-  return "synth.html?v=clay11&animal=" + animal + "&preset=" + slot;
+  return "synth.html?v=board12&animal=" + animal + "&preset=" + slot;
 }
 function updateDesignCall() {
   const slot = lastPlayed.get(group);

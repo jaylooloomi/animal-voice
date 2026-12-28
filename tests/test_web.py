@@ -44,12 +44,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
           return a.length===b.length && a.every((v,j)=>v===b[j])
         }""",index)
     page.keyboard.press('Escape')
-    page.locator('#heroLevel').press('Home')
+    page.locator('#level').press('Home')
     page.locator('#samples button').first.click()
-    assert page.locator('#heroStatus').inner_text()=='請調高音量'
+    assert '請調高音量' in page.locator('#statusText').text_content()
     assert page.evaluate('!current && level.valueAsNumber===0')
     page.locator('#level').press('End')
-    assert page.locator('#heroLevel').input_value()=='100'
+    assert page.locator('#percent').inner_text()=='100%'
+    assert page.locator('#samples .toy').count()==3
     page.locator("#samples button").last.click()
     page.wait_for_function("current?.id==='bird06' && current.started && current.player.currentTime>0")
     page.locator("#samples button").last.click()
