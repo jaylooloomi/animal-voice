@@ -6,6 +6,20 @@
 
 **[下載完整專案 ZIP](https://github.com/jaylooloomi/voice-of-all-things/archive/refs/heads/main.zip)**　·　[下載單檔合成器](https://github.com/jaylooloomi/voice-of-all-things/raw/refs/heads/main/synth.html)　·　[下載使用體驗報告](https://github.com/jaylooloomi/voice-of-all-things/raw/refs/heads/main/review.html)
 
+### 鳥鳴音庫
+
+50 段原音全數保留，可搜尋中文鳥名。依 [片段索引](catalog.txt) 對照 [原錄音標題](CREDITS)，以下標籤描述來源，個別片段未經鳥類專家鑑定。
+
+| 編號 | 來源標示 |
+|---|---|
+| 10、14 | 歌鶇 Song thrush |
+| 26、29、43 | 灰白喉林鶯 Sylvia communis |
+| 17、24、28、41 | 混鳴錄音含鷦鷯 Wren |
+| 19、25 | 混鳴錄音含黑頂林鶯 Blackcap |
+| 其餘 39 段 | 鳥種待確認 |
+
+合成器的 avian01–50 是通用鳥鳴音型，與首頁同編號的來源無物種對應關係。
+
 ![動物之聲首頁，包含貓叫與鳥鳴試聽、合成器入口和音庫波形](assets/landing.jpg)
 
 ## 第一次使用

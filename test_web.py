@@ -42,6 +42,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     page.select_option('#length','短叫')
     page.click('#bird')
     assert page.input_value('#query')==page.input_value('#length')==''
+    assert page.locator('main small').count()==50
+    for label,count in [('歌鶇',2),('灰白喉林鶯',3),('混鳴',6),('待確認',39)]:
+        page.fill('#query',label)
+        assert page.locator('main button').count()==count
     page.fill('#query','鳥鳴 37')
     assert page.locator('main button').get_attribute('data-call')=='bird37'
     page.set_viewport_size(dict(width=375,height=800))

@@ -257,6 +257,16 @@ for (const [id, title] of [
 const query = $("#query"),
   lengthFilter = $("#length"),
   empty = $("#empty");
+// Original recording titles in CREDITS, matched via catalog.txt.
+function birdLabel(id) {
+  if (!id.startsWith("bird")) return "";
+  const n = Number(id.slice(4));
+  if ([10, 14].includes(n)) return "來源標示 · 歌鶇";
+  if ([26, 29, 43].includes(n)) return "來源標示 · 灰白喉林鶯";
+  if ([17, 24, 28, 41].includes(n)) return "混鳴來源 · 含鷦鷯";
+  if ([19, 25].includes(n)) return "混鳴來源 · 含黑頂林鶯";
+  return "鳥種待確認";
+}
 function show(next) {
   halt();
   group = next;
@@ -267,10 +277,11 @@ function show(next) {
   let matches = 0;
   for (const [id, ms, hz] of calls) {
     const kind = ms < 500 ? "短叫" : ms < 1000 ? "中段" : "長叫";
+    const species = birdLabel(id);
     const name = (group === "cat" ? "貓叫 " : "鳥鳴 ") + id.slice(-2);
     if (
       !id.startsWith(group) ||
-      (!id.includes(key) && !name.replace(" ", "").includes(key))
+      (!id.includes(key) && !(name + species).replace(/\s/g, "").includes(key))
     )
       continue;
     matches++;
@@ -281,6 +292,7 @@ function show(next) {
       " · " +
       kind +
       '<span class="icon"></span></span>' +
+      (species ? "<small>" + species + "</small>" : "") +
       wave(id) +
       '<span class="meta"><span>' +
       ms +
@@ -292,7 +304,7 @@ function show(next) {
         id,
         html,
         "call",
-        name + " " + kind + "，" + ms + " 毫秒，" + hz + " 赫茲",
+        name + " " + kind + " " + species + "，" + ms + " 毫秒，" + hz + " 赫茲",
       ),
     );
   }

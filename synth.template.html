@@ -24,7 +24,7 @@ select{width:100%;margin:8px 0 14px}.tools{margin-top:10px}p{font-size:14px;colo
 <header><strong>VOICE OF ALL THINGS</strong><small>48 kHz · 24 BIT</small></header>
 <h1>Animal Synth <span lang="zh-Hant">動物之聲</span></h1>
 <nav><button id="play" disabled>▶ 試聽</button><button id="stop">■ 停止</button>
-<label class="tools" style="margin:0">音量 <input type="range" id="volume" value="10" min="0" max="100"></label>
+<label class="tools" style="margin:0">音量 <input type="range" id="volume" value="55" min="0" max="100"></label>
 <button id="export" disabled>匯出 WAV</button></nav>
 <p id="notice" role="status">正在載入合成器…</p>
 <main><article>
@@ -45,10 +45,16 @@ const $=id=>document.getElementById(id)
 const names=['拱形喵聲','上揚喵聲','下滑喵聲','兩聲短喵','低聲呢喃','顫音','高音短叫','長音','呼嚕','沙啞低鳴','上滑音','下滑音','哨音','連續短鈴','轉音','咕咕聲','碎鳴','回勾音','振翅顫音','粗鳴']
 const specs=[['音高',.65,1.5,.01,1],['時長',.5,2,.01,1],['音色包絡',.7,1.4,.01,1],['氣息',0,1,.01,.17],['音高微動',0,1,.01,.1],['隨機種子',1,99999,1,42]]
 const defaults=()=>specs.map(s=>s[4])
-let params=[2,...defaults()],other=params.slice(),side='A',historyStack=[],context,playing,token=0,engine,audio,redraw
+let params=[2,...defaults()],other=params.slice(),side='A',historyStack=[],otherHistory=[],context,playing,token=0,engine,audio,redraw
 function remember(){historyStack.push(params.slice());if(historyStack.length>50)historyStack.shift()}
 function stop(){
  token++
+ clearTimeout(timer)
+ if(playing?.player){
+  playing.player.pause()
+  URL.revokeObjectURL(playing.player.src)
+  playing=null
+ }
  if(playing){
   const {node,source}=playing,t=context.currentTime
   node.gain.cancelScheduledValues(t)
@@ -68,7 +74,7 @@ function refresh(){
  ;[...$('buttons').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===id%5))
  $('undo').disabled=!historyStack.length
  $('compare').textContent=side==='A'?'切換至 B':'切換至 A'
- $('title').textContent=side+'  /  '+names[which]
+ $('title').textContent=side+' / '+(bird?'通用鳥鳴 · ':'')+names[which]
  $('code').textContent=(bird?'avian':'feline')+String(id%50+1).padStart(2,'0')
  specs.forEach((s,i)=>{$('p'+i).value=params[i+1];$('o'+i).textContent=params[i+1].toFixed(i===5?0:2)})
  audio=null
@@ -112,29 +118,67 @@ specs.forEach(([name,min,max,step],i)=>{
  $('p'+i).oninput=e=>{if(!pending)remember();pending=true;params[i+1]=e.target.valueAsNumber;refresh()}
  $('p'+i).onchange=()=>pending=false
 })
-$('compare').onclick=()=>{[params,other]=[other,params];side=side==='A'?'B':'A';historyStack=[];refresh()}
+$('compare').onclick=()=>{[params,other]=[other,params];side=side==='A'?'B':'A';[historyStack,otherHistory]=[otherHistory,historyStack];refresh()}
 $('undo').onclick=()=>{if(historyStack.length)params=historyStack.pop();refresh()}
 $('reset').onclick=()=>{remember();params=[params[0],...defaults()];refresh()}
 $('stop').onclick=stop
 document.onkeydown=e=>{if(e.key==='Escape')stop()}
 document.onvisibilitychange=()=>{if(document.hidden)stop()}
-$('volume').oninput=()=>playing?.node.gain.setTargetAtTime($('volume').value/100,context.currentTime,.005)
+let timer
+window.addEventListener('pagehide',stop)
+const volume=()=>$('volume').valueAsNumber/100
+$('volume').oninput=()=>{
+ if(playing?.player)stop()
+ else if(playing)playing.node.gain.setTargetAtTime(volume(),context.currentTime,.005)
+}
+function fail(ticket){
+ if(token!==ticket)return
+ stop()
+ $('status').textContent='無法播放，請匯出 WAV 或換瀏覽器'
+}
+function nativePlay(ticket){
+ if(token!==ticket)return
+ clearTimeout(timer)
+ try{
+  const player=new Audio()
+  playing={player}
+  const gain=volume()
+  player.src=URL.createObjectURL(wav(render().map(v=>v*gain),2))
+  player.setAttribute('playsinline','')
+  player.onended=()=>{if(token===ticket)stop()}
+  player.onerror=()=>fail(ticket)
+  timer=setTimeout(()=>fail(ticket),3000)
+  player.play().then(()=>{
+   if(token!==ticket)return
+   clearTimeout(timer)
+   $('status').textContent='播放中'
+  }).catch(()=>fail(ticket))
+ }catch{fail(ticket)}
+}
 $('play').onclick=async()=>{
  stop()
+ if(!volume()){$('status').textContent='音量為零，請調高音量';return}
  const ticket=token
- context??=new AudioContext({latencyHint:'interactive'})
- await context.resume()
- if(token!==ticket)return
- const data=render(),buffer=context.createBuffer(1,data.length,48000)
- buffer.copyToChannel(data,0)
- const source=context.createBufferSource(),node=context.createGain()
- source.buffer=buffer
- node.gain.value=$('volume').value/100
- source.connect(node).connect(context.destination)
- source.onended=()=>{if(token===ticket){playing=null;$('status').textContent='待機'}}
- playing={source,node}
- source.start(context.currentTime+.009)
- $('status').textContent='播放中'
+ $('status').textContent='準備播放'
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+ try{
+  if(!context||context.state==='closed')context=new AudioContext({latencyHint:'interactive'})
+  timer=setTimeout(()=>nativePlay(ticket),1200)
+  await context.resume()
+  if(token!==ticket||playing)return
+  clearTimeout(timer)
+  if(context.state!=='running')return nativePlay(ticket)
+  const data=render(),buffer=context.createBuffer(1,data.length,48000)
+  buffer.copyToChannel(data,0)
+  const source=context.createBufferSource(),node=context.createGain()
+  source.buffer=buffer
+  node.gain.value=volume()
+  source.connect(node).connect(context.destination)
+  source.onended=()=>{if(token===ticket){playing=null;$('status').textContent='待機'}}
+  source.start(context.currentTime+.009)
+  playing={source,node}
+  $('status').textContent='播放中'
+ }catch{if(!playing)nativePlay(ticket)}
 }
 function download(blob,ext){
  const a=document.createElement('a')
@@ -154,16 +198,17 @@ $('file').onchange=async e=>{
   remember();params=p;refresh()
  }catch{$('status').textContent='設定檔無效'}
 }
-$('export').onclick=()=>{
- const x=render(),bytes=x.length*3
+function wav(x,width){
+ const bytes=x.length*width
  const buf=new ArrayBuffer(44+bytes+(bytes%2)),d=new DataView(buf)
  const ascii=(i,s)=>[...s].forEach((c,j)=>d.setUint8(i+j,c.charCodeAt(0)))
  ascii(0,'RIFF');ascii(8,'WAVEfmt ');ascii(36,'data')
- for(const [off,val] of [[4,buf.byteLength-8],[16,16],[24,48000],[28,144000],[40,bytes]])d.setUint32(off,val,true)
- for(const [off,val] of [[20,1],[22,1],[32,3],[34,24]])d.setUint16(off,val,true)
- x.forEach((v,i)=>{const s=Math.round(v*8388607);for(let j=0;j<3;j++)d.setUint8(44+i*3+j,s>>(j*8))})
- download(new Blob([buf],{type:'audio/wav'}),'.wav')
+ for(const [off,val] of [[4,buf.byteLength-8],[16,16],[24,48000],[28,48000*width],[40,bytes]])d.setUint32(off,val,true)
+ for(const [off,val] of [[20,1],[22,1],[32,width],[34,8*width]])d.setUint16(off,val,true)
+ x.forEach((v,i)=>{const s=Math.round(v*(width===3?8388607:32767));for(let j=0;j<width;j++)d.setUint8(44+i*width+j,s>>(j*8))})
+ return new Blob([buf],{type:'audio/wav'})
 }
+$('export').onclick=()=>download(wav(render(),3),'.wav')
 refresh()
 const noFile=()=>8
 WebAssembly.instantiate(Uint8Array.from(atob('WASM_BASE64'),c=>c.charCodeAt(0)),{wasi_snapshot_preview1:{fd_close:noFile,fd_seek:noFile,fd_write:noFile}}).then(({instance})=>{
