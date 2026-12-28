@@ -63,10 +63,22 @@ python3 listening.py /path/to/ESC-50/audio sessions/S01 123
 python3 -m http.server 8001 --bind 127.0.0.1 --directory sessions/S01/listen
 ~~~
 
-開啟 http://127.0.0.1:8001/ ，評分完成後將 ratings.csv 存入 sessions/S01/。每個目錄只對應一人。所有人完成後執行下列指令。報表依聽者與來源交叉重抽樣 2000 次估計平均分數差的信賴區間。沒有收滿預定樣本前不作發布決策。
+開啟 http://127.0.0.1:8001/ ，評分完成後將下載的 ratings-編號.csv 原檔存入 sessions/S01/。每個目錄只對應一人。所有人完成後執行下列指令。報表依聽者與來源交叉重抽樣 2000 次估計平均分數差的信賴區間。沒有收滿預定樣本前不作發布決策。
 
 ~~~sh
 python3 listening.py score sessions/S01 sessions/S02
 ~~~
+
+### 一次產生 20 份匿名題組
+
+~~~sh
+python3 listening.py group /path/to/ESC-50/audio sessions/study 460120 20
+python3 test_listening.py sessions/study
+python3 listening.py score-group sessions/study
+~~~
+
+第一行建立新目錄與 S01 至 S20。每個題組只給一人，只展示該題組的 listen/ 子目錄。種子和 key.csv 留給主持人。新研究請使用與之前各批次不重疊的整數種子區間。聽者須聽完四段才可提交該組，頁面未保存中途進度。瀏覽器在本機產生評分檔，不會上傳。
+
+第二行是選用的功能測試，需安裝 Playwright 與 Chromium。測試使用暫存資料，不會寫入真人評分。第三行需等待回收全部題組才執行，若有缺漏、編號錯配或同一題組重複計入，程式會停止。計分只需要 Python 和 NumPy。早期無編號的舊題組仍可用原本的 ratings.csv，但無法確認評分與題組是否一致。
 
 詳細的發展目標與發布門檻見 [ROADMAP.md](ROADMAP.md)。

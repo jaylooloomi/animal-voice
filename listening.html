@@ -9,32 +9,57 @@ input{width:85px}
 </style>
 <h1>叫聲自然度聽測</h1>
 <p>請在沒有動物的安靜環境戴耳機，先調低音量。每段按自然度從 0（非常人工）到 100（非常自然）評分。可重聽，Esc 停止。</p>
-<h2></h2><form><section></section><button>下一組</button></form>
+<p>每組四段都需完整聽過一次才能繼續。請勿填寫姓名。評分只會下載到本機，重新整理會清除進度。</p>
+<h2></h2>
+<form><section></section><p role="status"></p><button id="next" disabled>下一組</button></form>
+<footer><small>音源改編自 K. J. Piczak 的 ESC-50，經裁切、合成或濾波與音量校正。限非商用。<a href="CREDITS.txt">逐段署名</a> · <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></small></footer>
 <script>
+const session='SESSION_TOKEN'
 const form=document.querySelector('form'),area=document.querySelector('section')
-const player=new Audio()
-player.volume=.2
-let trial=1,rows=['trial,item,score,issue']
-document.onkeydown=e=>{if(e.key==='Escape')player.pause()}
+const statusLine=document.querySelector('[role="status"]'),next=document.querySelector('#next')
+let player=null,trial=1,rows=['trial,item,score,issue,session']
+function stop(){
+ if(player){player.pause();player=null}
+}
+document.onkeydown=e=>{if(e.key==='Escape')stop()}
+document.onvisibilitychange=()=>{if(document.hidden)stop()}
 function render(){
  document.querySelector('h2').textContent=trial+' / 24'
  area.replaceChildren()
+ next.disabled=true
+ statusLine.textContent='已聽完 0 / 4'
  for(const item of 'ABCD'){
   const div=document.createElement('div')
-  div.innerHTML='<button type="button">▶ '+item+'</button><input type="number" required min="0" max="100" placeholder="分數" aria-label="'+item+' 分數"><select aria-label="'+item+' 主要問題"><option>無</option><option>金屬感</option><option>顫動</option><option>底噪</option><option>尾音突兀</option></select>'
-  div.firstChild.onclick=()=>{player.src=trial+item+'.wav';player.play()}
+  div.innerHTML='<button type="button">▶ '+item+'</button><input type="number" required disabled min="0" max="100" placeholder="分數" aria-label="'+item+' 分數"><select disabled aria-label="'+item+' 主要問題"><option>無</option><option>金屬感</option><option>顫動</option><option>底噪</option><option>尾音突兀</option></select>'
+  div.firstChild.onclick=()=>{
+   stop()
+   const sound=new Audio(trial+item+'.wav')
+   player=sound
+   sound.volume=.2
+   sound.onended=()=>{
+    if(player!==sound)return
+    player=null
+    div.firstChild.textContent='✓ '+item
+    div.children[1].disabled=div.children[2].disabled=false
+    const heard=area.querySelectorAll('input:enabled').length
+    statusLine.textContent='已聽完 '+heard+' / 4'
+    next.disabled=heard!==4
+   }
+   sound.play().catch(()=>{if(player===sound)statusLine.textContent='無法播放。請確認已完整解壓縮所有音檔。'})
+  }
   area.append(div)
  }
- if(trial===24)form.lastElementChild.textContent='下載評分'
+ if(trial===24)next.textContent='下載評分'
 }
 form.onsubmit=e=>{
  e.preventDefault()
- player.pause()
- for(const [i,div] of [...area.children].entries())rows.push([trial,'ABCD'[i],div.children[1].valueAsNumber,div.children[2].value].join(','))
+ if(next.disabled||trial>24||!form.checkValidity())return
+ stop()
+ for(const [i,div] of [...area.children].entries())rows.push([trial,'ABCD'[i],div.children[1].valueAsNumber,div.children[2].value,session].join(','))
  if(++trial<=24)return render()
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}))
- a.download='ratings.csv'
+ a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'}))
+ a.download='ratings-'+session+'.csv'
  a.textContent='再次下載評分'
  form.replaceChildren(a)
  a.click()
