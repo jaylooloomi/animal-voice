@@ -9,7 +9,7 @@
       content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。"
     />
     <title>動物之聲 · Voice of All Things</title>
-    <link rel="stylesheet" href="web/landing.css?v=picker14" />
+    <link rel="stylesheet" href="web/landing.css?v=sky15" />
   </head>
   <body id="top">
     <header>
@@ -51,6 +51,17 @@
     </header>
     <noscript>請開啟 JavaScript 以使用音庫播放器。</noscript>
     <section id="library" aria-label="試聽音庫">
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <filter id="lettering" color-interpolation-filters="sRGB">
+            <!-- The navy and gold artwork has less blue than the sky. -->
+            <feColorMatrix type="matrix" values="1 0 0 0 0
+                                                 0 1 0 0 0
+                                                 0 0 1 0 0
+                                                 0 0 -1.7 0 1.52"/>
+          </filter>
+        </defs>
+      </svg>
       <h1>
         <img
           width="1536"
