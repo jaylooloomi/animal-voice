@@ -1,0 +1,16 @@
+# Publish the instrument without legacy Studio data, media or listening demos.
+exclude:
+  - sounds
+  - voices.txt
+  - detail.txt
+  - catalog.txt
+  - catalog.js
+  - levels.js
+  - waveforms.js
+  - review.html
+  - web/listening.html
+  - web/synth.template.html
+  - web/pets.template.js
+  - tools
+  - tests
+  - src

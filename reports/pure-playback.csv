@@ -1,0 +1,351 @@
+preset,browser,mode,peak_dBFS,energy_per_source_sample_dBFS,capture_frames,source_frames
+avian01,WebKit,desktop,-19.2,-30.45,43119,32087
+avian02,WebKit,touch simulation,-20.02,-30.63,48635,33284
+avian03,Chromium,desktop,-19.23,-30.49,53245,35200
+avian04,Chromium,touch simulation,-19.37,-30.52,52886,37595
+avian05,WebKit,desktop,-20.0,-30.62,50663,39271
+avian06,WebKit,touch simulation,-20.12,-30.52,38648,27537
+avian07,Chromium,desktop,-20.24,-30.56,46821,29932
+avian08,Chromium,touch simulation,-20.32,-30.57,42091,30171
+avian09,WebKit,desktop,-20.67,-31.54,46372,32566
+avian10,WebKit,touch simulation,-21.32,-30.63,47745,35439
+avian11,Chromium,desktop,-22.37,-30.63,40469,26819
+avian12,Chromium,touch simulation,-22.22,-30.49,57647,28974
+avian13,WebKit,desktop,-22.08,-30.92,42964,30411
+avian14,WebKit,touch simulation,-22.37,-31.23,40910,29214
+avian15,Chromium,desktop,-21.92,-30.45,42620,31129
+avian16,Chromium,touch simulation,-19.46,-30.49,63524,44539
+avian17,WebKit,desktop,-19.76,-30.5,59333,46933
+avian18,WebKit,touch simulation,-20.08,-30.52,60518,48610
+avian19,Chromium,desktop,-19.22,-30.55,72242,50765
+avian20,Chromium,touch simulation,-19.28,-30.58,66271,51244
+avian21,WebKit,desktop,-21.14,-31.87,80263,67527
+avian22,WebKit,touch simulation,-20.56,-31.16,87133,75668
+avian23,Chromium,desktop,-20.04,-30.47,93874,82373
+avian24,Chromium,touch simulation,-20.84,-30.48,97440,84767
+avian25,WebKit,desktop,-21.6,-30.49,101514,89078
+avian26,WebKit,touch simulation,-19.15,-30.39,97943,86444
+avian27,Chromium,desktop,-18.54,-30.39,99854,88599
+avian28,Chromium,touch simulation,-18.67,-30.39,105391,92669
+avian29,WebKit,desktop,-19.11,-30.39,109961,99374
+avian30,WebKit,touch simulation,-18.85,-30.39,119247,106318
+avian31,Chromium,desktop,-19.0,-30.57,54588,43341
+avian32,Chromium,touch simulation,-19.5,-30.6,57989,45976
+avian33,WebKit,desktop,-19.71,-30.64,58560,46933
+avian34,WebKit,touch simulation,-19.65,-30.68,60844,49328
+avian35,Chromium,desktop,-19.7,-30.73,62561,51244
+avian36,Chromium,touch simulation,-21.16,-30.46,45267,33045
+avian37,WebKit,desktop,-20.19,-30.47,47280,35200
+avian38,WebKit,touch simulation,-19.73,-30.49,47852,36397
+avian39,Chromium,desktop,-20.15,-30.5,53618,37834
+avian40,Chromium,touch simulation,-21.09,-30.52,52233,39989
+avian41,WebKit,desktop,-19.64,-30.56,34799,23946
+avian42,WebKit,touch simulation,-18.98,-30.59,36914,25622
+avian43,Chromium,desktop,-20.28,-30.62,35466,24903
+avian44,Chromium,touch simulation,-19.24,-30.64,38686,26101
+avian45,WebKit,desktop,-19.73,-30.68,41323,27537
+avian46,WebKit,touch simulation,-13.78,-30.47,55920,44299
+avian47,Chromium,desktop,-14.02,-30.48,57917,45736
+avian48,Chromium,touch simulation,-13.69,-30.47,62092,50525
+avian49,WebKit,desktop,-15.12,-30.48,66481,54356
+avian50,WebKit,touch simulation,-13.42,-30.48,71040,57948
+capy01,Chromium,desktop,-21.88,-30.49,20306,9099
+capy02,Chromium,touch simulation,-22.32,-30.51,23017,10297
+capy03,WebKit,desktop,-22.49,-30.52,23158,11494
+capy04,WebKit,touch simulation,-22.65,-30.53,22858,11494
+capy05,Chromium,desktop,-22.96,-30.54,23058,12212
+capy06,Chromium,touch simulation,-19.84,-30.51,35666,22988
+capy07,WebKit,desktop,-19.91,-30.52,34765,23467
+capy08,WebKit,touch simulation,-19.58,-30.52,38686,24664
+capy09,Chromium,desktop,-19.7,-30.53,39275,26580
+capy10,Chromium,touch simulation,-20.64,-30.53,40977,27777
+capy11,WebKit,desktop,-18.94,-30.5,36452,24664
+capy12,WebKit,touch simulation,-17.87,-30.51,39360,27298
+capy13,Chromium,desktop,-17.28,-30.52,39143,27777
+capy14,Chromium,touch simulation,-19.03,-30.53,41280,28974
+capy15,WebKit,desktop,-19.39,-30.54,42720,29693
+capy16,WebKit,touch simulation,-16.6,-30.42,41851,30171
+capy17,Chromium,desktop,-15.79,-30.42,44211,32805
+capy18,Chromium,touch simulation,-16.37,-30.42,46143,33763
+capy19,WebKit,desktop,-16.29,-30.42,49033,36637
+capy20,WebKit,touch simulation,-16.42,-30.42,51874,39031
+capy21,Chromium,desktop,-13.17,-30.45,21095,8141
+capy22,Chromium,touch simulation,-12.78,-30.44,21120,8620
+capy23,WebKit,desktop,-12.47,-30.46,20640,8860
+capy24,WebKit,touch simulation,-13.88,-30.46,21840,10057
+capy25,Chromium,desktop,-14.42,-30.45,23225,11015
+capy26,Chromium,touch simulation,-12.89,-30.42,44329,31369
+capy27,WebKit,desktop,-12.62,-30.42,44640,32327
+capy28,WebKit,touch simulation,-12.45,-30.42,49920,36876
+capy29,Chromium,desktop,-13.03,-30.42,53264,41905
+capy30,Chromium,touch simulation,-14.16,-30.42,59520,46454
+capy31,WebKit,desktop,-17.56,-30.41,49054,36876
+capy32,WebKit,touch simulation,-17.79,-30.41,49439,38073
+capy33,Chromium,desktop,-17.41,-30.41,51329,39750
+capy34,Chromium,touch simulation,-16.66,-30.41,53090,41905
+capy35,WebKit,desktop,-16.6,-30.41,56354,43581
+capy36,WebKit,touch simulation,-22.54,-30.49,40081,27537
+capy37,Chromium,desktop,-22.14,-30.51,40104,28495
+capy38,Chromium,touch simulation,-22.25,-30.52,44214,30890
+capy39,WebKit,desktop,-22.09,-30.52,47520,33045
+capy40,WebKit,touch simulation,-22.29,-30.53,45840,34242
+capy41,Chromium,desktop,-15.07,-30.41,46255,35439
+capy42,Chromium,touch simulation,-15.64,-30.42,50736,37355
+capy43,WebKit,desktop,-15.08,-30.41,53180,40229
+capy44,WebKit,touch simulation,-15.03,-30.41,54486,41665
+capy45,Chromium,desktop,-16.45,-30.41,58151,44778
+capy46,Chromium,touch simulation,-14.18,-30.45,46327,32805
+capy47,WebKit,desktop,-14.05,-30.45,49758,35679
+capy48,WebKit,touch simulation,-13.36,-30.45,51511,39510
+capy49,Chromium,desktop,-13.18,-30.45,58184,43820
+capy50,Chromium,touch simulation,-15.06,-30.44,58515,45736
+dog01,Chromium,desktop,-13.77,-30.4,20325,9099
+dog02,Chromium,touch simulation,-14.65,-30.41,22800,10297
+dog03,WebKit,desktop,-12.33,-30.4,22801,11494
+dog04,WebKit,touch simulation,-12.61,-30.4,23759,11494
+dog05,Chromium,desktop,-13.87,-30.4,23739,12212
+dog06,Chromium,touch simulation,-10.87,-30.4,34395,22269
+dog07,WebKit,desktop,-10.7,-30.4,36239,25143
+dog08,WebKit,touch simulation,-10.42,-30.4,37680,26101
+dog09,Chromium,desktop,-11.1,-30.4,37126,26819
+dog10,Chromium,touch simulation,-11.45,-30.4,42421,28735
+dog11,WebKit,desktop,-13.53,-30.41,26640,14367
+dog12,WebKit,touch simulation,-12.87,-30.41,27360,15565
+dog13,Chromium,desktop,-12.5,-30.41,27476,16283
+dog14,Chromium,touch simulation,-13.25,-30.41,30618,15804
+dog15,WebKit,desktop,-11.43,-30.41,28079,16762
+dog16,WebKit,touch simulation,-11.15,-30.4,62400,49328
+dog17,Chromium,desktop,-11.3,-30.4,64349,52441
+dog18,Chromium,touch simulation,-11.21,-30.4,66808,55075
+dog19,WebKit,desktop,-11.45,-30.4,68669,55793
+dog20,WebKit,touch simulation,-11.96,-30.4,72240,58427
+dog21,Chromium,desktop,-14.14,-30.42,63588,51962
+dog22,Chromium,touch simulation,-14.01,-30.42,74160,56512
+dog23,WebKit,desktop,-12.83,-30.42,69212,56990
+dog24,WebKit,touch simulation,-13.57,-30.53,77866,64414
+dog25,Chromium,desktop,-13.3,-30.42,89414,72795
+dog26,Chromium,touch simulation,-20.07,-30.39,76763,62259
+dog27,WebKit,desktop,-20.29,-30.39,74262,66090
+dog28,WebKit,touch simulation,-20.26,-30.39,84336,69682
+dog29,Chromium,desktop,-19.55,-30.4,83965,73273
+dog30,Chromium,touch simulation,-19.29,-30.4,91752,77584
+dog31,WebKit,desktop,-17.54,-30.39,99151,87401
+dog32,WebKit,touch simulation,-17.65,-30.39,112955,99853
+dog33,Chromium,desktop,-17.07,-30.4,115729,103684
+dog34,Chromium,touch simulation,-17.48,-30.4,127133,113741
+dog35,WebKit,desktop,-17.96,-30.4,138569,121644
+dog36,WebKit,touch simulation,-20.59,-30.4,23760,12691
+dog37,Chromium,desktop,-21.63,-30.4,24720,14367
+dog38,Chromium,touch simulation,-21.26,-30.4,25881,14367
+dog39,WebKit,desktop,-21.46,-30.4,26493,15086
+dog40,WebKit,touch simulation,-21.8,-30.4,28079,15804
+dog41,Chromium,desktop,-8.96,-30.41,38564,27059
+dog42,Chromium,touch simulation,-8.58,-30.41,39986,27537
+dog43,WebKit,desktop,-8.74,-30.41,42516,29453
+dog44,WebKit,touch simulation,-9.19,-30.41,42473,31369
+dog45,Chromium,desktop,-10.28,-30.41,45019,34482
+dog46,Chromium,touch simulation,-14.93,-30.4,62910,50765
+dog47,WebKit,desktop,-14.85,-30.4,61680,49088
+dog48,WebKit,touch simulation,-15.11,-30.4,63360,52201
+dog49,Chromium,desktop,-14.72,-30.4,67680,56033
+dog50,Chromium,touch simulation,-15.83,-30.4,73141,61540
+feline01,Chromium,desktop,-17.76,-30.42,51120,32087
+feline02,Chromium,touch simulation,-17.57,-30.42,55366,36637
+feline03,WebKit,desktop,-17.73,-30.42,54720,40947
+feline04,WebKit,touch simulation,-17.99,-30.42,58800,44539
+feline05,Chromium,desktop,-18.43,-30.42,55812,43341
+feline06,Chromium,touch simulation,-18.16,-30.41,34597,21312
+feline07,WebKit,desktop,-17.57,-30.42,34836,23227
+feline08,WebKit,touch simulation,-17.45,-30.42,36239,25143
+feline09,Chromium,desktop,-17.72,-30.42,35481,24424
+feline10,Chromium,touch simulation,-18.29,-30.43,38059,25382
+feline11,WebKit,desktop,-17.95,-30.42,41715,28735
+feline12,WebKit,touch simulation,-17.07,-30.42,41760,30650
+feline13,Chromium,desktop,-17.48,-30.42,44067,32327
+feline14,Chromium,touch simulation,-17.35,-30.42,43275,30890
+feline15,WebKit,desktop,-18.05,-30.43,45226,33284
+feline16,WebKit,touch simulation,-16.59,-30.42,40321,28016
+feline17,Chromium,desktop,-16.89,-30.42,42438,31848
+feline18,Chromium,touch simulation,-16.97,-30.42,47167,34242
+feline19,WebKit,desktop,-17.22,-30.42,46948,35200
+feline20,WebKit,touch simulation,-17.33,-30.43,50880,38792
+feline21,Chromium,desktop,-18.74,-30.41,28773,17001
+feline22,Chromium,touch simulation,-18.84,-30.41,29813,18438
+feline23,WebKit,desktop,-18.93,-30.41,32880,20354
+feline24,WebKit,touch simulation,-18.75,-30.41,32843,21072
+feline25,Chromium,desktop,-18.57,-30.42,35651,23706
+feline26,Chromium,touch simulation,-16.27,-30.42,35135,23227
+feline27,WebKit,desktop,-15.79,-30.42,36960,26101
+feline28,WebKit,touch simulation,-15.9,-30.42,38589,27059
+feline29,Chromium,desktop,-15.47,-30.43,41779,30650
+feline30,Chromium,touch simulation,-15.27,-30.43,46377,34242
+feline31,WebKit,desktop,-15.74,-30.42,43920,30890
+feline32,WebKit,touch simulation,-16.87,-30.42,42979,32566
+feline33,Chromium,desktop,-17.36,-30.42,44880,33524
+feline34,Chromium,touch simulation,-17.89,-30.42,45920,33045
+feline35,WebKit,desktop,-17.95,-30.42,46997,35439
+feline36,WebKit,touch simulation,-17.67,-30.42,71243,59624
+feline37,Chromium,desktop,-17.63,-30.42,79200,66808
+feline38,Chromium,touch simulation,-17.8,-30.42,79440,67048
+feline39,WebKit,desktop,-18.23,-30.42,84889,71118
+feline40,WebKit,touch simulation,-17.96,-30.43,86999,73992
+feline41,Chromium,desktop,-15.8,-30.41,120614,108713
+feline42,Chromium,touch simulation,-15.85,-30.38,128476,116615
+feline43,WebKit,desktop,-16.04,-30.38,133180,118770
+feline44,WebKit,touch simulation,-16.41,-30.38,138719,125954
+feline45,Chromium,desktop,-16.4,-30.38,148743,134814
+feline46,Chromium,touch simulation,-15.82,-30.43,47520,35918
+feline47,WebKit,desktop,-14.46,-30.47,48503,34482
+feline48,WebKit,touch simulation,-14.88,-30.79,48302,36397
+feline49,Chromium,desktop,-15.01,-30.51,54485,39271
+feline50,Chromium,touch simulation,-14.64,-30.48,60326,43102
+guinea01,Chromium,desktop,-18.55,-30.47,74046,61780
+guinea02,Chromium,touch simulation,-18.15,-30.48,77378,64414
+guinea03,WebKit,desktop,-18.81,-30.48,78960,67287
+guinea04,WebKit,touch simulation,-18.22,-30.49,83760,71597
+guinea05,Chromium,desktop,-19.71,-30.49,85731,74710
+guinea06,Chromium,touch simulation,-18.65,-30.48,63360,49807
+guinea07,WebKit,desktop,-18.23,-30.48,63361,52201
+guinea08,WebKit,touch simulation,-19.07,-30.49,67920,56033
+guinea09,Chromium,desktop,-18.29,-30.49,68923,57709
+guinea10,Chromium,touch simulation,-19.17,-30.52,76415,61301
+guinea11,WebKit,desktop,-13.94,-30.41,54961,41186
+guinea12,WebKit,touch simulation,-12.35,-30.42,58638,44299
+guinea13,Chromium,desktop,-12.61,-30.42,54517,42623
+guinea14,Chromium,touch simulation,-12.87,-30.42,56012,44778
+guinea15,WebKit,desktop,-12.23,-30.42,59176,47891
+guinea16,WebKit,touch simulation,-15.07,-30.48,68219,51004
+guinea17,Chromium,desktop,-15.05,-30.43,64143,51244
+guinea18,Chromium,touch simulation,-15.33,-30.43,69662,55075
+guinea19,WebKit,desktop,-15.84,-30.44,69722,57948
+guinea20,WebKit,touch simulation,-16.31,-30.43,70819,60103
+guinea21,Chromium,desktop,-16.41,-30.42,42449,30411
+guinea22,Chromium,touch simulation,-16.21,-30.43,43736,30650
+guinea23,WebKit,desktop,-16.48,-30.44,41519,33045
+guinea24,WebKit,touch simulation,-17.26,-30.44,45714,33045
+guinea25,Chromium,desktop,-17.26,-30.43,49826,34721
+guinea26,Chromium,touch simulation,-17.78,-30.49,28560,16044
+guinea27,WebKit,desktop,-17.95,-30.5,28080,16283
+guinea28,WebKit,touch simulation,-18.32,-30.5,30555,18438
+guinea29,Chromium,desktop,-18.8,-30.48,33121,21072
+guinea30,Chromium,touch simulation,-18.82,-30.47,36240,23227
+guinea31,WebKit,desktop,-17.53,-30.5,33841,22988
+guinea32,WebKit,touch simulation,-16.9,-30.5,35259,22748
+guinea33,Chromium,desktop,-16.8,-30.47,33239,23227
+guinea34,Chromium,touch simulation,-16.66,-30.52,42281,24424
+guinea35,WebKit,desktop,-16.66,-30.53,38160,25143
+guinea36,WebKit,touch simulation,-17.09,-30.57,42716,28495
+guinea37,Chromium,desktop,-17.22,-30.48,45411,32087
+guinea38,Chromium,touch simulation,-17.21,-30.48,49044,34961
+guinea39,WebKit,desktop,-18.02,-30.49,49920,37116
+guinea40,WebKit,touch simulation,-17.34,-30.49,50969,38552
+guinea41,Chromium,desktop,-13.18,-30.43,65121,50046
+guinea42,Chromium,touch simulation,-12.41,-30.43,67429,54117
+guinea43,WebKit,desktop,-14.14,-30.49,69137,57469
+guinea44,WebKit,touch simulation,-12.77,-30.43,71665,60103
+guinea45,Chromium,desktop,-12.5,-30.43,80237,63456
+guinea46,Chromium,touch simulation,-13.02,-30.61,60665,46215
+guinea47,WebKit,desktop,-14.86,-30.66,61006,49088
+guinea48,WebKit,touch simulation,-15.24,-30.62,68614,49807
+guinea49,Chromium,desktop,-15.38,-30.53,62622,51722
+guinea50,Chromium,touch simulation,-16.0,-30.53,65312,53399
+java01,WebKit,desktop,-21.66,-30.51,17760,6226
+java02,WebKit,touch simulation,-21.84,-30.52,19920,6944
+java03,Chromium,desktop,-22.02,-30.54,18677,7902
+java04,Chromium,touch simulation,-21.85,-30.56,19474,7902
+java05,WebKit,desktop,-22.17,-30.56,19440,8381
+java06,WebKit,touch simulation,-19.5,-30.51,27120,15325
+java07,Chromium,desktop,-18.67,-30.52,28767,16762
+java08,Chromium,touch simulation,-19.36,-30.53,29505,17001
+java09,WebKit,desktop,-19.44,-30.53,29760,17959
+java10,WebKit,touch simulation,-20.27,-30.54,30959,18678
+java11,Chromium,desktop,-16.91,-30.5,38766,27059
+java12,Chromium,touch simulation,-16.92,-30.51,43531,30890
+java13,WebKit,desktop,-16.94,-30.52,42820,30411
+java14,WebKit,touch simulation,-17.69,-30.53,41975,30411
+java15,Chromium,desktop,-18.32,-30.54,42686,31369
+java16,Chromium,touch simulation,-21.9,-30.47,24552,11494
+java17,WebKit,desktop,-21.34,-30.48,24000,11973
+java18,WebKit,touch simulation,-21.42,-30.48,23520,11733
+java19,Chromium,desktop,-21.79,-30.49,28234,12691
+java20,Chromium,touch simulation,-22.14,-30.51,26104,14128
+java21,WebKit,desktop,-19.88,-30.47,40317,28735
+java22,WebKit,touch simulation,-18.79,-30.48,48474,31369
+java23,Chromium,desktop,-18.89,-30.49,43468,32805
+java24,Chromium,touch simulation,-19.57,-30.5,45600,33284
+java25,WebKit,desktop,-20.24,-30.51,45600,34482
+java26,WebKit,touch simulation,-18.99,-30.52,40080,28735
+java27,Chromium,desktop,-19.64,-30.53,42105,31129
+java28,Chromium,touch simulation,-19.75,-30.55,42577,30411
+java29,WebKit,desktop,-19.42,-30.56,44160,33045
+java30,WebKit,touch simulation,-19.12,-30.57,46801,34721
+java31,Chromium,desktop,-18.27,-30.54,37913,26101
+java32,Chromium,touch simulation,-19.67,-30.49,40241,26101
+java33,WebKit,desktop,-19.73,-30.5,38174,26580
+java34,WebKit,touch simulation,-18.62,-30.51,38640,27537
+java35,Chromium,desktop,-19.02,-30.52,40999,29453
+java36,Chromium,touch simulation,-20.4,-30.5,44343,31608
+java37,WebKit,desktop,-19.57,-30.51,44640,32805
+java38,WebKit,touch simulation,-19.69,-30.52,45120,33763
+java39,Chromium,desktop,-19.55,-30.52,49074,36397
+java40,Chromium,touch simulation,-20.59,-30.53,50060,38552
+java41,WebKit,desktop,-21.63,-30.5,31440,20354
+java42,WebKit,touch simulation,-21.36,-30.51,32400,20354
+java43,Chromium,desktop,-22.14,-30.51,32269,21312
+java44,Chromium,touch simulation,-21.45,-30.52,33747,22269
+java45,WebKit,desktop,-21.53,-30.52,39544,23706
+java46,WebKit,touch simulation,-15.68,-30.5,49920,38073
+java47,Chromium,desktop,-16.12,-30.51,50691,39031
+java48,Chromium,touch simulation,-15.36,-30.52,52702,40229
+java49,WebKit,desktop,-16.52,-30.53,54350,42623
+java50,WebKit,touch simulation,-16.91,-30.55,56879,44299
+parrot01,WebKit,desktop,-16.02,-30.52,29040,17241
+parrot02,WebKit,touch simulation,-16.43,-30.54,28560,17241
+parrot03,Chromium,desktop,-16.01,-30.58,28596,17001
+parrot04,Chromium,touch simulation,-16.63,-30.6,30510,17480
+parrot05,WebKit,desktop,-17.36,-30.63,31200,18917
+parrot06,WebKit,touch simulation,-15.41,-30.58,53040,40229
+parrot07,Chromium,desktop,-15.82,-30.58,52458,42384
+parrot08,Chromium,touch simulation,-15.06,-30.59,57787,44060
+parrot09,WebKit,desktop,-16.03,-30.61,59760,48131
+parrot10,WebKit,touch simulation,-15.35,-30.63,63852,50286
+parrot11,Chromium,desktop,-17.29,-30.55,50907,39750
+parrot12,Chromium,touch simulation,-15.7,-30.56,60917,44778
+parrot13,WebKit,desktop,-16.14,-30.57,57840,45018
+parrot14,WebKit,touch simulation,-16.68,-30.58,60480,48849
+parrot15,Chromium,desktop,-17.54,-30.58,63031,51483
+parrot16,Chromium,touch simulation,-13.36,-30.55,55852,43102
+parrot17,WebKit,desktop,-14.65,-30.56,57120,45257
+parrot18,WebKit,touch simulation,-14.36,-30.56,60064,48131
+parrot19,Chromium,desktop,-14.98,-30.58,60270,49328
+parrot20,Chromium,touch simulation,-15.38,-30.59,62586,49807
+parrot21,WebKit,desktop,-16.0,-30.5,50160,37834
+parrot22,WebKit,touch simulation,-15.78,-30.51,50880,39031
+parrot23,Chromium,desktop,-16.63,-30.53,55472,43341
+parrot24,Chromium,touch simulation,-16.12,-30.55,56867,43820
+parrot25,WebKit,desktop,-15.96,-30.57,60239,48610
+parrot26,WebKit,touch simulation,-19.17,-30.5,60995,47891
+parrot27,Chromium,desktop,-19.89,-30.52,61200,48610
+parrot28,Chromium,touch simulation,-20.29,-30.52,63922,50286
+parrot29,WebKit,desktop,-20.75,-30.54,63763,51004
+parrot30,WebKit,touch simulation,-20.41,-30.54,67200,54596
+parrot31,Chromium,desktop,-21.88,-30.66,39913,27059
+parrot32,Chromium,touch simulation,-22.04,-30.49,39360,28256
+parrot33,WebKit,desktop,-22.15,-30.5,43920,31848
+parrot34,WebKit,touch simulation,-22.17,-30.52,47040,35200
+parrot35,Chromium,desktop,-21.9,-30.52,49270,37595
+parrot36,Chromium,touch simulation,-21.44,-30.47,63185,46694
+parrot37,WebKit,desktop,-20.47,-30.47,58080,46694
+parrot38,WebKit,touch simulation,-19.89,-30.49,61480,49567
+parrot39,Chromium,desktop,-19.63,-30.48,63908,53159
+parrot40,Chromium,touch simulation,-20.92,-30.49,70491,56751
+parrot41,WebKit,desktop,-21.81,-30.49,31681,20354
+parrot42,WebKit,touch simulation,-22.28,-30.5,33600,22030
+parrot43,Chromium,desktop,-22.57,-30.5,36875,22988
+parrot44,Chromium,touch simulation,-22.46,-30.57,37842,24185
+parrot45,WebKit,desktop,-22.07,-30.52,37985,25622
+parrot46,WebKit,touch simulation,-13.71,-30.47,69918,59146
+parrot47,Chromium,desktop,-13.84,-30.48,75333,63935
+parrot48,Chromium,touch simulation,-14.77,-30.49,80586,67766
+parrot49,WebKit,desktop,-14.65,-30.5,81120,69682
+parrot50,WebKit,touch simulation,-15.06,-30.5,86160,73752

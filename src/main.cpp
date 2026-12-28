@@ -135,7 +135,7 @@ int main(int argc, char **argv) try {
     if (choice != "all" && choice != "list" && choice != m.id)
       continue;
     total++;
-    cout << m.id << " " << int(m.duration()*1000) << " ms " << m.hz
+    cout << m.id << " " << m.frames.size() * hop * 1000 / rate << " ms " << m.hz
          << " Hz " << m.source << " " << m.start << "\n";
     if (choice == "list")
       continue;

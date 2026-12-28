@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 project(VoiceOfAllThings VERSION 0.4.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
-option(PROCEDURAL_ONLY "Exclude all recorded models and assets" OFF)
+option(PROCEDURAL_ONLY "Exclude all recorded models and assets" ON)
 if(PROCEDURAL_ONLY)
   add_compile_definitions(PROCEDURAL_ONLY=1)
   set(product "Animal Synth")

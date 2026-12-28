@@ -9,8 +9,6 @@ int main() {
   auto models = proceduralBank();
   int count = 0;
   for (auto &m : models) {
-    if (!m.samples)
-      continue;
     for (auto sr : {44100, 48000})
       for (double pitch : {.65, 1.5})
         for (double stretch : {.5, 2.}) {
@@ -30,11 +28,11 @@ int main() {
             ++samples;
           }
           assert(last == 0 && peak > 0 && peak * m.gain < 1.);
-          assert(std::abs(samples - m.duration() * stretch * sr) <= 1);
+          assert(std::abs(samples - double(m.frames.size()*hop)/rate * stretch * sr) <= 1);
           assert(energy / samples > .000001);
           ++count;
         }
   }
-  assert(count == 1200);
+  assert(count == 2800);
   std::cout << count << " corner renders passed\n";
 }

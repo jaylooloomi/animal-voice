@@ -1,6 +1,6 @@
 // Generated from the same WASM and WAV writer as the offline instrument.
 const petNames = PET_NAMES;
-const petGroups = {dog:'狗狗',java:'白文鳥',capy:'水豚',parrot:'鸚鵡',guinea:'天竺鼠'};
+const petGroups = {cat:'貓咪',bird:'通用鳥鳴',dog:'狗狗',java:'白文鳥',capy:'水豚',parrot:'鸚鵡',guinea:'天竺鼠'};
 const engines=[];
 function petSamples(index, old=false) {
   const slot=Number(old);
@@ -22,7 +22,7 @@ WAV_HELPER
 // Run only at build time. Measure the preview envelope and duration.
 function measurePets(){
   const rows=[];
-  for(let i=100;i<350;i++){
+  for(let i=0;i<350;i++){
     const x=petSamples(i);
     const bins=Array(52).fill(0);
     let peak=0;
@@ -32,16 +32,25 @@ function measurePets(){
       if(Math.abs(v)>peak){peak=Math.abs(v)}
     });
     if(!peak || !x.every(Number.isFinite))throw Error(String(i));
-    rows.push([Math.round(x.length/48),bins.map(v=>Math.round(100*v/peak))]);
+    // Account for pauses in phrases when matching active loudness.
+    let energy=0, count=0;
+    for(let start=0; start<x.length; start+=480){
+      const end=Math.min(x.length,start+480);
+      let sum=0;
+      for(let j=start; j<end; j++)sum+=x[j]*x[j];
+      if(sum>(end-start)*peak*peak*.001){energy+=sum;count+=end-start;}
+    }
+    const level=Math.min(1,.055*Math.sqrt(count/energy));
+    rows.push([Math.round(x.length/48),bins.map(v=>Math.round(100*v/peak)),+level.toFixed(5)]);
   }
   console.log(JSON.stringify(rows));
 }
 // Install catalog
-const petIndex=new Map();
-(PET_METADATA).forEach(([ms,bins],i)=>{
+const petIndex=new Map(), calls=[], waveforms={}, levels={};
+(PET_METADATA).forEach(([ms,bins,level],i)=>{
   const id=Object.keys(petGroups)[Math.floor(i/50)]+String(i%50+1).padStart(2,'0');
   calls.push([id,ms,null]);
-  petIndex.set(id,i+100);
+  petIndex.set(id,i);
   waveforms[id]=bins;
-  levels[id]=1;
+  levels[id]=level;
 });

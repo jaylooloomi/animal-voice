@@ -5,7 +5,7 @@ const grid = $("main"),
 const heroLevel = $("#heroLevel"),
   heroStatus = $("#heroStatus");
 let petURL;
-const categories = {cat:"貓咪", bird:"鳥鳴", ...petGroups};
+const categories = petGroups;
 let group = "cat",
   current = null,
   context;
@@ -117,7 +117,7 @@ function failed(clip) {
   message.hidden = false;
   const link = message.querySelector("a");
   link.href = clip.url;
-  link.textContent = "直接開啟 " + clip.id + (fieldClips[clip.id] ? ".mp3" : ".wav");
+  link.textContent = "直接開啟 " + clip.id + ".wav";
   const heroLink = $("#direct");
   heroLink.href = clip.url;
   heroLink.hidden = false;
@@ -183,16 +183,14 @@ function play(id, button) {
   } catch {}
   if (petURL) URL.revokeObjectURL(petURL);
   petURL = null;
-  let url = fieldClips[id] ? "sounds/field/"+id+".mp3" : "sounds/" + id + ".wav";
-  if (petIndex.has(id) || id === "before" || id === "after") {
-    try {
-      petURL = URL.createObjectURL(wav(petSamples(petIndex.get(id) ?? Number(patch.value), id === "before"), 2));
-      url = petURL;
-    } catch {
-      report("合成失敗，請使用支援 WebAssembly 的瀏覽器", id);
-      return;
-    }
+  try {
+    const preset = petIndex.get(id) ?? Number(patch.value);
+    petURL = URL.createObjectURL(wav(petSamples(preset, id === "before"), 2));
+  } catch {
+    report("合成失敗，請使用支援 WebAssembly 的瀏覽器", id);
+    return;
   }
+  const url = petURL;
   const clip = { id, url, abort: new AbortController() };
   current = clip;
   document.querySelectorAll('[data-call="' + id + '"]').forEach((el) => {
@@ -272,76 +270,23 @@ for (const [id, title] of [
 const query = $("#query"),
   lengthFilter = $("#length"),
   empty = $("#empty");
-// Original recording titles in CREDITS, matched via catalog.txt.
-function birdLabel(id) {
-  if (!id.startsWith("bird")) return "";
-  const n = Number(id.slice(4));
-  if ([10, 14].includes(n)) return "來源標示 · 歌鶇";
-  if ([26, 29, 43].includes(n)) return "來源標示 · 灰白喉林鶯";
-  if ([17, 24, 28, 41].includes(n)) return "混鳴來源 · 含鷦鷯";
-  if ([19, 25].includes(n)) return "混鳴來源 · 含黑頂林鶯";
-  return "鳥種待確認";
-}
-const fieldGroups = ["dog","capy","guinea"];
 const requested = new URLSearchParams(location.search).get("animal");
-if (fieldGroups.includes(requested)) group = requested;
-let live = true;
-function renderField() {
-  const licenses = {
-    "CC BY-SA 3.0":"by-sa/3.0",
-    "CC BY-NC-SA 4.0":"by-nc-sa/4.0",
-    "ESC-50":"by/3.0"
-  };
-  const list = $("#credits ol");
-  list.replaceChildren();
-  for (const [id, item] of Object.entries(fieldClips)) {
-    if (!id.startsWith(group)) continue;
-    levels[id] = 1;
-    waveforms[id] = item.wave;
-    const time = (item.ms/1000).toFixed(2)+" 秒";
-    const html = '<span class="label">'+item.name+'<span class="icon"></span></span>'+
-      wave(id)+'<span class="meta"><span>實錄 '+id.slice(-2)+'</span><span>'+time+'</span></span>';
-    grid.append(clip(id, html, "call", categories[group]+"實錄 "+item.name+" "+time));
-    const row = document.createElement("li");
-    const license = licenses[item.license];
-    const terms = license ? '<a href="https://creativecommons.org/licenses/'+license+'/">'+
-      (item.license==="ESC-50" ? "CC BY 3.0" : item.license)+'</a>' : item.license;
-    row.innerHTML = '<a href="'+item.url+'">'+item.name+' · '+item.author+'</a> · '+terms+
-      ' · 從 '+item.start+' 秒起';
-    list.append(row);
-  }
-}
-$("#live").onclick=()=>{live=true;show(group)};
-$("#model").onclick=()=>{live=false;show(group)};
+if (Object.keys(categories).includes(requested)) group = requested;
 function show(next) {
   halt();
   group = next;
-  $("#category").textContent = categories[group] + (fieldGroups.includes(group) ? " · 顆粒合成" : petGroups[group] ? " · 程序合成" : " · 錄音重建");
+  $("#category").textContent = categories[group] + " · 純合成";
+  $("#designCall").href = "synth.html?v=pure1&animal="+group;
   grid.replaceChildren();
   for (const id of Object.keys(categories))
     $("#" + id).setAttribute("aria-pressed", id === group);
-  const hasField = fieldGroups.includes(group);
-  const useField = hasField && live;
-  $("#modes").hidden = !hasField;
-  $("#designCall").href = "synth.html?v=grain1&animal="+group;
-  $("#live").setAttribute("aria-pressed",live);
-  $("#model").setAttribute("aria-pressed",!live);
-  $(".filters").hidden = useField;
-  $("#credits").hidden = !useField;
-  $(".hint").hidden = useField;
-  empty.hidden = true;
-  if(useField){
-    $("#category").textContent=categories[group]+" · 真實錄音";
-    renderField();
-    return;
-  }
   const key = query.value.trim().toLowerCase().replace(/\s/g, "");
   let matches = 0;
-  for (const [id, ms, hz] of calls) {
+  for (const [id, ms] of calls) {
     const kind = ms < 500 ? "短叫" : ms < 1000 ? "中段" : "長叫";
     if (!id.startsWith(group)) continue;
     const preset = petIndex.get(id);
-    const species = preset ? petNames[Math.floor((preset-100)/5)] : birdLabel(id);
+    const species = petNames[Math.floor(preset/5)];
     const name = (group === "cat" ? "貓叫 " : categories[group]+" ") + id.slice(-2);
     if (
       (!id.includes(key) && !(name + species).replace(/\s/g, "").includes(key))
@@ -360,14 +305,14 @@ function show(next) {
       '<span class="meta"><span>' +
       ms +
       " ms</span><span>" +
-      (preset ? "變體 " + (preset%5+1) : hz+" Hz") +
+      ("變體 " + (preset%5+1)) +
       "</span></span>";
     grid.append(
       clip(
         id,
         html,
         "call",
-        name + " " + kind + " " + species + "，" + ms + " 毫秒，" + (preset ? "變體 " + (preset%5+1) : hz + " 赫茲"),
+        name + " " + kind + " " + species + "，" + ms + " 毫秒，" + ("變體 " + (preset%5+1)),
       ),
     );
   }
@@ -388,7 +333,6 @@ function show(next) {
 }
 for (const id of Object.keys(categories))
   $("#" + id).onclick = () => {
-    live = true;
     if (group !== id) {
       query.value = "";
       lengthFilter.value = "";
@@ -400,7 +344,7 @@ show(group);
 
 // Both versions render the same preset with identical controls and seed.
 const family = $("#family"), patch = $("#patch");
-const families = ["貓咪","通用鳥鳴",...Object.values(petGroups)];
+const families = Object.values(petGroups);
 families.forEach((label,i)=>family.add(new Option(label,i)));
 family.value="2";
 function fillPatches(){
@@ -408,7 +352,7 @@ function fillPatches(){
   patch.replaceChildren();
   for(let i=0;i<50;i++){
     const index=g*50+i;
-    const label=petNames[Math.floor((index-100)/5)] || families[g];
+    const label=petNames[Math.floor(index/5)] || families[g];
     patch.add(new Option(String(i+1).padStart(2,"0")+" · "+label,index));
   }
 }

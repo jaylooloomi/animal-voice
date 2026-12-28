@@ -1,11 +1,9 @@
 #pragma once
-#include "granular.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
 #include <istream>
-#include <memory>
 #include <stdexcept>
 #include <vector>
 
@@ -16,7 +14,12 @@ struct Peak {
   double hz = 0, amp = 0, angle = 0, phase = 0;
   bool used = false;
 };
+// One analytic, windowed frequency sweep per control point. No sample buffer.
+struct Grain {
+  double centre = 0, width = 0, level = 0;
+};
 struct Frame {
+  Grain grain;
   std::array<Peak, 18> p{};
   int n = 0;
   std::array<double, 3> noise{};
@@ -26,14 +29,6 @@ struct Model {
   int start = 0, hz = 0;
   std::vector<Frame> frames;
   double gain = 1;
-  std::shared_ptr<const std::vector<float>> samples;
-  int variant = 2;
-  double tuning = 1;
-  double duration() const {
-    if (samples)
-      return samples->size() / 22050. / tuning;
-    return double(frames.size() * hop) / rate;
-  }
 };
 #ifndef PROCEDURAL_ONLY
 inline std::vector<Model> load(std::istream &in,
@@ -101,7 +96,23 @@ inline double oscillator(double phi) {
   return cosineTable[k] + (pos - i) * (cosineTable[k + 1] - cosineTable[k]);
 }
 class Voice {
-  Granular grain;
+  // Three overlapping sine grains provide turbulent edges and a second
+  // chirping voice. Store only oscillator and window state.
+  struct Sweep {
+    double phase = 0, increment = 0, change = 0, age = 0, delta = 0, level = 0;
+    double tick() {
+      if (level == 0 || age >= 1)
+        return 0;
+      double v = level * (.5 - .5 * oscillator(tau * age)) * oscillator(phase);
+      phase += increment;
+      increment += change;
+      age += delta;
+      return v;
+    }
+  };
+  std::array<Sweep, 3> sweeps{};
+  double texture = 0, textureEnd = 0;
+
   const Model *model = nullptr;
   Params param;
   Frame prev;
@@ -150,6 +161,23 @@ class Voice {
         1, int(std::round((index + 1) * step) - std::round(index * step)));
     drift = .9 * drift + .1 * noise();
     double pitch = param.pitch * (1 + param.variation * .08 * drift);
+    texture = textureEnd;
+    textureEnd = src.grain.level;
+    auto &g = sweeps[index % 3];
+    g = {};
+    if (src.grain.centre > 0) {
+      const auto &a = src.grain;
+      const double start = a.centre * (1 + noise() * a.width);
+      const double end = a.centre * (1 + noise() * a.width);
+      const double unit = tau * pitch / sr;
+      const double duration = 3. * length;
+      g = {tau * noise(),
+           unit * start,
+           unit * (end - start) / duration,
+           0,
+           1. / duration,
+           1.};
+    }
     for (int k = 0; k < next.n; k++) {
       auto &b = next.p[k];
       if (param.formant != 1)
@@ -181,23 +209,18 @@ public:
   void start(const Model &m, Params p, double sampleRate) {
     model = &m;
     param = p;
-    if (m.samples)
-      grain.start(*m.samples, m.variant, m.tuning, sampleRate, p.pitch,
-                  p.stretch, p.formant);
     sr = sampleRate;
     rng = p.seed ? p.seed : 1;
     drift = low = mid = high = 0;
     index = pos = length = 0;
     prev = {};
+    sweeps = {};
+    texture = textureEnd = 0;
   }
   bool active() const {
-    if (model && model->samples)
-      return grain.active();
     return model && (pos < length || index < int(model->frames.size()));
   }
   template <bool live = true> double tick() {
-    if (model && model->samples)
-      return grain.tick(param.variation, param.breath, noise());
     if (pos == length) {
       if (!active())
         return 0;
@@ -209,6 +232,12 @@ public:
       double phi =
           t.phase + u * (t.linear + u * (t.quad + t.residual * (3 - 2 * u)));
       s += (t.amp + t.delta * u) * (live ? oscillator(phi) : std::cos(phi));
+    }
+    if (texture > 0 || textureEnd > 0) {
+      double layer = 0;
+      for (auto &g : sweeps)
+        layer += g.tick();
+      s += layer * (texture + (textureEnd - texture) * u);
     }
     if (param.breath > 0) {
       double x = noise();

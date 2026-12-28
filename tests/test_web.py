@@ -17,6 +17,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     page.set_default_timeout(5000)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
+    requests = []
+    page.on('request', lambda req: requests.append(req.url))
     page.goto(f'http://127.0.0.1:{server.server_port}/')
     for width in (320, 390, 768, 1360):
         page.set_viewport_size(dict(width=width,height=880))
@@ -44,7 +46,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     assert page.evaluate("!current")
     page.click('a[href="#library"] >> nth=0')
     page.fill('#query','37')
-    page.select_option('#length','長叫')
+    page.select_option('#length','短叫')
     assert page.locator('#empty').is_visible()
     page.click('#empty button')
     assert page.locator('main button').count()==1
@@ -53,7 +55,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     page.click('#bird')
     assert page.input_value('#query')==page.input_value('#length')==''
     assert page.locator('main small').count()==50
-    for label,count in [('歌鶇',2),('灰白喉林鶯',3),('混鳴',6),('待確認',39)]:
+    for label,count in [('上滑音',5),('哨音',5),('碎鳴',5)]:
         page.fill('#query',label)
         assert page.locator('main button').count()==count
     page.fill('#query','鳥鳴 37')
@@ -61,13 +63,6 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     page.set_viewport_size(dict(width=375,height=800))
     for group in ('cat','dog','java','capy','parrot','guinea','bird'):
         page.click('#'+group)
-        if group in ('dog','capy','guinea'):
-            assert page.locator('main button').count()==6
-            assert page.locator('#credits li').count()==6
-            page.locator('main button').first.click()
-            page.wait_for_function("current?.player?.currentTime>0 && current.url.endsWith('.mp3')")
-            page.click('#model')
-            assert page.evaluate('!current')
         assert page.locator('main button').count()==50
         page.locator('main button').first.click()
         page.wait_for_function('current?.player?.currentTime>0 && current.started && current.player.volume>0')
@@ -81,7 +76,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
       // Force native playback to fail, then exercise the Web Audio path.
       HTMLMediaElement.prototype.play=()=>Promise.reject(new Error('unsupported'))
       const original=window.fetch
-      window.fetch=(url)=>url.endsWith('01.wav')
+      window.fetch=(url)=>current?.id==='bird01'
         ? new Promise(resolve=>{window.unblock=()=>resolve(original(url))})
         : original(url)
       window.startedIds=[]
@@ -107,8 +102,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     page.evaluate("window.fetch=async()=>new Response(null,{status:404})")
     buttons.nth(1).click()
     page.wait_for_selector('#direct:visible')
-    assert page.get_attribute('#direct','href')=='sounds/bird02.wav'
+    assert page.get_attribute('#direct','href').startswith('blob:')
     assert page.evaluate('!current && !document.querySelector("button.active")')
+    assert not [url for url in requests if '/sounds/' in url or 'field.js' in url]
+    assert page.evaluate('petIndex.size===350 && calls.length===350')
     assert not errors, errors
     browser.close()
     server.shutdown()
