@@ -281,7 +281,7 @@ const requested = new URLSearchParams(location.search).get("animal");
 if (Object.keys(categories).includes(requested)) group = requested;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
-  return "synth.html?v=voice3&animal=" + animal + "&preset=" + slot;
+  return "synth.html?v=voice4&animal=" + animal + "&preset=" + slot;
 }
 function updateDesignCall() {
   const slot = lastPlayed.get(group);

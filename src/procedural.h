@@ -214,7 +214,7 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
     {2, 3, 9, 1, 1},
   };
   const int family = pet < 0 ? int(bird) : pet + 2;
-  const auto &trim = trims[setting[family * 10 + type][variant]];
+  const auto trim = (pet == 0 || (pet < 0 && !bird)) ? trims[0] : trims[setting[family * 10 + type][variant]];
 
   tone *= trim.pitch;
   double step = double(hop) / rate;
@@ -263,6 +263,11 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
       } else if(bark) {
         frequency*=1+.16*std::exp(-17*t)-.12*t;
       }
+      // Vocal fold inertia smooths the fast modulation of pitched calls.
+      if (j && ((cat && type != 8) || (pet == 0 && (type == 5 || type == 6)))) {
+        double response = cat ? (type == 5 ? .16 : .34) : .21;
+        frequency = last + response * (frequency - last);
+      }
       if (j)
         angle =
             std::remainder(angle + tau * .5 * (frequency + last) * step, tau);
@@ -297,6 +302,17 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
         energy *= .79 + .21 * std::sin(tau * t);
       if (type == 9)
         energy *= .7 + .3 * wave;
+      if (cat && type != 8) {
+        // Build pressure into the vowel, then let the mouth close.
+        energy *= (.35 + .65 * std::min(1., 2.3*t)) * (1. + .18*t);
+      }
+      if (pet == 0) {
+        if (bark && type != 9)
+          energy *= (.08 + .92 * std::min(1., t * (type == 3 ? 8. : 3.5)));
+        if (type == 4 || type == 6)
+          energy *= .32 + .68 * std::min(1., 2.6*t);
+        if (type == 7) energy *= std::min(1., 3.6*t);
+      }
       energy *= std::exp(trim.decay * (.35-t));
       energy *= (1+.055*flutter)*(1+.08*accent);
       Frame f;
@@ -308,8 +324,18 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
       }else{
         double centre=cat?700+810*open:pet==4?1780+540*open:610+380*open;
         double level=.07+.72*c.roughness;
-        if(cat && type==8){centre=145;level=.065;}
+        if(cat && type==8){centre=205;level=.24;}
         if(bark)level+=.53*std::exp(-10*t);
+        if (pet == 0) {
+          if (type == 4) { centre=245; level=.39; }
+          else if (type == 2) { centre=520; level=.23; }
+          else if (type == 8) { centre=1250; level=.22; }
+          else if (type == 0 || type == 1 || type == 7) {
+            centre=1300+440*open;
+            level+=(type == 7 ? 1.05 : .62)*(1-.5*t);
+          }
+        }
+        if (cat && type != 8) level *= .58;
         f.grain={centre,.36,energy*level};
       }
       double sum = 0;
@@ -357,6 +383,19 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
         amp *= 1 + .09*std::sin(.77*k + seconds*31 + accent);
         if(cat && type!=8)
           amp*=.85+1.1*(1-open)*resonance(hz,510,180);
+        if (cat && type == 1)
+          amp *= .36 + 1.2*resonance(hz, 480+200*open, 260);
+        // A more open vowel carries upper harmonics through the fall and peep.
+        if (cat && type != 8) {
+          constexpr double brightness[] = {0, 0, .19, -.12, 0, -.10, .32, -.09, 0, 0};
+          amp *= std::pow(double(k), brightness[type] * (.5 + open));
+        }
+        if (pet == 0 && type == 4)
+          amp = (.09 + resonance(hz, 180+40*open, 80)) / k;
+        if (pet == 0 && (type == 5 || type == 6)) amp /= k;
+        if (bark && type == 2) amp *= .12 + resonance(hz,450,160);
+        if (pet == 0 && (type == 1 || type == 3 || type == 7))
+          amp *= .4 + 2.6*resonance(hz, 1250+260*open, 300);
         if(bark)amp*=.72+.65*resonance(hz,730+450*std::exp(-6*t),240);
         f.p[f.n++] = {hz, amp, std::remainder(k * angle + .06 * k * k, tau)};
         sum += amp * amp;
@@ -374,6 +413,9 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
       if (pet == 0) air *= .68;
       if (pet == 1 || pet == 3) air += .075*energy*(1-t);
       air+=energy*(.11*std::exp(-16*t)+.06*t*t);
+      if (cat && type == 8) air *= 2.1;
+      if (cat && type != 8) air *= .52;
+      if (pet == 0 && (type == 4 || type == 2 || type == 8)) air *= .32;
       air *= trim.air;
       f.noise = {air * .38, air, air * .58};
       m.frames.push_back(f);
