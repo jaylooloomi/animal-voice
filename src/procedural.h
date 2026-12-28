@@ -99,10 +99,33 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
          std::to_string(count);
   m.source = c.name;
   double tone = 1 + .085 * (variant - 2);
+  // Use smaller pitch steps for high whistles, retaining the duration spread.
+  const double narrow = 1 + .044 * (variant - 2);
+  if (pet == 1)
+    tone = narrow * (type == 6 ? 2470. : 2820.) / c.base;
+  if (pet == 2 && bird)
+    tone = narrow * (type == 7 ? 2740. : 3060.) / c.base;
+  if (pet == 2 && type == 1)
+    tone = (1 + .025*(variant-2))*2710. / c.base;
+  if (pet < 0 && bird && type == 2)
+    tone = narrow * 1.19;
+  if (pet == 3 && bird)
+    tone = narrow * (type < 5 ? 3190. : 2790.) / c.base;
+  if (pet == 3 && type == 0)
+    tone = 1 + .085 * (variant - 2);
+  if (pet == 3 && type == 9)
+    tone *= 1.25;
+  if (pet == 4 && type < 2)
+    tone = narrow * (type == 0 ? 1880. : 2120.) / c.base;
+  if (pet == 4 && type == 5)
+    tone *= 1.14;
   double step = double(hop) / rate;
-  int frames = int(std::round(c.seconds * (1 + .07 * (variant - 2)) / step));
+  int nominal = int(std::round(c.seconds * (1 + .07 * (variant - 2)) / step));
   m.hz = int(c.base * tone + .5);
   for (int r = 0; r < c.repeats; r++) {
+    // Each syllable has a different duration, attack and pitch drift.
+    double accent = std::sin(2.31*r + .65*variant + type);
+    int frames = std::max(3, int(std::round(nominal*(1+.064*accent))));
     double angle = 0, last = 0;
     for (int j = 0; j <= frames; j++) {
       double t = double(j) / frames;
@@ -115,6 +138,10 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
       double frequency = c.base * tone * contour *
                          (1 + c.depth * wave + .034 * std::sin(2.3 * r) +
                           .024 * (variant - 2) * (t - .5));
+      const double seconds = j * step;
+      double flutter = std::sin(tau*seconds*(11.4+accent)+r)
+                     + .48*std::sin(tau*seconds*37.3+variant);
+      frequency *= 1 + (.006 + .031*c.roughness)*flutter + .015*accent*(1-t);
       if (j)
         angle =
             std::remainder(angle + tau * .5 * (frequency + last) * step, tau);
@@ -138,6 +165,7 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
         energy *= .79 + .21 * std::sin(tau * t);
       if (type == 9)
         energy *= .7 + .3 * wave;
+      energy *= (1+.055*flutter)*(1+.08*accent);
       Frame f;
       double sum = 0;
       for (int k = 1; k <= 18; k++) {
@@ -147,7 +175,7 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
         double amp;
         if (pet >= 0) {
           if (bird) {
-            double roll = pet == 1 ? .45 : pet == 3 && type < 5 ? .34 : .14;
+            double roll = pet == 1 ? .16 : pet == 3 && type < 5 ? .34 : .14;
             amp = std::pow(roll + .25*c.roughness, k-1);
           } else {
             const double size = pet == 0 ? .83 : pet == 2 ? 1.12 : 1.8;
@@ -170,6 +198,18 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
                .48 * resonance(hz, 3550 * scale, 425)) /
               std::sqrt(double(k));
         }
+        // Shape the moving formant separately from the fundamental.
+        if (pet == 0)
+          amp *= .26 + 1.65*resonance(hz, 830+130*open, 335);
+        if (pet == 4 && type > 1 && type < 5)
+          amp *= .37 + resonance(hz, 575+85*open, 265);
+        if (pet == 2 && !bird && type != 4)
+          amp *= .53 + resonance(hz, 520+80*open, 240);
+        if (pet == 4 && type < 2)
+          amp *= .15 + resonance(hz, 2720, 690);
+        if (pet == 3 && type == 9)
+          amp *= .2 + resonance(hz, 2900, 580);
+        amp *= 1 + .09*std::sin(.77*k + seconds*31 + accent);
         f.p[f.n++] = {hz, amp, std::remainder(k * angle + .06 * k * k, tau)};
         sum += amp * amp;
       }
@@ -177,11 +217,13 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
       for (int k = 0; k < f.n; k++)
         f.p[k].amp *= norm;
       double air = energy * c.roughness;
+      if (pet == 0) air *= .68;
+      if (pet == 1 || pet == 3) air += .075*energy*(1-t);
       f.noise = {air * .38, air, air * .58};
       m.frames.push_back(f);
     }
     if (r + 1 < c.repeats)
-      m.frames.resize(m.frames.size() + size_t(c.pause / step));
+      m.frames.resize(m.frames.size() + size_t(c.pause * (1-.135*accent) / step));
   }
   m.frames.emplace_back();
   m.gain = .105;

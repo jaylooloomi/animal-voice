@@ -34,14 +34,14 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 編譯與重現
 
-命令列只需 C++17 與 main.cpp、engine.h、procedural.h。輸出預設在 exports/，同名檔案會覆寫。完整選項見 [參數表](STUDIO.md)。list 印出的 Hz 代表設計基頻，聲源欄為音型名稱。
+命令列只需 C++17 與 src/main.cpp、src/engine.h、src/procedural.h。輸出預設在 exports/，同名檔案會覆寫。完整選項見 [參數表](STUDIO.md)。list 印出的 Hz 代表設計基頻，聲源欄為音型名稱。
 
 ~~~sh
 make synth
 ./synth list
 ./synth feline03 1.02 --breath 0.17 --match --rate 48000 --bits 24
 ./synth avian23 --variation 0.3 --seed 18 --copies 5 --out exports/birds
-python3 test_procedural.py ./synth
+python3 tests/test_procedural.py ./synth
 ~~~
 
 用 CMake 編譯桌面版與 VST3。若只需命令列，省略 -DSTUDIO=ON 即可，不下載 JUCE。請使用獨立的建置目錄，避免混入另一版本的產物。
@@ -49,20 +49,20 @@ python3 test_procedural.py ./synth
 ~~~sh
 cmake -S . -B build/synth -DPROCEDURAL_ONLY=ON -DSTUDIO=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build/synth --config Release --parallel 3
-python3 test_plugin.py "build/synth/AnimalStudio_artefacts/Release/VST3/Animal Synth.vst3" --procedural
+python3 tests/test_plugin.py "build/synth/AnimalStudio_artefacts/Release/VST3/Animal Synth.vst3" --procedural
 ~~~
 
-瀏覽器版本由 browser.cpp 與 synth.template.html 生成。需 [WASI SDK 25](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-25)。修改介面或核心後重建單一檔案，再以 Playwright 和 Chromium 測試。
+瀏覽器版本由 src/browser.cpp 與 web/synth.template.html 生成。需 [WASI SDK 25](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-25)。修改介面或核心後重建單一檔案，再以 Playwright 和 Chromium 測試。
 
 ~~~sh
 # 需 Node.js 18+ 生成首頁波形資料，同步更新 pets.js 與 synth.html
-python3 build_web.py /path/to/wasi-sdk/bin/clang++
-python3 test_synth_web.py
+python3 tools/build_web.py /path/to/wasi-sdk/bin/clang++
+python3 tests/test_synth_web.py
 ~~~
 
 ## 發布前檢查
 
-- 在不含 voices.txt、detail.txt、sounds/ 的目錄執行測試。test_procedural.py 比較完全空白目錄和放入無效模型檔兩種情境，檢查 350 個檔案的格式、音量、頭尾、唯一性和逐位元重現。
-- 使用 test_plugin.py 的 --other 加入另一款外掛路徑，驗證預設不會跨音庫套用。Web 測試覆蓋手機和桌面寬度、斷網操作、參數還原、24 位元匯出及全部 350 組預設。
+- 在不含 voices.txt、detail.txt、sounds/ 的目錄執行測試。tests/test_procedural.py 比較完全空白目錄和放入無效模型檔兩種情境，檢查 350 個檔案的格式、音量、頭尾、唯一性和逐位元重現。
+- 使用 tests/test_plugin.py 的 --other 加入另一款外掛路徑，驗證預設不會跨音庫套用。Web 測試覆蓋手機和桌面寬度、斷網操作、參數還原、24 位元匯出及全部 350 組預設。
 - 以上屬於功能測試。聲音是否自然、不同裝置聽感及動物的行為反應仍需要獨立評估。
 - 不依賴 ESC-50 只解決錄音素材來源問題。專案程式碼的授權由權利人決定。JUCE、WASI SDK 與工具鏈的授權也須在散布前分別核實。本文件未授予商用權利。

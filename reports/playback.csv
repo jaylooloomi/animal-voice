@@ -1,0 +1,351 @@
+preset,browser,mode,peak dBFS,capture samples at 48000 Hz
+avian01,Chromium,desktop,-22.19,44377
+avian02,Chromium,touch emulation,-21.75,45916
+avian03,WebKit,desktop,-21.46,45727
+avian04,WebKit,touch emulation,-21.43,47960
+avian05,Chromium,desktop,-22.14,52770
+avian06,Chromium,touch emulation,-22.27,41012
+avian07,WebKit,desktop,-22.14,40539
+avian08,WebKit,touch emulation,-22.19,41169
+avian09,Chromium,desktop,-22.58,46022
+avian10,Chromium,touch emulation,-22.8,48159
+avian11,WebKit,desktop,-24.02,39026
+avian12,WebKit,touch emulation,-24.0,39445
+avian13,Chromium,desktop,-23.95,42035
+avian14,Chromium,touch emulation,-24.1,43546
+avian15,WebKit,desktop,-24.1,42040
+avian16,WebKit,touch emulation,-21.82,54746
+avian17,Chromium,desktop,-21.97,58323
+avian18,Chromium,touch emulation,-22.05,62013
+avian19,WebKit,desktop,-21.91,62339
+avian20,WebKit,touch emulation,-21.87,64850
+avian21,Chromium,desktop,-23.43,86211
+avian22,Chromium,touch emulation,-22.98,87557
+avian23,WebKit,desktop,-23.2,91415
+avian24,WebKit,touch emulation,-23.23,96695
+avian25,Chromium,desktop,-23.5,104750
+avian26,Chromium,touch emulation,-20.97,101647
+avian27,WebKit,desktop,-20.89,102662
+avian28,WebKit,touch emulation,-21.34,108556
+avian29,Chromium,desktop,-20.9,119153
+avian30,Chromium,touch emulation,-20.6,122122
+avian31,WebKit,desktop,-21.1,58899
+avian32,WebKit,touch emulation,-21.25,65906
+avian33,Chromium,desktop,-21.5,59760
+avian34,Chromium,touch emulation,-21.42,69996
+avian35,WebKit,desktop,-21.55,70750
+avian36,WebKit,touch emulation,-22.28,48194
+avian37,Chromium,desktop,-22.44,47294
+avian38,Chromium,touch emulation,-22.58,49644
+avian39,WebKit,desktop,-22.71,50820
+avian40,WebKit,touch emulation,-22.72,61653
+avian41,Chromium,desktop,-20.51,35782
+avian42,Chromium,touch emulation,-20.71,38228
+avian43,WebKit,desktop,-20.72,40617
+avian44,WebKit,touch emulation,-20.95,38620
+avian45,Chromium,desktop,-21.05,39462
+avian46,Chromium,touch emulation,-14.89,58173
+avian47,WebKit,desktop,-14.18,60259
+avian48,WebKit,touch emulation,-14.47,61850
+avian49,Chromium,desktop,-13.92,67850
+avian50,Chromium,touch emulation,-14.71,71380
+capy01,Chromium,desktop,-23.09,20412
+capy02,Chromium,touch emulation,-22.64,23569
+capy03,WebKit,desktop,-22.66,23554
+capy04,WebKit,touch emulation,-23.1,26288
+capy05,Chromium,desktop,-23.12,25257
+capy06,Chromium,touch emulation,-20.68,35698
+capy07,WebKit,desktop,-20.46,35728
+capy08,WebKit,touch emulation,-20.35,35975
+capy09,Chromium,desktop,-20.52,38761
+capy10,Chromium,touch emulation,-20.93,42003
+capy11,WebKit,desktop,-19.5,37381
+capy12,WebKit,touch emulation,-20.17,39742
+capy13,Chromium,desktop,-20.44,39241
+capy14,Chromium,touch emulation,-20.71,43042
+capy15,WebKit,desktop,-20.78,41480
+capy16,WebKit,touch emulation,-15.54,41948
+capy17,Chromium,desktop,-15.68,44479
+capy18,Chromium,touch emulation,-16.92,47880
+capy19,WebKit,desktop,-16.68,49209
+capy20,WebKit,touch emulation,-17.48,52773
+capy21,Chromium,desktop,-13.0,20116
+capy22,Chromium,touch emulation,-13.13,22258
+capy23,WebKit,desktop,-13.38,20172
+capy24,WebKit,touch emulation,-14.66,21340
+capy25,Chromium,desktop,-15.01,22680
+capy26,Chromium,touch emulation,-14.78,44085
+capy27,WebKit,desktop,-14.16,46779
+capy28,WebKit,touch emulation,-14.26,49477
+capy29,Chromium,desktop,-14.91,53964
+capy30,Chromium,touch emulation,-15.16,59444
+capy31,WebKit,desktop,-17.82,49200
+capy32,WebKit,touch emulation,-17.96,51222
+capy33,Chromium,desktop,-17.69,52891
+capy34,Chromium,touch emulation,-17.76,54837
+capy35,WebKit,desktop,-17.19,54720
+capy36,WebKit,touch emulation,-23.12,38275
+capy37,Chromium,desktop,-22.97,40821
+capy38,Chromium,touch emulation,-22.8,43947
+capy39,WebKit,desktop,-22.76,44400
+capy40,WebKit,touch emulation,-22.95,44160
+capy41,Chromium,desktop,-15.9,46723
+capy42,Chromium,touch emulation,-16.04,51343
+capy43,WebKit,desktop,-15.25,52076
+capy44,WebKit,touch emulation,-15.58,54262
+capy45,Chromium,desktop,-16.47,56502
+capy46,Chromium,touch emulation,-13.32,47482
+capy47,WebKit,desktop,-14.15,49792
+capy48,WebKit,touch emulation,-13.85,52338
+capy49,Chromium,desktop,-15.06,54755
+capy50,Chromium,touch emulation,-14.74,58046
+dog01,Chromium,desktop,-13.08,22772
+dog02,Chromium,touch emulation,-13.35,22742
+dog03,WebKit,desktop,-12.88,23053
+dog04,WebKit,touch emulation,-13.56,23106
+dog05,Chromium,desktop,-14.08,25068
+dog06,Chromium,touch emulation,-10.73,37435
+dog07,WebKit,desktop,-10.47,35091
+dog08,WebKit,touch emulation,-10.76,40534
+dog09,Chromium,desktop,-11.59,39204
+dog10,Chromium,touch emulation,-11.89,42045
+dog11,WebKit,desktop,-12.38,25869
+dog12,WebKit,touch emulation,-12.39,28660
+dog13,Chromium,desktop,-12.58,27942
+dog14,Chromium,touch emulation,-12.72,28892
+dog15,WebKit,desktop,-12.44,30913
+dog16,WebKit,touch emulation,-10.08,62175
+dog17,Chromium,desktop,-11.07,64687
+dog18,Chromium,touch emulation,-12.3,67613
+dog19,WebKit,desktop,-12.05,69893
+dog20,WebKit,touch emulation,-12.43,72531
+dog21,Chromium,desktop,-13.28,65748
+dog22,Chromium,touch emulation,-14.17,67962
+dog23,WebKit,desktop,-13.95,73478
+dog24,WebKit,touch emulation,-13.75,77905
+dog25,Chromium,desktop,-13.43,86174
+dog26,Chromium,touch emulation,-20.29,73741
+dog27,WebKit,desktop,-21.05,77760
+dog28,WebKit,touch emulation,-20.6,81684
+dog29,Chromium,desktop,-20.08,85627
+dog30,Chromium,touch emulation,-19.84,90228
+dog31,WebKit,desktop,-17.75,98160
+dog32,WebKit,touch emulation,-17.66,111283
+dog33,Chromium,desktop,-17.58,120623
+dog34,Chromium,touch emulation,-17.6,131368
+dog35,WebKit,desktop,-18.0,136080
+dog36,WebKit,touch emulation,-20.94,25562
+dog37,Chromium,desktop,-21.23,26479
+dog38,Chromium,touch emulation,-21.82,28545
+dog39,WebKit,desktop,-21.75,26400
+dog40,WebKit,touch emulation,-21.91,27198
+dog41,Chromium,desktop,-8.63,40779
+dog42,Chromium,touch emulation,-8.85,41450
+dog43,WebKit,desktop,-8.74,41240
+dog44,WebKit,touch emulation,-9.25,42475
+dog45,Chromium,desktop,-9.62,45413
+dog46,Chromium,touch emulation,-15.79,62270
+dog47,WebKit,desktop,-15.25,63639
+dog48,WebKit,touch emulation,-15.28,65038
+dog49,Chromium,desktop,-15.75,69830
+dog50,Chromium,touch emulation,-16.07,74431
+feline01,Chromium,desktop,-18.69,60783
+feline02,Chromium,touch emulation,-18.62,65760
+feline03,WebKit,desktop,-18.62,67101
+feline04,WebKit,touch emulation,-18.41,69873
+feline05,Chromium,desktop,-18.48,56404
+feline06,Chromium,touch emulation,-18.65,35474
+feline07,WebKit,desktop,-18.46,36277
+feline08,WebKit,touch emulation,-18.39,36241
+feline09,Chromium,desktop,-18.5,39137
+feline10,Chromium,touch emulation,-18.58,38808
+feline11,WebKit,desktop,-17.91,40698
+feline12,WebKit,touch emulation,-17.86,43601
+feline13,Chromium,desktop,-18.04,45123
+feline14,Chromium,touch emulation,-18.11,45123
+feline15,WebKit,desktop,-18.31,44695
+feline16,WebKit,touch emulation,-16.94,40560
+feline17,Chromium,desktop,-17.28,44098
+feline18,Chromium,touch emulation,-17.61,47876
+feline19,WebKit,desktop,-17.53,48240
+feline20,WebKit,touch emulation,-17.61,49923
+feline21,Chromium,desktop,-19.92,29713
+feline22,Chromium,touch emulation,-20.08,31456
+feline23,WebKit,desktop,-19.71,31123
+feline24,WebKit,touch emulation,-19.7,33120
+feline25,Chromium,desktop,-19.52,35834
+feline26,Chromium,touch emulation,-17.04,36273
+feline27,WebKit,desktop,-16.22,37059
+feline28,WebKit,touch emulation,-16.66,40453
+feline29,Chromium,desktop,-16.93,45141
+feline30,Chromium,touch emulation,-16.45,47962
+feline31,WebKit,desktop,-17.07,43732
+feline32,WebKit,touch emulation,-18.24,43412
+feline33,Chromium,desktop,-18.8,46086
+feline34,Chromium,touch emulation,-18.76,47781
+feline35,WebKit,desktop,-18.97,46686
+feline36,WebKit,touch emulation,-18.46,70673
+feline37,Chromium,desktop,-18.67,77758
+feline38,Chromium,touch emulation,-18.68,84093
+feline39,WebKit,desktop,-18.93,84545
+feline40,WebKit,touch emulation,-18.97,85340
+feline41,Chromium,desktop,-15.83,118476
+feline42,Chromium,touch emulation,-15.98,125856
+feline43,WebKit,desktop,-16.16,132103
+feline44,WebKit,touch emulation,-16.56,140308
+feline45,Chromium,desktop,-16.57,150988
+feline46,Chromium,touch emulation,-15.72,47880
+feline47,WebKit,desktop,-15.5,48099
+feline48,WebKit,touch emulation,-15.67,49729
+feline49,Chromium,desktop,-15.2,52050
+feline50,Chromium,touch emulation,-15.42,54950
+guinea01,Chromium,desktop,-18.78,75120
+guinea02,Chromium,touch emulation,-18.36,81120
+guinea03,WebKit,desktop,-18.1,79869
+guinea04,WebKit,touch emulation,-18.04,82852
+guinea05,Chromium,desktop,-18.87,87536
+guinea06,Chromium,touch emulation,-18.74,62102
+guinea07,WebKit,desktop,-18.91,64332
+guinea08,WebKit,touch emulation,-18.36,67622
+guinea09,Chromium,desktop,-18.99,71575
+guinea10,Chromium,touch emulation,-19.1,75315
+guinea11,WebKit,desktop,-13.47,52629
+guinea12,WebKit,touch emulation,-14.0,54335
+guinea13,Chromium,desktop,-14.01,56892
+guinea14,Chromium,touch emulation,-14.03,57574
+guinea15,WebKit,desktop,-13.57,59569
+guinea16,WebKit,touch emulation,-15.79,61486
+guinea17,Chromium,desktop,-15.34,65655
+guinea18,Chromium,touch emulation,-15.99,68160
+guinea19,WebKit,desktop,-16.11,70320
+guinea20,WebKit,touch emulation,-17.0,72920
+guinea21,Chromium,desktop,-16.73,41193
+guinea22,Chromium,touch emulation,-16.73,44158
+guinea23,WebKit,desktop,-17.07,45600
+guinea24,WebKit,touch emulation,-17.69,45547
+guinea25,Chromium,desktop,-18.02,48114
+guinea26,Chromium,touch emulation,-17.73,29299
+guinea27,WebKit,desktop,-17.47,28495
+guinea28,WebKit,touch emulation,-17.78,29809
+guinea29,Chromium,desktop,-18.31,33229
+guinea30,Chromium,touch emulation,-19.63,35023
+guinea31,WebKit,desktop,-18.14,33642
+guinea32,WebKit,touch emulation,-17.18,34320
+guinea33,Chromium,desktop,-16.75,35189
+guinea34,Chromium,touch emulation,-16.25,37938
+guinea35,WebKit,desktop,-16.89,37611
+guinea36,WebKit,touch emulation,-17.24,42240
+guinea37,Chromium,desktop,-16.57,45111
+guinea38,Chromium,touch emulation,-16.5,48690
+guinea39,WebKit,desktop,-16.96,49712
+guinea40,WebKit,touch emulation,-17.94,55103
+guinea41,Chromium,desktop,-14.36,68880
+guinea42,Chromium,touch emulation,-14.37,70101
+guinea43,WebKit,desktop,-13.76,71508
+guinea44,WebKit,touch emulation,-14.31,71948
+guinea45,Chromium,desktop,-14.49,73414
+guinea46,Chromium,touch emulation,-13.32,60313
+guinea47,WebKit,desktop,-15.12,60720
+guinea48,WebKit,touch emulation,-15.82,60960
+guinea49,Chromium,desktop,-16.0,70743
+guinea50,Chromium,touch emulation,-16.35,66189
+java01,Chromium,desktop,-22.35,18390
+java02,Chromium,touch emulation,-22.31,19318
+java03,WebKit,desktop,-22.2,19393
+java04,WebKit,touch emulation,-22.47,19338
+java05,Chromium,desktop,-22.02,21243
+java06,Chromium,touch emulation,-20.01,29086
+java07,WebKit,desktop,-19.83,28080
+java08,WebKit,touch emulation,-19.85,28186
+java09,Chromium,desktop,-19.87,30606
+java10,Chromium,touch emulation,-20.21,33077
+java11,WebKit,desktop,-18.1,39600
+java12,WebKit,touch emulation,-18.84,42345
+java13,Chromium,desktop,-19.36,42675
+java14,Chromium,touch emulation,-19.56,44919
+java15,WebKit,desktop,-19.53,43680
+java16,WebKit,touch emulation,-22.52,21840
+java17,Chromium,desktop,-22.49,23228
+java18,Chromium,touch emulation,-22.46,24987
+java19,WebKit,desktop,-22.71,24545
+java20,WebKit,touch emulation,-22.7,24720
+java21,Chromium,desktop,-20.25,42029
+java22,Chromium,touch emulation,-20.46,44136
+java23,WebKit,desktop,-20.55,44896
+java24,WebKit,touch emulation,-20.76,45546
+java25,Chromium,desktop,-21.03,46383
+java26,Chromium,touch emulation,-20.08,40456
+java27,WebKit,desktop,-20.6,42960
+java28,WebKit,touch emulation,-20.61,43617
+java29,Chromium,desktop,-19.88,46169
+java30,Chromium,touch emulation,-19.57,46662
+java31,WebKit,desktop,-20.29,37838
+java32,WebKit,touch emulation,-19.82,38612
+java33,Chromium,desktop,-19.83,39126
+java34,Chromium,touch emulation,-20.18,42216
+java35,WebKit,desktop,-20.21,41274
+java36,WebKit,touch emulation,-21.16,41607
+java37,Chromium,desktop,-21.39,44883
+java38,Chromium,touch emulation,-21.86,48240
+java39,WebKit,desktop,-21.73,47760
+java40,WebKit,touch emulation,-21.72,50016
+java41,Chromium,desktop,-22.93,31336
+java42,Chromium,touch emulation,-22.7,35040
+java43,WebKit,desktop,-22.81,32318
+java44,WebKit,touch emulation,-22.58,33814
+java45,Chromium,desktop,-22.97,35489
+java46,Chromium,touch emulation,-17.66,50400
+java47,WebKit,desktop,-17.71,51157
+java48,WebKit,touch emulation,-18.09,52088
+java49,Chromium,desktop,-18.33,56153
+java50,Chromium,touch emulation,-18.42,59214
+parrot01,Chromium,desktop,-18.33,31126
+parrot02,Chromium,touch emulation,-18.81,29836
+parrot03,WebKit,desktop,-18.45,29520
+parrot04,WebKit,touch emulation,-18.18,30960
+parrot05,Chromium,desktop,-17.85,30537
+parrot06,Chromium,touch emulation,-17.94,53009
+parrot07,WebKit,desktop,-17.89,54720
+parrot08,WebKit,touch emulation,-17.84,56880
+parrot09,Chromium,desktop,-17.81,61145
+parrot10,Chromium,touch emulation,-18.78,64477
+parrot11,WebKit,desktop,-19.19,53760
+parrot12,WebKit,touch emulation,-19.44,56624
+parrot13,Chromium,desktop,-19.67,58583
+parrot14,Chromium,touch emulation,-19.84,60954
+parrot15,WebKit,desktop,-20.24,63407
+parrot16,WebKit,touch emulation,-17.24,55200
+parrot17,Chromium,desktop,-17.89,58577
+parrot18,Chromium,touch emulation,-18.32,60314
+parrot19,WebKit,desktop,-18.34,60876
+parrot20,WebKit,touch emulation,-18.25,62177
+parrot21,Chromium,desktop,-16.69,48243
+parrot22,Chromium,touch emulation,-16.91,53138
+parrot23,WebKit,desktop,-16.95,55436
+parrot24,WebKit,touch emulation,-16.86,58800
+parrot25,Chromium,desktop,-16.79,59390
+parrot26,Chromium,touch emulation,-21.18,59177
+parrot27,WebKit,desktop,-21.79,59702
+parrot28,WebKit,touch emulation,-21.73,63600
+parrot29,Chromium,desktop,-21.57,64323
+parrot30,Chromium,touch emulation,-21.44,66680
+parrot31,WebKit,desktop,-23.2,36752
+parrot32,WebKit,touch emulation,-22.83,42000
+parrot33,Chromium,desktop,-22.68,43644
+parrot34,Chromium,touch emulation,-22.64,47190
+parrot35,WebKit,desktop,-22.61,48912
+parrot36,WebKit,touch emulation,-22.11,57202
+parrot37,Chromium,desktop,-21.74,59996
+parrot38,Chromium,touch emulation,-21.56,65794
+parrot39,WebKit,desktop,-21.76,64560
+parrot40,WebKit,touch emulation,-21.91,68313
+parrot41,Chromium,desktop,-23.02,33546
+parrot42,Chromium,touch emulation,-23.22,35355
+parrot43,WebKit,desktop,-23.27,34479
+parrot44,WebKit,touch emulation,-23.31,35280
+parrot45,Chromium,desktop,-23.26,37306
+parrot46,Chromium,touch emulation,-13.79,73909
+parrot47,WebKit,desktop,-13.83,76416
+parrot48,WebKit,touch emulation,-15.15,78960
+parrot49,Chromium,desktop,-15.1,83413
+parrot50,Chromium,touch emulation,-16.34,86099

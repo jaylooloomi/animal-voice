@@ -9,7 +9,7 @@ import array
 import sys
 import statistics
 
-root = pathlib.Path(__file__).resolve().parent
+root = pathlib.Path(__file__).resolve().parents[1]
 exe = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv)>1 else (root / ('voice.exe' if sys.platform == 'win32' else 'voice')).resolve()
 ids = {f'{animal}{i:02}' for animal in ('cat', 'bird') for i in range(1, 51)}
 

@@ -21,7 +21,7 @@ def prepare(ref, destination, seed, candidate=None):
     public = destination / "listen"
     public.mkdir(parents=True, exist_ok=False)
     session = hashlib.sha256(f"voice-study-1-{seed}".encode()).hexdigest()[:12]
-    template = Path("listening.html").read_text(encoding="utf8")
+    template = Path("web/listening.html").read_text(encoding="utf8")
     (public / "index.html").write_text(
         template.replace("SESSION_TOKEN", session), encoding="utf8"
     )
@@ -31,7 +31,7 @@ def prepare(ref, destination, seed, candidate=None):
     ) as key:
         writer = csv.writer(key)
         writer.writerow(["trial", "item", "id", "source", "version", "session"])
-        bank = list(csv.DictReader(open("review.csv")))
+        bank = list(csv.DictReader(open("reports/review.csv")))
         rng.shuffle(bank)
         trials = []
         for kind in ["cat", "bird"]:

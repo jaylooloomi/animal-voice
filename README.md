@@ -18,6 +18,23 @@
 
 **[下載完整專案 ZIP](https://github.com/jaylooloomi/voice-of-all-things/archive/refs/heads/main.zip)**　·　[下載單檔合成器](https://github.com/jaylooloomi/voice-of-all-things/raw/refs/heads/main/synth.html)　·　[下載使用體驗報告](https://github.com/jaylooloomi/voice-of-all-things/raw/refs/heads/main/review.html)
 
+## 新舊版試聽
+
+在[首頁比較區](https://jaylooloomi.github.io/voice-of-all-things/#compare)選動物和編號。舊版使用 `ad1a779` 的引擎，新版加入不等長音節、間隔變化、細微音高起伏及分物種的泛音調整。兩版共用相同參數與種子。請參閱[參考錄音與方法](docs/ACOUSTICS.md)及[逐組比較](reports/comparison.csv)。
+
+## 目錄
+
+| 路徑 | 內容 |
+|---|---|
+| `src/` | C++17 引擎、命令列、WASM 入口和 JUCE |
+| `web/` | 首頁樣式與行為、網頁模板、舊版比較引擎 |
+| `tools/` | 建置、建模、匯出、聲學分析與盲測工具 |
+| `tests/` | 原生、瀏覽器與外掛測試 |
+| `docs/`、`reports/` | 使用手冊、測試方法、音源索引與逐組數據 |
+| `assets/`、`sounds/` | 圖片及預先重建的試聽 WAV |
+
+根目錄保留網站入口、產生的瀏覽器資料、原生模型和建置設定。從根目錄執行所有指令。
+
 ### 鳥鳴音庫
 
 50 段原音全數保留，可搜尋中文鳥名。依 [片段索引](catalog.txt) 對照 [原錄音標題](CREDITS)，以下標籤描述來源，個別片段未經鳥類專家鑑定。
@@ -46,7 +63,7 @@
 | 設計音色 | `synth.html` | 選「拱形喵聲」變體 3，切到 B，把音高設為 0.88、時長設為 1.28，再與 A 比較。 |
 | 查看操作實測 | `review.html` | 查看 3 位 AI 代理的桌面、觸控模擬與音庫操作紀錄，放大 9 張截圖，試聽 2 段原始匯出。 |
 
-合成器與實測報告都可單檔離線開啟。首頁需要保留同目錄的樣式、腳本、`assets/` 和 `sounds/`。如果瀏覽器限制本機播放，可在專案根目錄執行下列指令，再開啟 [本機首頁](http://127.0.0.1:8000/)。
+合成器與實測報告都可單檔離線開啟。首頁需要保留根目錄腳本、`web/`、`assets/` 和 `sounds/`。如果瀏覽器限制本機播放，可在專案根目錄執行下列指令，再開啟 [本機首頁](http://127.0.0.1:8000/)。
 
 ~~~sh
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -62,7 +79,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | 瀏覽器 | 首頁音庫，100 段預先合成的 WAV | C++ 編譯為 WebAssembly，350 組可調預設 |
 | 識別碼 | `cat01`–`cat50`、`bird01`–`bird50` | `feline01`–`feline50`、`avian01`–`avian50` 及上表其餘五類各 01–50 |
 | 適合用途 | 按波形、時長與主要頻率挑選片段 | 調整音高、時長、音色、氣息、微動和種子 |
-| 操作文件 | [Studio 手冊](STUDIO.md) | [Synth 音型索引與手冊](SYNTH.md) |
+| 操作文件 | [Studio 手冊](docs/STUDIO.md) | [Synth 音型索引與手冊](docs/SYNTH.md) |
 
 兩版都提供 C++ 命令列工具，另可透過 JUCE 建置四聲部 MIDI 桌面樂器和 VST3。**目前為開發預覽版**。Linux 已完成編譯與 VST3 宿主測試，Windows、macOS 原生驗收及 AU 驗證仍待完成。網頁報告記錄的是版本 `4909e3d`，新版首頁已加入零結果提示和清除時長限制的按鈕。
 
@@ -72,26 +89,26 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ~~~sh
 # Animal Studio，音高降至 0.92 倍，時長不變
-g++ -O3 -std=c++17 main.cpp -o voice
+g++ -O3 -std=c++17 src/main.cpp -o voice
 ./voice list
 ./voice cat01 0.92 --match --out exports
 
 # Animal Synth，產生五個有細微音高變化的鳥鳴版本
-g++ -O3 -std=c++17 -DPROCEDURAL_ONLY main.cpp -o synth
+g++ -O3 -std=c++17 -DPROCEDURAL_ONLY src/main.cpp -o synth
 ./synth avian23 --variation 0.3 --seed 18 --copies 5 --rate 48000 --bits 24 --out exports
 ~~~
 
-音高倍率範圍為 0.65 到 1.5，預設為 1。輸出會覆寫同名檔案。省略 `--out` 時，Studio 會寫入 `sounds/`，Synth 會寫入 `exports/`。若更動首頁音檔，執行 `python3 waveforms.py` 更新波形。音量校正與時長仍以原模型為準。
+音高倍率範圍為 0.65 到 1.5，預設為 1。輸出會覆寫同名檔案。省略 `--out` 時，Studio 會寫入 `sounds/`，Synth 會寫入 `exports/`。若更動首頁音檔，執行 `python3 tools/waveforms.py` 更新波形。音量校正與時長仍以原模型為準。
 
 ## 聲音如何重建
 
-設計靈感來自 [Firing Order](https://github.com/Meenic/firing-order)。Studio 的 `analyze.py` 根據音量包絡切段，以頻譜能量集中度、強度及時長排序，每個來源檔最多取四段。每 220 個取樣點分析一個 1024 點 Hann 窗，保留最多 18 個頻譜峰的頻率、振幅和相位。
+設計靈感來自 [Firing Order](https://github.com/Meenic/firing-order)。Studio 的 `tools/analyze.py` 根據音量包絡切段，以頻譜能量集中度、強度及時長排序，每個來源檔最多取四段。每 220 個取樣點分析一個 1024 點 Hann 窗，保留最多 18 個頻譜峰的頻率、振幅和相位。
 
-`engine.h` 追蹤相鄰幀的峰值，以連續相位振盪器、線性滑音與平滑相位修正合成波形。Studio 預設從 `voices.txt` 載入，氣息效果另讀 `detail.txt`，執行時不需要原始錄音。背景聲可能殘留，快速顫音和大幅移調可能產生失真。Synth 則從 `procedural.h` 建立分音。
+`src/engine.h` 追蹤相鄰幀的峰值，以連續相位振盪器、線性滑音與平滑相位修正合成波形。Studio 預設從 `voices.txt` 載入，氣息效果另讀 `detail.txt`，執行時不需要原始錄音。背景聲可能殘留，快速顫音和大幅移調可能產生失真。Synth 則從 `src/procedural.h` 建立分音。
 
 ## 驗證與重建
 
-[自動測試及發布驗收](VALIDATION.md) · [匿名聽測流程](STUDIO.md#盲測操作) · [產品路線圖](ROADMAP.md)
+[自動測試及發布驗收](docs/VALIDATION.md) · [匿名聽測流程](docs/STUDIO.md#盲測操作) · [產品路線圖](docs/ROADMAP.md)
 
 Studio 錄音重建音庫有 100 段不同的 44.1 kHz、單聲道、16 位元 PCM。卡片波形是各段獨立正規化的振幅概覽，不能直接比較音量。`catalog.txt` 記錄編號、時長、強音區主頻中位數、來源檔和起始幀。主頻不一定是基頻。
 
@@ -107,14 +124,14 @@ Studio 錄音重建音庫有 100 段不同的 44.1 kHz、單聲道、16 位元 P
 <details>
 <summary>從 ESC-50 重新產生模型、音檔和波形</summary>
 
-需要 Python 3、NumPy、SciPy、GNU Make、awk、C++17 及 [ESC-50](https://github.com/karolpiczak/ESC-50) 的 audio 目錄。執行前請備份手動修改的音檔及 `review.csv`，重建會覆寫它們。
+需要 Python 3、NumPy、SciPy、GNU Make、awk、C++17 及 [ESC-50](https://github.com/karolpiczak/ESC-50) 的 audio 目錄。執行前請備份手動修改的音檔及 `reports/review.csv`，重建會覆寫它們。
 
 ~~~sh
-python3 verify.py
-python3 analyze.py /path/to/ESC-50/audio
+python3 tools/verify.py
+python3 tools/analyze.py /path/to/ESC-50/audio
 make render
-python3 profile_calls.py /path/to/ESC-50/audio
-python3 verify.py /path/to/ESC-50/audio
+python3 tools/profile_calls.py /path/to/ESC-50/audio
+python3 tools/verify.py /path/to/ESC-50/audio
 ~~~
 
 </details>

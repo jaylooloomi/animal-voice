@@ -34,6 +34,6 @@ ctest --test-dir build/synth -C Release --output-on-failure --output-junit synth
 
 - **實體設備**　在目標機器以 48 kHz、128 幀連續操作四聲部 30 分鐘，保存裝置型號、驅動、緩衝、掉音計數及回送錄音。以實際回送訊號量測延遲和停止後殘音。離線計時無法驗證零掉音。
 - **原生平台**　在 Windows 與 macOS 各執行上述命令。另在目標 DAW 打開、播放、儲存及重開專案。macOS 的 AU 需另用 auval 及宿主測試，VST3 結果不能代替。桌面版還需鍵盤操作、裝置切換與輔助功能測試。
-- **聽感**　原版使用 [STUDIO.md](STUDIO.md) 的陌生聽者測試，保存各人獨立的 key.csv 與 ratings.csv。依 [ROADMAP.md](ROADMAP.md) 評估至少 20 位聽者的結果。review.csv 逐段檢查所有 pending 欄，優先處理 check 項。純程序版的音型需另做自然度評分，不能套用原版的頻譜數據。
+- **聽感**　原版使用 [STUDIO.md](STUDIO.md) 的陌生聽者測試，保存各人獨立的 key.csv 與 ratings.csv。依 [ROADMAP.md](ROADMAP.md) 評估至少 20 位聽者的結果。reports/review.csv 逐段檢查所有 pending 欄，優先處理 check 項。純程序版的音型需另做自然度評分，不能套用原版的頻譜數據。
 - **發布權利**　原版資料限非商用。程序版需另外確認程式碼、JUCE、WebAssembly 與工具鏈的散布條件。記錄發布用途及權利人授權，簽章前保留最終二進位校驗值。
 - **動物行為**　若計畫宣稱可傳達特定訊息，須先有獸醫行為專家參與的福利審查、研究設計及有效證據。在此之前維持試聽與聲音設計用途。

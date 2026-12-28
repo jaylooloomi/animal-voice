@@ -29,6 +29,8 @@ function gain(id) {
 }
 function report(message, id = "") {
   heroStatus.textContent = message;
+  $("#abStatus").textContent = id === "before" || id === "after"
+    ? (id === "before" ? "舊版 · " : "新版 · ") + message : "點選試聽";
   info.textContent = id ? id + " " + message : "";
 }
 function update() {
@@ -182,9 +184,9 @@ function play(id, button) {
   if (petURL) URL.revokeObjectURL(petURL);
   petURL = null;
   let url = "sounds/" + id + ".wav";
-  if (petIndex.has(id)) {
+  if (petIndex.has(id) || id === "before" || id === "after") {
     try {
-      petURL = URL.createObjectURL(wav(petSamples(petIndex.get(id)), 2));
+      petURL = URL.createObjectURL(wav(petSamples(petIndex.get(id) ?? Number(patch.value), id === "before"), 2));
       url = petURL;
     } catch {
       report("合成失敗，請使用支援 WebAssembly 的瀏覽器", id);
@@ -348,3 +350,26 @@ for (const id of Object.keys(categories))
   };
 query.oninput = lengthFilter.onchange = () => show(group);
 show(group);
+
+// Both versions render the same preset with identical controls and seed.
+const family = $("#family"), patch = $("#patch");
+const families = ["貓咪","通用鳥鳴",...Object.values(petGroups)];
+families.forEach((label,i)=>family.add(new Option(label,i)));
+family.value="2";
+function fillPatches(){
+  const g=Number(family.value);
+  patch.replaceChildren();
+  for(let i=0;i<50;i++){
+    const index=g*50+i;
+    const label=petNames[Math.floor((index-100)/5)] || families[g];
+    patch.add(new Option(String(i+1).padStart(2,"0")+" · "+label,index));
+  }
+}
+fillPatches();
+family.onchange=()=>{ halt(); fillPatches(); };
+patch.onchange=()=>halt();
+$("#nextCall").onclick=()=>{ halt(); patch.selectedIndex=(patch.selectedIndex+1)%50; };
+for(const [id,label] of [["before","舊版"],["after","新版"]]){
+  levels[id]=1;
+  $("#versions").append(clip(id,'<span class="icon"></span>'+label,"version", "試聽"+label));
+}

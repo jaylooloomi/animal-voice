@@ -16,7 +16,7 @@ def active_level(samples):
 
 def profile(folder):
     records = {}
-    with open('detail.txt', 'w') as detail, open('review.csv', 'w') as review:
+    with open('detail.txt', 'w') as detail, open('reports/review.csv', 'w') as review:
         rows = csv.writer(review, lineterminator='\n')
         rows.writerow(['id','source','start_sample','duration_ms','dominant_hz','active_dbfs',
                        'level_gain','edge_review','background','human_voice','listening'])

@@ -22,6 +22,16 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         page.set_viewport_size(dict(width=width,height=880))
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert page.locator("main svg.wave").count()==50
+    for i in range(7):
+        page.select_option('#family',str(i))
+        assert page.locator('#patch option').count()==50
+    page.select_option('#patch','349')
+    for version in ['before','after']:
+        page.click('[data-call='+version+']')
+        page.wait_for_function('current?.started && current.player.currentTime>0')
+        assert page.evaluate('current.id')==version
+    page.click('#nextCall')
+    assert page.input_value('#patch')=='300' and page.evaluate('!current')
     page.locator('#heroLevel').press('Home')
     page.locator('#samples button').first.click()
     assert page.locator('#heroStatus').inner_text()=='請調高音量'

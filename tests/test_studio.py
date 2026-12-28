@@ -5,6 +5,7 @@ import tempfile
 import subprocess
 import wave
 import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 from profile_calls import active_level
 from scipy.io import wavfile
 

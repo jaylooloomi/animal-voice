@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#faf8ef">
 <meta name="description" content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。">
 <title>動物之聲 · Voice of All Things</title>
-<link rel="stylesheet" href="landing.css?v=pets1">
+<link rel="stylesheet" href="web/landing.css?v=field2">
 </head>
 <body id="top">
 <header>
@@ -16,7 +16,7 @@
   </a>
   <nav aria-label="主要連結">
     <a href="#library">試聽音庫</a>
-    <a href="review.html">實測報告</a>
+    <a href="#compare">新舊試聽</a>
     <a class="repo" href="https://github.com/jaylooloomi/voice-of-all-things">GitHub ↗</a>
   </nav>
 </header>
@@ -24,9 +24,9 @@
   <div class="intro">
     <span class="tag">ANIMAL SOUND STUDIO</span>
     <h1 id="name">動物之聲</h1>
-    <p>從狗狗的短吠到白文鳥的雙啾。探索 7 類、350 段叫聲，或親手調整音高、時長與氣息，做出自己的聲音。</p>
+    <p>從水豚的低咕到文鳥的雙啾，探索 7 類、350 段叫聲。選一段試聽，或打開合成器調整音高、時長和氣息。</p>
     <div class="actions">
-      <a class="primary" href="synth.html?v=pets1">開啟合成器 <span>↗</span></a>
+      <a class="primary" href="synth.html?v=field2">開啟合成器 <span>↗</span></a>
       <a class="secondary" href="#library">探索音庫 <span>↓</span></a>
     </div>
     <small>支援離線調音　·　24 位元 WAV 匯出</small>
@@ -47,6 +47,18 @@
   </div>
 </section>
 <noscript>請開啟 JavaScript 以使用音庫播放器。</noscript>
+<section id="compare" aria-labelledby="compareTitle">
+  <div><span class="tag">SOUND LAB　 /　 A &amp; B</span>
+    <h2 id="compareTitle">同一聲，兩種版本</h2>
+    <p>用真實錄音校準音高與泛音，讓連叫的節奏有快有慢。兩版皆為合成音，建議先調低音量。</p>
+    <a href="reports/comparison.csv" download>下載 350 組頻譜比較 ↓</a>
+  </div>
+  <div class="bench">
+    <div class="pick"><select id="family" aria-label="比較動物"></select><select id="patch" aria-label="比較音型"></select></div>
+    <div class="pick" id="versions"></div>
+    <div class="pick"><span id="abStatus" role="status">點選試聽</span><button id="nextCall">下一組 →</button></div>
+  </div>
+</section>
 <section id="library" aria-labelledby="library-title">
   <div class="heading">
     <div><span class="tag">ANIMAL STUDIO</span><h2 id="library-title">試聽音庫</h2></div>
@@ -96,6 +108,7 @@
 <script src="catalog.js"></script>
 <script src="levels.js"></script>
 <script src="waveforms.js"></script>
-<script src="pets.js?v=pets1"></script>
-<script src="landing.js?v=pets1"></script>
+<script src="pets.js?v=field2"></script>
+<script src="web/baseline.js?v=field2"></script>
+<script src="web/landing.js?v=field2"></script>
 </body></html>

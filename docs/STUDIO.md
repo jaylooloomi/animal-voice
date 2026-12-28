@@ -41,17 +41,17 @@ cmake --build build --config Release --parallel 3
 
 ~~~sh
 make
-python3 benchmark.py
-python3 test_studio.py
-python3 test_web.py
-python3 test_plugin.py "build/AnimalStudio_artefacts/Release/VST3/Animal Studio.vst3"
+python3 tests/benchmark.py
+python3 tests/test_studio.py
+python3 tests/test_web.py
+python3 tests/test_plugin.py "build/AnimalStudio_artefacts/Release/VST3/Animal Studio.vst3"
 build/stress 1800
 ~~~
 
-更換音庫後需執行 README 的重建流程，再執行下列指令。請先備份人工審核紀錄，profile_calls.py 會重寫 review.csv、detail.txt 與 levels.js。edge_review 標為 check 代表首尾 10 ms 有樣本超過 0.1，需聽測確認是否截尾。手動欄位為 pending 的項目尚未審核。額外模型分析以原始錄音和重建音訊的頻譜差估算每個頻帶的包絡。修改音庫後需重新建置外掛，並維持編號及排序以相容既有專案。
+更換音庫後需執行 README 的重建流程，再執行下列指令。請先備份人工審核紀錄，tools/profile_calls.py 會重寫 reports/review.csv、detail.txt 與 levels.js。edge_review 標為 check 代表首尾 10 ms 有樣本超過 0.1，需聽測確認是否截尾。手動欄位為 pending 的項目尚未審核。額外模型分析以原始錄音和重建音訊的頻譜差估算每個頻帶的包絡。修改音庫後需重新建置外掛，並維持編號及排序以相容既有專案。
 
 ~~~sh
-python3 profile_calls.py /path/to/ESC-50/audio
+python3 tools/profile_calls.py /path/to/ESC-50/audio
 ~~~
 
 ## 盲測操作
@@ -59,22 +59,22 @@ python3 profile_calls.py /path/to/ESC-50/audio
 每人建立一個新目錄和獨立種子。先還原原調 sounds/。只在本機使用，提供給受試者的畫面限定 listen/，不要揭露 key.csv。每人 24 組，每組四段，含原錄音、目前重建、氣息 0.25 版及低通對照，角色順序隨機。這是同源重建比較，無法推論未見個體的泛化能力。
 
 ~~~sh
-python3 listening.py /path/to/ESC-50/audio sessions/S01 123
+python3 tools/listening.py /path/to/ESC-50/audio sessions/S01 123
 python3 -m http.server 8001 --bind 127.0.0.1 --directory sessions/S01/listen
 ~~~
 
 開啟 http://127.0.0.1:8001/ ，評分完成後將下載的 ratings-編號.csv 原檔存入 sessions/S01/。每個目錄只對應一人。所有人完成後執行下列指令。報表依聽者與來源交叉重抽樣 2000 次估計平均分數差的信賴區間。沒有收滿預定樣本前不作發布決策。
 
 ~~~sh
-python3 listening.py score sessions/S01 sessions/S02
+python3 tools/listening.py score sessions/S01 sessions/S02
 ~~~
 
 ### 一次產生 20 份匿名題組
 
 ~~~sh
-python3 listening.py group /path/to/ESC-50/audio sessions/study 460120 20
-python3 test_listening.py sessions/study
-python3 listening.py score-group sessions/study
+python3 tools/listening.py group /path/to/ESC-50/audio sessions/study 460120 20
+python3 tests/test_listening.py sessions/study
+python3 tools/listening.py score-group sessions/study
 ~~~
 
 第一行建立新目錄與 S01 至 S20。每個題組只給一人，只展示該題組的 listen/ 子目錄。種子和 key.csv 留給主持人。新研究請使用與之前各批次不重疊的整數種子區間。聽者須聽完四段才可提交該組，頁面未保存中途進度。瀏覽器在本機產生評分檔，不會上傳。

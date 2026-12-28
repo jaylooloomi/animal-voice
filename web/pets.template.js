@@ -1,16 +1,18 @@
 // Generated from the same WASM and WAV writer as the offline instrument.
 const petNames = PET_NAMES;
 const petGroups = {dog:'狗狗',java:'白文鳥',capy:'水豚',parrot:'鸚鵡',guinea:'天竺鼠'};
-let petEngine;
-function petSamples(index) {
+const engines=[];
+function petSamples(index, old=false) {
+  const slot=Number(old);
+  let petEngine=engines[slot];
   if (!petEngine) {
-    const bytes = Uint8Array.from(atob('WASM_BASE64'), c=>c.charCodeAt(0));
+    const bytes = Uint8Array.from(atob(old ? baselineWasm : 'WASM_BASE64'), c=>c.charCodeAt(0));
     const stub=()=>8;
     const engine = new WebAssembly.Instance(new WebAssembly.Module(bytes),
       {wasi_snapshot_preview1:{fd_close:stub,fd_seek:stub,fd_write:stub}}).exports;
     engine._initialize();
     if (engine.init() !== 350) throw Error('Invalid preset count');
-    petEngine=engine;
+    engines[slot]=petEngine=engine;
   }
   const n=petEngine.generate(index,1,1,1,.17,.1,42);
   if(!n) throw Error('Empty preset');

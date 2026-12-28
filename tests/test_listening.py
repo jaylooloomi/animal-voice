@@ -13,6 +13,7 @@ from pathlib import Path
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 from listening import read_session, score
 
 root = Path(sys.argv[1])
