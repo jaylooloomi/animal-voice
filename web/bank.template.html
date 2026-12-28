@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{background:#f5f4eb;color:#103e35;font:16px/1.55 system-ui;margin:auto;max-width:860px;padding:25px 14px}h1{font-size:clamp(26px,5vw,40px);margin:5px 0}h2,p{margin:0 0 10px}small{letter-spacing:1px;color:#546c63}article{padding:clamp(13px,3vw,24px);border-radius:20px;background:white;margin:15px 0}button,select{font:600 15px system-ui;padding:13px 5px;min-width:0;flex:1;border:0;border-radius:12px;background:#e8eee9;color:#123e36;cursor:pointer}button:hover{filter:brightness(.96)}button:active{transform:translateY(1px)}.row{display:flex;gap:7px;margin:10px 0;align-items:center}nav{display:flex;flex-wrap:wrap;gap:6px}nav button{white-space:nowrap;padding:10px}button.active,#new{background:#12483c;color:white}#both{background:#ffce84}#patch{flex:2;width:100%}#next,#stop{flex:0 0 66px}#status{color:#945112;font-size:14px;min-height:24px}figure{margin:10px 0;display:grid;grid-template-columns:42px 1fr;align-items:stretch}figure div{display:grid;align-items:center}img{width:100%;height:auto;border-radius:8px}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:7px 1px;text-align:right;border-bottom:1px solid #dfe7e3}td:first-child,th:first-child{text-align:left}footer,details{font-size:14px;color:#4b655c}summary{cursor:pointer}#source{overflow-wrap:anywhere}
 </style>
 <small>VOICE OF ALL THINGS　/　350 CALLS</small>
-<h1>動物之聲 · 新舊試聽</h1><p>278 組已調整，72 組保留原聲。先調低音量，從貓 05、狗 03 開始。</p>
+<h1>動物之聲 · 新舊試聽</h1><p>348 組換用新模型，保留貓 05、狗 03。先調低音量，從貓 09 或狗 08 開始。</p>
 <nav></nav>
 <article>
-<div class="row"><select aria-label="篩選" id="filter"><option>全部</option><option>已調整</option><option>保留</option><option>距離由大到小</option></select><select aria-label="聲音" id="patch"></select><button id="next">下一組</button></div>
+<div class="row"><select aria-label="篩選" id="filter"><option>全部</option><option>距離下降</option><option>距離上升</option><option>距離由大到小</option></select><select aria-label="聲音" id="patch"></select><button id="next">下一組</button></div>
 <small id="tag"></small><h2 id="name"></h2>
 <div class="row"><button id="old">▶ 舊版</button><button id="new">▶ 新版</button><button id="both">舊 → 新</button><button id="stop">停止</button></div><div id="status" role="status"></div>
 <table><thead><tr><th>聲學比較</th><th>實錄</th><th>新版</th><th>舊版</th></tr></thead><tbody></tbody></table>
@@ -23,7 +23,7 @@ function halt(){audio.pause();if(blobURL)URL.revokeObjectURL(blobURL);blobURL=nu
 function show(){
  halt()
  const i=+patch.value,r=bankRows[i],changed=r.old42!==r.new42
- $('tag').textContent=r.id+' · '+(changed?'已調整':'保留原聲')
+ $('tag').textContent=r.id+' · '+(changed?(+r.new42<+r.old42?'V7 · 距離下降':'V7 · 距離上升'):'保留原聲')
  $('name').textContent=labels[group]+' '+r.id.slice(-2)+' · '+petNames[Math.floor(i/5)]
  $('status').textContent=changed?'連聽時兩版間隔 0.5 秒':'本組保留原聲，新舊兩版相同'
  $('chart').src='data:image/png;base64,'+r.chart
@@ -33,11 +33,11 @@ function show(){
 }
 function fill(){
  const mode=$('filter').selectedIndex
- const ids=Array.from({length:50},(_,j)=>group*50+j).filter(i=>mode===0||mode===3||((bankRows[i].old42!==bankRows[i].new42)===(mode===1)))
+ const ids=Array.from({length:50},(_,j)=>group*50+j).filter(i=>mode===0||mode===3||(mode===1?+bankRows[i].old42>+bankRows[i].new42:+bankRows[i].old42<+bankRows[i].new42))
  if(mode===3)ids.sort((a,b)=>bankRows[b].new42-bankRows[a].new42)
  patch.replaceChildren(...ids.map(i=>new Option(bankRows[i].id.slice(-2)+' · '+petNames[Math.floor(i/5)],i)))
  const best=ids.reduce((a,b)=>bankRows[b].old42-bankRows[b].new42>bankRows[a].old42-bankRows[a].new42?b:a)
- if(mode<2)patch.value=String(group===2?102:best)
+ if(mode<2)patch.value=String(mode===0 && group===0?8:mode===0 && group===2?107:best)
  show()
 }
 labels.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{group=i;document.querySelectorAll('nav button').forEach((el,j)=>el.classList.toggle('active',i===j));fill()};document.querySelector('nav').append(b)})

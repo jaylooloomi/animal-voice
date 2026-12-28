@@ -220,6 +220,7 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1,
   const auto trim = (pet == 0 || (pet < 0 && !bird)) ? trims[0] : trims[setting[family * 10 + type][variant]];
 
   const int slot = family*50 + count-1;
+  m.preset=slot;
   const auto &gesture = gestures[audition < 0 ? choices[slot] : audition];
   tone *= trim.pitch * gesture.registerScale;
   double step = double(hop) / rate;
@@ -468,14 +469,5 @@ inline std::vector<Model> proceduralBank() {
 } // namespace animal
 
 namespace animal {
-// Whole-call renderers run only in offline / browser paths, never in
-// the live plug-in callback. At UI defaults these match the two solo models.
-inline std::vector<double> renderCall(const Model &m, Params p, int sr) {
-  if (m.id != "feline05" && m.id != "dog03") return render(m,p,sr);
-  auto fn=m.id=="feline05" ? prototype::meow : prototype::bark;
-  auto samples=fn(sr,p.seed,p.pitch,p.stretch,p.formant,
-                  1 + (p.breath-.17)*1.25,1 + (p.variation-.1)*.64);
-  samples.front()=samples.back()=0;
-  return samples;
-}
-}
+} // namespace animal
+#include "vocal.h"

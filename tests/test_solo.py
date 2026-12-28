@@ -13,6 +13,7 @@ with TemporaryDirectory() as tmp:
         "main.cpp",
         "engine.h",
         "articulation.h",
+        "vocal.h",
         "procedural.h",
         "meow.h",
         "bark.h",

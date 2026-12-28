@@ -2,7 +2,7 @@ import csv, base64, json, sys
 from pathlib import Path
 
 charts, dest = map(Path, sys.argv[1:])
-rows = list(csv.DictReader(open("reports/bank.csv")))
+rows = list(csv.DictReader(open("reports/vocal.csv")))
 times = (charts / "time.txt").read_text().splitlines()
 assert len(rows) == len(times) == 350
 for row, t in zip(rows, times):

@@ -34,7 +34,8 @@ inline double bump(double t, double center, double sigma) {
 // with seed, register, timing, resonances, breath and cycle perturbations.
 inline std::vector<double> meow(int sr, unsigned seed, double tune = 1,
                                 double duration = 1, double colour = 1,
-                                double air = 1, double motion = 1) {
+                                double air = 1, double motion = 1,
+                                int shape = -1, double character = 0) {
   using namespace meow_detail;
   if (sr < 16000 || sr > 384000)
     return {};
@@ -64,6 +65,42 @@ inline std::vector<double> meow(int sr, unsigned seed, double tune = 1,
     pitch *= 1 + .009 * std::sin(2 * pi * (9 * t + 4 * t * t)) +
              .013 * std::sin(2 * pi * 26 * t + .53) + .087 * drift +
              .012 * motion * jitter;
+    // Phrase-level gestures. Preserve the calibrated arch at character zero.
+    if (shape >= 0) {
+      double u = t / .932;
+      jaw *= 1 - .14 * std::abs(character);
+      pitch *= 1 + .055 * character * std::sin(pi * u);
+      switch (shape) {
+      case 1: // end with increasing fold tension
+        pitch = pitch * (.83 + .11 * u) + 330 * sigmoid(t, .657, .102);
+        jaw *= .88;
+        p *= .67 + .74 * u;
+        break;
+      case 2:
+        pitch *= 1.19 - .46 * u;
+        p *= 1.18 - .68 * u;
+        break;
+      case 3:
+        pitch *= .93 + .12 * std::sin(pi * u);
+        break;
+      case 4:
+        jaw *= .24;
+        p *= 1 + .12 * std::sin(2 * pi * 17 * t);
+        break;
+      case 5: {
+        const double trill = std::sin(2 * pi * (18 * t + 3 * t * t));
+        pitch *= .88 + .23 * u + .043 * trill;
+        p *= .82 + .18 * trill;
+        break;
+      }
+      case 6:
+        pitch *= .96 + .12 * std::sin(2 * pi * u);
+        break;
+      case 7:
+        pitch *= .87 + .22 * std::sin(pi * u) - .14 * u;
+        break;
+      }
+    }
     phase += pitch * tune / sr;
     if (phase >= 1) {
       phase -= 1;

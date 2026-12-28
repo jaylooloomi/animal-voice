@@ -48,7 +48,7 @@ def chart(job):
 if __name__ == "__main__":
     root, old, new, out = map(Path, sys.argv[1:])
     out.mkdir(parents=True, exist_ok=True)
-    with open("reports/bank.csv") as f:
+    with open("reports/vocal.csv") as f:
         rows = list(csv.DictReader(f))
     with Pool(3) as pool:
         times = pool.map(chart, [(r, root, old, new, out) for r in rows], chunksize=5)

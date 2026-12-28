@@ -282,10 +282,11 @@ const query = $("#query"),
   empty = $("#empty");
 const requested = new URLSearchParams(location.search).get("animal");
 if (Object.keys(categories).includes(requested)) group = requested;
+const compareDefaults = {cat:9,dog:8,bird:6};
 const featured = {cat:5,dog:3,bird:6};
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
-  return "synth.html?v=solo6&animal=" + animal + "&preset=" + slot;
+  return "synth.html?v=vocal7&animal=" + animal + "&preset=" + slot;
 }
 function updateDesignCall() {
   const slot = lastPlayed.get(group);
@@ -308,6 +309,7 @@ function show(next) {
     const kind = ms < 500 ? "短叫" : ms < 1000 ? "中段" : "長叫";
     if (!id.startsWith(group)) continue;
     const preset = petIndex.get(id);
+    const modelLabel = [4,102].includes(preset) ? "原版精選" : "新聲 · V7";
     const species = petNames[Math.floor(preset/5)];
     const name = (group === "cat" ? "貓叫 " : categories[group]+" ") + id.slice(-2);
     if (
@@ -327,14 +329,14 @@ function show(next) {
       '<span class="meta"><span>' +
       ms +
       " ms</span><span>" +
-      ([4,102].includes(preset) ? "新版精選" : "變體 " + (preset%5+1)) +
+      modelLabel +
       "</span></span>";
     grid.append(
       clip(
         id,
         html,
         "call",
-        name + " " + kind + " " + species + "，" + ms + " 毫秒，" + ("變體 " + (preset%5+1)),
+        name + " " + kind + " " + species + "，" + ms + " 毫秒，" + modelLabel,
       ),
     );
   }
@@ -373,6 +375,7 @@ families.forEach((label,i)=>family.add(new Option(label,i)));
 family.value=String(Object.keys(categories).indexOf(group));
 function updateDesignPatch(){
   const id = Number(patch.value);
+  $("#abStatus").textContent = [4,102].includes(id) ? "精選音色，兩版相同" : "點選試聽";
   $("#designPatch").href = synthLink(Object.keys(categories)[Math.floor(id/50)], id%50+1);
 }
 function fillPatches(selected){
@@ -383,7 +386,7 @@ function fillPatches(selected){
     const label=petNames[Math.floor(index/5)] || families[g];
     patch.add(new Option(String(i+1).padStart(2,"0")+" · "+label,index));
   }
-  patch.selectedIndex=selected ?? ((featured[Object.keys(categories)[g]] ?? 1)-1);
+  patch.selectedIndex=selected ?? ((compareDefaults[Object.keys(categories)[g]] ?? 1)-1);
   updateDesignPatch();
 }
 fillPatches();

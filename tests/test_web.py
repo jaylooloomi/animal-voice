@@ -24,7 +24,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         page.set_viewport_size(dict(width=width,height=880))
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert page.locator("main svg.wave").count()==50
-    assert page.input_value('#patch') == '4'
+    assert page.input_value('#patch') == '8'
     assert page.get_attribute('.primary','href').endswith('&animal=cat&preset=5')
     for key, index in [('cat05',4), ('dog03',102)]:
         page.click('#samples [data-call='+key+']')

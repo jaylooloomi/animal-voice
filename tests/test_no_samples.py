@@ -14,6 +14,7 @@ with tempfile.TemporaryDirectory() as temp:
         "src/procedural.h",
         "src/engine.h",
         "src/articulation.h",
+        "src/vocal.h",
         "src/bark.h",
         "src/meow.h",
         "web/pets.template.js",

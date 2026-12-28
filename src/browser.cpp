@@ -32,15 +32,8 @@ generate(int index, double pitch, double duration, double colour, double air,
     peak = std::max(peak, std::abs(y));
     energy += y * y;
   };
-  if (m.id == "feline05" || m.id == "dog03") {
-    for (auto y : renderCall(m, controls, 48000))
-      append(y);
-  } else {
-    Voice voice;
-    voice.start(m, controls, 48000);
-    while (voice.active())
-      append(voice.tick());
-  }
+  for (auto y : renderCall(m, controls, 48000))
+    append(y);
   if (!energy)
     return 0;
   double gain = std::min(.72 / peak, .055 * std::sqrt(samples.size() / energy));

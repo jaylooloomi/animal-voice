@@ -1,6 +1,6 @@
 # 動物之聲 · Voice of All Things
 
-[開啟首頁](https://jaylooloomi.github.io/voice-of-all-things/?v=solo6) · [調音與 WAV 匯出](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6) · [350 組播放紀錄](reports/pure-playback.csv)
+[開啟首頁](https://jaylooloomi.github.io/voice-of-all-things/?v=vocal7) · [調音與 WAV 匯出](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=vocal7) · [350 組播放紀錄](reports/library-v7.csv)
 
 **7 類動物、70 種音型、350 組純合成預設。** 首頁、離線網頁合成器與預設 C++ 建置不讀取動物錄音、錄音切片或錄音重建模型。每個音型有 5 個變體。先調低裝置音量，讓動物能自由離開。尚未驗證動物語意或溝通效果。
 
@@ -8,23 +8,25 @@
 
 | 直接調音 | 編號 | 音型舉例 |
 |---|---|---|
-| [貓咪](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=cat) | feline01–50 | 上揚喵聲、尾音鼻腔共鳴、呼嚕 |
-| [白文鳥](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=java) | java01–50 | 雙啾、跳音、快速碎鳴 |
-| [鸚鵡](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=parrot) | parrot01–50 | 01–25 虎皮鸚鵡、26–50 玄鳳鸚鵡 |
-| [通用鳥鳴](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=bird) | avian01–50 | 滑音、哨音、轉音，不指定鳥種 |
-| [狗狗](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=dog) | dog01–50 | 短吠、低吼、長嚎 |
-| [水豚](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=capy) | capy01–50 | 輕哨、低咕、短吠 |
-| [天竺鼠](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=guinea) | guinea01–50 | 長咻、碎咕、顫叫 |
+| [貓咪](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=vocal7&animal=cat) | feline01–50 | 上揚喵聲、尾音鼻腔共鳴、呼嚕 |
+| [白文鳥](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=vocal7&animal=java) | java01–50 | 雙啾、跳音、快速碎鳴 |
+| [鸚鵡](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=vocal7&animal=parrot) | parrot01–50 | 01–25 虎皮鸚鵡、26–50 玄鳳鸚鵡 |
+| [通用鳥鳴](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=vocal7&animal=bird) | avian01–50 | 滑音、哨音、轉音，不指定鳥種 |
+| [狗狗](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=vocal7&animal=dog) | dog01–50 | 短吠、低吼、長嚎 |
+| [水豚](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=vocal7&animal=capy) | capy01–50 | 輕哨、低咕、短吠 |
+| [天竺鼠](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=vocal7&animal=guinea) | guinea01–50 | 長咻、碎咕、顫叫 |
 
 ## 從試聽接著調音
 
-音庫播放後，按「調整第 37 組」等連結，就能在合成器打開相同動物和編號。比較區可按「調整新版聲音」。例如[直接開啟白文鳥第 37 組](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=java&preset=37)。連結可指定 1 到 50，未指定或超出範圍時開啟第 03 組。WAV 與 JSON 檔名含 A/B 版本及調音參數。
+音庫播放後，按「調整第 37 組」等連結，就能在合成器打開相同動物和編號。比較區可按「調整新版聲音」。例如[直接開啟白文鳥第 37 組](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=vocal7&animal=java&preset=37)。連結可指定 1 到 50，未指定或超出範圍時開啟第 03 組。WAV 與 JSON 檔名含 A/B 版本及調音參數。
 
-## 合成原理
+## V7 試聽音庫
 
-C++ 以振盪器產生基音和泛音，動態調整共鳴、氣流雜訊、起音與收尾。每個控制點另產生短促的掃頻音粒，三個重疊音粒模擬粗糙吠聲、顫動與鳥鳴的第二聲部。音粒從公式產生，記憶體只存相位、頻率、振幅和窗函數狀態。音高、時長、音色包絡、氣息、微動與種子可調。首頁比較區的兩版均為程序合成，基準版本為 `d3edb1b` 的合成器，未使用錄音取樣版。
+[新版發聲模型、限制及測試方法](docs/V7.md) · [350 組實錄比較](reports/vocal.csv)
 
-## 全音庫複查
+首頁、合成器及命令列共用 V7 聲源與濾波器。貓 05、狗 03 保留已選定的聲音，其餘 348 張卡片更換發聲路徑。可先試貓 09、狗 08。A/B 舊版為 54b7f6e。預設種子的時頻距離有 247 組下降，101 組上升。
+
+## 歷史版本的全音庫複查
 
 [350 組逐筆比對](reports/bank.csv) · [調整方法與限制](docs/BANK.md)
 
@@ -32,7 +34,7 @@ C++ 以振盪器產生基音和泛音，動態調整共鳴、氣流雜訊、起�
 
 ## 前版貓狗發聲模型修訂
 
-[貓咪 A/B](https://jaylooloomi.github.io/voice-of-all-things/?v=solo6&animal=cat#compare) · [狗狗 A/B](https://jaylooloomi.github.io/voice-of-all-things/?v=solo6&animal=dog#compare) · [350 組實錄對照](reports/dynamics.csv) · [方法與限制](docs/DYNAMICS.md)
+[貓咪 A/B](https://jaylooloomi.github.io/voice-of-all-things/?v=vocal7&animal=cat#compare) · [狗狗 A/B](https://jaylooloomi.github.io/voice-of-all-things/?v=vocal7&animal=dog#compare) · [350 組實錄對照](reports/dynamics.csv) · [方法與限制](docs/DYNAMICS.md)
 
 貓狗停用上一輪逐組調音表。貓聲增加音高平滑與母音漸強，犬聲分開處理吠聲、低吼和長嚎。其他五類保留原聲。建議比較貓 26–30 的顫音與狗 21–25 的低吼。聲學指標無法代替人耳盲測。
 
@@ -60,7 +62,7 @@ python3 tests/test_synth_web.py
 python3 tests/test_web.py
 ~~~
 
-`test_no_samples.py` 在空目錄中只複製 C++ 原始碼、網頁模板與建置腳本，重建並逐位元核對 `synth.html` 和 `pets.js`。瀏覽器播放測試將 350 個編號分配到 Chromium、WebKit 的桌面或手機觸控模擬，透過虛擬音訊輸出擷取 48 kHz 單聲道訊號。每個編號記錄一個環境。未測實體手機及喇叭。
+`test_no_samples.py` 在空目錄中只複製 C++ 原始碼、網頁模板與建置腳本，重建並逐位元核對 `synth.html` 和 `pets.js`。瀏覽器測試在 Chromium 桌面與 WebKit 觸控模擬中逐張核對音庫播放器 WAV。未測實體手機及喇叭。
 
 ## 目錄
 

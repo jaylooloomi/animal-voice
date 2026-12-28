@@ -134,9 +134,8 @@ int main(int argc, char **argv) try {
   // Standalone source-filter models, independent of the 350-preset bank.
   if (solo) {
     filesystem::create_directories(dir);
-    auto generate = choice == "meow" ? prototype::meow : prototype::bark;
     for (int i = 0; i < copies; ++i) {
-      auto data = generate(sr, p.seed + i,1,1,1,1,1);
+      auto data = choice=="meow" ? prototype::meow(sr,p.seed+i) : prototype::bark(sr,p.seed+i);
       if (data.empty() || !all_of(data.begin(), data.end(),
                                   [](double x) { return isfinite(x); }))
         throw runtime_error("invalid solo output");
@@ -161,7 +160,13 @@ int main(int argc, char **argv) try {
     if (choice != "all" && choice != "list" && choice != m.id)
       continue;
     total++;
-    cout << m.id << " " << m.frames.size() * hop * 1000 / rate << " ms " << m.hz
+#ifdef PROCEDURAL_ONLY
+    auto first = renderCall(m,p,sr);
+    const auto ms = first.size()*1000/sr;
+#else
+    const auto ms = m.frames.size()*hop*1000/rate;
+#endif
+    cout << m.id << " " << ms << " ms " << m.hz
          << " Hz " << m.source << " " << m.start << "\n";
     if (choice == "list")
       continue;
@@ -174,7 +179,7 @@ int main(int argc, char **argv) try {
       if (copies > 1)
         path << "_" << setw(3) << setfill('0') << i + 1;
 #ifdef PROCEDURAL_ONLY
-      auto data = renderCall(m, variant, sr);
+      auto data = i == 0 ? std::move(first) : renderCall(m, variant, sr);
 #else
       auto data = render(m, variant, sr);
 #endif

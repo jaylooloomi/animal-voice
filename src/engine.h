@@ -29,6 +29,7 @@ struct Model {
   int start = 0, hz = 0;
   std::vector<Frame> frames;
   double gain = 1;
+  int preset = -1;
 };
 #ifndef PROCEDURAL_ONLY
 inline std::vector<Model> load(std::istream &in,
