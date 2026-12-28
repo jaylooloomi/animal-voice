@@ -22,17 +22,24 @@ generate(int index, double pitch, double duration, double colour, double air,
         colour >= .7 && colour <= 1.4 && air >= 0 && air <= 1 &&
         variation >= 0 && variation <= 1 && seed >= 1))
     return 0;
-  Voice voice;
-  voice.start(models[index],
-              Params{pitch, duration, air, variation, colour, uint32_t(seed)},
-              48000);
+  const auto &m = models[index];
+  const Params controls{pitch,     duration, air,
+                        variation, colour,   uint32_t(seed)};
   samples.clear();
   double peak = 0, energy = 0;
-  while (voice.active()) {
-    auto y = voice.tick();
+  auto append = [&](double y) {
     samples.push_back(float(y));
     peak = std::max(peak, std::abs(y));
     energy += y * y;
+  };
+  if (m.id == "feline05" || m.id == "dog03") {
+    for (auto y : renderCall(m, controls, 48000))
+      append(y);
+  } else {
+    Voice voice;
+    voice.start(m, controls, 48000);
+    while (voice.active())
+      append(voice.tick());
   }
   if (!energy)
     return 0;

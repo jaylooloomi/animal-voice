@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動物之聲 · 喵聲與短吠</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#163e38;margin:0 auto;padding:28px 16px 70px;max-width:880px;font:16px/1.64 system-ui,sans-serif}
+h1{font-size:clamp(30px,5vw,46px);margin:8px 0;letter-spacing:-1px}h2,p{margin:0 0 12px}small,code{color:#526c66;letter-spacing:1px;font-size:13px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{position:sticky;top:0;z-index:1;background:#f6f5ef;padding:12px 0;border-bottom:1px solid #cfd9d1}
+article{background:white;border-radius:22px;padding:clamp(14px,3vw,28px);margin:16px 0}
+button{font:600 15px system-ui;color:#153c36;padding:14px 6px;border:0;border-radius:12px;cursor:pointer;background:#e4eae7;flex:1}
+button:active{transform:translateY(1px)}button.on{outline:3px solid #ed7957;outline-offset:2px}
+header button{flex:0 0 76px}button.a{background:#145447;color:white}button.b{background:#ffcd84}button.pair{width:100%;margin:10px 0 4px}
+details{margin-top:14px;padding-top:12px;border-top:1px solid #dce5df}summary{cursor:pointer;font-weight:600}
+img{width:100%;display:block}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:6px 2px;text-align:right;border-bottom:1px solid #dae3df}td:first-child,th:first-child{text-align:left}
+output{display:block;margin-top:10px}footer,details p{font-size:14px;color:#47615c}a{color:#126453}.quiz{background:#f5f5ef;border-radius:14px;padding:12px;margin-top:10px}
+</style></head><body>
+<small>VOICE OF ALL THINGS　 /　 SOUND LAB　01</small>
+<h1>哪一聲更像真的？</h1>
+<p>從低音量開始。A 是實錄，B 是新模型，C 是上次的合成器。想避免標籤影響判斷，可以先玩下方盲聽。</p>
+<header><span role="status">選一段播放</span><button onclick="stopAll()">■ 停止</button></header>
+<main></main>
+<footer><b>怎麼讀這份比較</b>
+<p>兩個新模型由 C++ 以種子 42 產生，舊版為 d3edb1b。實錄僅供對照，與上次 A/B 使用同一片段。各段以 20 毫秒有聲區塊的 RMS 對齊，相同取樣率 22,050 Hz，保留原本的節奏和音高。盲聽每回合隨機交換 A 與 B 的位置，不能推論一般聽者的辨識率。</p>
+<p>貓錄音為 <a href="https://freesound.org/people/Jeanine2012/sounds/149940/">Jeanine2012 · Cat wants something</a>（ESC-50，CC0）。狗錄音為 <a href="https://commons.wikimedia.org/wiki/File:Barking_of_a_dog_2.ogg">Amada44 · Barking of a dog 2</a>，剪輯、濾波及調整音量後沿用 <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。狗錄音末段約 0.48 秒另有高頻聲，來源未確認，未特別模擬。</p></footer>
+<script>
+const data=__DATA__;
+const player=new Audio(), msg=document.querySelector('[role=status]');
+function stopAll(){player.pause();document.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));msg.textContent='已停止'}
+function play(button,d,i,label){
+ stopAll();button.classList.add('on');msg.textContent=d.title+' · '+label;player.src=d.clips[i];
+ player.play().catch(e=>{if(e.name!=='AbortError'){stopAll();msg.textContent='請使用瀏覽器開啟試聽頁'}})
+}
+player.onended=()=>{stopAll();msg.textContent='播放完畢'};
+data.forEach((d,index)=>{
+ const card=document.createElement('article');
+ card.innerHTML=`<small>0${index+1}　/　${d.key}</small><h2>${d.title}</h2>
+ <div class=row><button class=a>A 實錄</button><button class=b>B 新版</button><button>C 舊版</button></div>
+ <button class=pair>▶ 連聽 A → B　間隔 0.6 秒</button>
+ <details><summary>隨機盲聽 · 找出實錄</summary><div class=quiz><div class=row><button>▶ 第一段</button><button>▶ 第二段</button></div><p>你覺得哪一段是實錄？</p><div class=row><button>第一段</button><button>第二段</button><button>重抽</button></div><output aria-live=polite></output></div></details>
+ <details><summary>看頻譜與量測</summary><img alt="實錄、新版和舊版的時頻圖">
+ <p>橫軸為秒，縱軸為 Hz。顏色越亮，該時刻的頻率成分越強。灰色代表音檔已結束。三張使用相同色階和時間範圍。</p>
+ <table><thead><tr><th>量測</th><th>A 實錄</th><th>B 新版</th><th>C 舊版</th></tr></thead><tbody>${['有聲時間 ms','最強頻率 Hz','頻譜重心 Hz','3 kHz 以上 %','時頻距離'].map((v,i)=>'<tr><td>'+v+'</td>'+d.values.map(a=>'<td>'+a[i]+'</td>').join('')+'</tr>').join('')}</tbody></table>
+ <p>最強頻率和重心取有聲窗中位數。距離比較 16 段相對時間與 40 個頻帶的能量分布，越小越接近。這些數字無法代替聽感。</p></details>`;
+ card.querySelector('img').src=d.image;
+ const buttons=card.querySelectorAll('button'),out=card.querySelector('output');
+ for(let i=0;i<4;i++)buttons[i].onclick=()=>play(buttons[i],d,i,buttons[i].textContent);
+ let real=Math.floor(Math.random()*2);
+ for(let i=0;i<2;i++){
+   buttons[4+i].onclick=()=>play(buttons[4+i],d,i===real?0:1,buttons[4+i].textContent);
+   buttons[6+i].onclick=()=>{out.textContent=(real===i?'答對了。':'這段是合成音。')+(real?'第二段':'第一段')+'是實錄。';buttons[6].disabled=buttons[7].disabled=true}
+ }
+ buttons[8].onclick=()=>{stopAll();real=Math.floor(Math.random()*2);out.textContent='已重新抽籤';buttons[6].disabled=buttons[7].disabled=false};
+ document.querySelector('main').append(card)
+})
+</script></body></html>

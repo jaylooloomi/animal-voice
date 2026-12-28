@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>動物之聲｜350 組聲音檢視</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4eb;color:#103e35;font:16px/1.55 system-ui;margin:auto;max-width:860px;padding:25px 14px}h1{font-size:clamp(26px,5vw,40px);margin:5px 0}h2,p{margin:0 0 10px}small{letter-spacing:1px;color:#546c63}article{padding:clamp(13px,3vw,24px);border-radius:20px;background:white;margin:15px 0}button,select{font:600 15px system-ui;padding:13px 5px;min-width:0;flex:1;border:0;border-radius:12px;background:#e8eee9;color:#123e36;cursor:pointer}button:hover{filter:brightness(.96)}button:active{transform:translateY(1px)}.row{display:flex;gap:7px;margin:10px 0;align-items:center}nav{display:flex;flex-wrap:wrap;gap:6px}nav button{white-space:nowrap;padding:10px}button.active,#new{background:#12483c;color:white}#both{background:#ffce84}#patch{flex:2;width:100%}#next,#stop{flex:0 0 66px}#status{color:#945112;font-size:14px;min-height:24px}figure{margin:10px 0;display:grid;grid-template-columns:42px 1fr;align-items:stretch}figure div{display:grid;align-items:center}img{width:100%;height:auto;border-radius:8px}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:7px 1px;text-align:right;border-bottom:1px solid #dfe7e3}td:first-child,th:first-child{text-align:left}footer,details{font-size:14px;color:#4b655c}summary{cursor:pointer}#source{overflow-wrap:anywhere}
+</style>
+<small>VOICE OF ALL THINGS　/　350 CALLS</small>
+<h1>動物之聲 · 新舊試聽</h1><p>278 組已調整，72 組保留原聲。先調低音量，從貓 05、狗 03 開始。</p>
+<nav></nav>
+<article>
+<div class="row"><select aria-label="篩選" id="filter"><option>全部</option><option>已調整</option><option>保留</option><option>距離由大到小</option></select><select aria-label="聲音" id="patch"></select><button id="next">下一組</button></div>
+<small id="tag"></small><h2 id="name"></h2>
+<div class="row"><button id="old">▶ 舊版</button><button id="new">▶ 新版</button><button id="both">舊 → 新</button><button id="stop">停止</button></div><div id="status" role="status"></div>
+<table><thead><tr><th>聲學比較</th><th>實錄</th><th>新版</th><th>舊版</th></tr></thead><tbody></tbody></table>
+<figure><div><b>實錄</b><b>新版</b><b>舊版</b></div><img id="chart" alt="三段音訊的時頻圖"></figure>
+<footer id="scale"></footer><small id="source"></small>
+</article>
+<details open><summary>怎麼看這些數字？</summary><p>「時頻距離」比較相對時間與頻帶的能量分布，越低越接近同一段參考。最強頻率可能是泛音。部分叫聲只有同類錄音可用，未確認動物的意圖或細分叫法。距離不能解讀為逼真度百分比。</p><p>舊版與新版均由 C++ WebAssembly 發聲。實錄只顯示分析圖，播放器無法讀取原始錄音。數據以 44.1 kHz 輸出後降採樣分析，網頁以 48 kHz 試聽。兩者使用種子 42。</p></details>
+<script>
+__ENGINES__
+const bankRows=__ROWS__;
+const $=id=>document.getElementById(id),audio=new Audio(),patch=$('patch'),labels=Object.values(petGroups)
+let group=0,blobURL
+function halt(){audio.pause();if(blobURL)URL.revokeObjectURL(blobURL);blobURL=null;$('status').textContent=''}
+function show(){
+ halt()
+ const i=+patch.value,r=bankRows[i],changed=r.old42!==r.new42
+ $('tag').textContent=r.id+' · '+(changed?'已調整':'保留原聲')
+ $('name').textContent=labels[group]+' '+r.id.slice(-2)+' · '+petNames[Math.floor(i/5)]
+ $('status').textContent=changed?'連聽時兩版間隔 0.5 秒':'本組保留原聲，新舊兩版相同'
+ $('chart').src='data:image/png;base64,'+r.chart
+ $('scale').textContent='橫軸 0–'+r.time+' 秒，縱軸 0–8 kHz。越亮代表能量越強，灰色表示音檔結束。'
+ $('source').textContent='對照來源　'+r.reference
+ document.querySelector('tbody').innerHTML=[['時頻距離','42'],['有聲時間 ms','_active_ms'],['最強頻率 Hz','_dominant_hz'],['頻譜重心 Hz','_centroid_hz'],['3 kHz 以上 %','_high_pct']].map(([label,key])=>'<tr><td>'+label+'</td>'+['real','new','old'].map(k=>'<td>'+(key==='42'?(+(r[k+key]||0)).toFixed(3):r[k+key])+'</td>').join('')+'</tr>').join('')
+}
+function fill(){
+ const mode=$('filter').selectedIndex
+ const ids=Array.from({length:50},(_,j)=>group*50+j).filter(i=>mode===0||mode===3||((bankRows[i].old42!==bankRows[i].new42)===(mode===1)))
+ if(mode===3)ids.sort((a,b)=>bankRows[b].new42-bankRows[a].new42)
+ patch.replaceChildren(...ids.map(i=>new Option(bankRows[i].id.slice(-2)+' · '+petNames[Math.floor(i/5)],i)))
+ const best=ids.reduce((a,b)=>bankRows[b].old42-bankRows[b].new42>bankRows[a].old42-bankRows[a].new42?b:a)
+ if(mode<2)patch.value=String(group===2?102:best)
+ show()
+}
+labels.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{group=i;document.querySelectorAll('nav button').forEach((el,j)=>el.classList.toggle('active',i===j));fill()};document.querySelector('nav').append(b)})
+$('filter').onchange=fill;patch.onchange=show;$('next').onclick=()=>{patch.selectedIndex=(patch.selectedIndex+1)%patch.length;show()}
+$('stop').onclick=halt
+audio.onended=()=>{halt();$('status').textContent='播放完畢'}
+for(const action of ['old','new','both'])$(action).onclick=()=>{
+ halt();const i=+patch.value
+ try{
+ let data
+ if(action==='both'){const a=petSamples(i,true).slice(),b=petSamples(i).slice();data=new Float32Array(a.length+b.length+24000);data.set(a);data.set(b,a.length+24000)}
+ else data=petSamples(i,action==='old')
+ blobURL=URL.createObjectURL(wav(data,2));audio.src=blobURL;$('status').textContent='播放中　'+$(action).innerText
+ audio.play().catch(e=>{if(e.name!=='AbortError')$('status').textContent='請下載後以瀏覽器開啟'})
+ }catch(e){$('status').textContent='載入失敗，請用支援 WebAssembly 的瀏覽器開啟'}
+}
+document.querySelector('nav button').click()
+</script></html>

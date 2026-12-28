@@ -1,5 +1,8 @@
 #pragma once
 #include "engine.h"
+#include "articulation.h"
+#include "meow.h"
+#include "bark.h"
 
 namespace animal {
 namespace design {
@@ -92,7 +95,7 @@ inline double resonance(double f, double centre, double width) {
   double t = (f - centre) / width;
   return 1 / (1 + t * t);
 }
-inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1) {
+inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1, int audition = -1) {
   Model m;
   int count = type * 5 + variant + 1;
   m.id = std::string(pet >= 0 ? ids[pet] : bird ? "avian" : "feline") + (count < 10 ? "0" : "") +
@@ -216,9 +219,11 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
   const int family = pet < 0 ? int(bird) : pet + 2;
   const auto trim = (pet == 0 || (pet < 0 && !bird)) ? trims[0] : trims[setting[family * 10 + type][variant]];
 
-  tone *= trim.pitch;
+  const int slot = family*50 + count-1;
+  const auto &gesture = gestures[audition < 0 ? choices[slot] : audition];
+  tone *= trim.pitch * gesture.registerScale;
   double step = double(hop) / rate;
-  int nominal = int(std::round(c.seconds * (1 + .07 * (variant - 2)) / step));
+  int nominal = int(std::round(c.seconds * gesture.timeScale * (1 + .07 * (variant - 2)) / step));
   m.hz = int(c.base * tone + .5);
   const bool cat=pet<0 && !bird;
   const bool bark=pet==0 && (type<4 || type==8 || type==9);
@@ -264,6 +269,8 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
         frequency*=1+.16*std::exp(-17*t)-.12*t;
       }
       // Vocal fold inertia smooths the fast modulation of pitched calls.
+      // Tension changes pitch excursion independently of the calling register.
+      frequency += gesture.bend * (frequency - c.base*tone);
       if (j && ((cat && type != 8) || (pet == 0 && (type == 5 || type == 6)))) {
         double response = cat ? (type == 5 ? .16 : .34) : .21;
         frequency = last + response * (frequency - last);
@@ -315,6 +322,14 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
       }
       energy *= std::exp(trim.decay * (.35-t));
       energy *= (1+.055*flutter)*(1+.08*accent);
+      energy *= std::exp(gesture.pressure*(t-.5));
+      // Moving vocal tract. Whistles use a narrow beak resonance, voiced
+      // mammals have coupled nasal and oral resonances. Evaluate the transfer
+      // function at each partial before normalizing the radiated power.
+      const double centre = gesture.cavity * (bird ? c.base*tone : cat ?
+          (type==8?130.:1050.) : pet==0 ? (type==4?210.:830.) :
+          pet==2 ? 590. : (type<2 ? 2350. : 840.));
+      const double aperture = centre*(.81+.32*open+.055*instability);
       Frame f;
       if(bird){
         const double spread=chatter?.16:pet==1?.105:.065;
@@ -397,6 +412,11 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
         if (pet == 0 && (type == 1 || type == 3 || type == 7))
           amp *= .4 + 2.6*resonance(hz, 1250+260*open, 300);
         if(bark)amp*=.72+.65*resonance(hz,730+450*std::exp(-6*t),240);
+        if (gesture.focus) {
+          double g = resonance(hz,aperture,aperture*(bird?.19:.26));
+          g += (bird?.20:.55)*resonance(hz, centre*(2.12-.25*open),centre*.38);
+          amp *= 1 + gesture.focus*(2.7*g-1);
+        }
         f.p[f.n++] = {hz, amp, std::remainder(k * angle + .06 * k * k, tau)};
         sum += amp * amp;
       }
@@ -416,12 +436,12 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
       if (cat && type == 8) air *= 2.1;
       if (cat && type != 8) air *= .52;
       if (pet == 0 && (type == 4 || type == 2 || type == 8)) air *= .32;
-      air *= trim.air;
+      air *= trim.air * gesture.air;
       f.noise = {air * .38, air, air * .58};
       m.frames.push_back(f);
     }
     if (r + 1 < c.repeats)
-      m.frames.resize(m.frames.size() + size_t(c.pause * (1-.135*accent+.085*jitter()) / step));
+      m.frames.resize(m.frames.size() + size_t(c.pause * std::max(.72, gesture.timeScale) * (1-.135*accent+.085*jitter()) / step));
   }
   m.frames.emplace_back();
   m.gain = .105;
@@ -446,3 +466,16 @@ inline std::vector<Model> proceduralBank() {
   return bank;
 }
 } // namespace animal
+
+namespace animal {
+// Whole-call renderers run only in offline / browser paths, never in
+// the live plug-in callback. At UI defaults these match the two solo models.
+inline std::vector<double> renderCall(const Model &m, Params p, int sr) {
+  if (m.id != "feline05" && m.id != "dog03") return render(m,p,sr);
+  auto fn=m.id=="feline05" ? prototype::meow : prototype::bark;
+  auto samples=fn(sr,p.seed,p.pitch,p.stretch,p.formant,
+                  1 + (p.breath-.17)*1.25,1 + (p.variation-.1)*.64);
+  samples.front()=samples.back()=0;
+  return samples;
+}
+}

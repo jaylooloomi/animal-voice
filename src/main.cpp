@@ -1,6 +1,8 @@
 #include "engine.h"
 #ifdef PROCEDURAL_ONLY
 #include "procedural.h"
+#include "meow.h"
+#include "bark.h"
 #endif
 #include <filesystem>
 #include <fstream>
@@ -72,8 +74,16 @@ int main(int argc, char **argv) try {
       throw runtime_error("invalid value " + s);
     return x;
   };
+#ifdef PROCEDURAL_ONLY
+  const bool solo = choice == "meow" || choice == "bark";
+#endif
   for (int i = 2; i < argc; i++) {
     string k = argv[i];
+#ifdef PROCEDURAL_ONLY
+    if (solo && k != "--seed" && k != "--copies" && k != "--out" &&
+        k != "--prefix" && k != "--rate" && k != "--bits" && k != "--match")
+      throw runtime_error("unsupported solo option " + k);
+#endif
     if (k == "--match") {
       match = true;
       continue;
@@ -121,6 +131,22 @@ int main(int argc, char **argv) try {
   if (copies > 1 && !p.variation && !p.breath)
     p.variation = .4;
 #ifdef PROCEDURAL_ONLY
+  // Standalone source-filter models, independent of the 350-preset bank.
+  if (solo) {
+    filesystem::create_directories(dir);
+    auto generate = choice == "meow" ? prototype::meow : prototype::bark;
+    for (int i = 0; i < copies; ++i) {
+      auto data = generate(sr, p.seed + i,1,1,1,1,1);
+      if (data.empty() || !all_of(data.begin(), data.end(),
+                                  [](double x) { return isfinite(x); }))
+        throw runtime_error("invalid solo output");
+      ostringstream path;
+      path << dir << "/" << prefix << choice;
+      if (copies > 1) path << "_" << setw(3) << setfill('0') << i + 1;
+      wav(path.str() + ".wav", data, sr, bits, match);
+    }
+    return 0;
+  }
   auto bank = proceduralBank();
 #else
   ifstream in("voices.txt"), detail("detail.txt");
@@ -147,7 +173,12 @@ int main(int argc, char **argv) try {
       path << dir << "/" << prefix << m.id;
       if (copies > 1)
         path << "_" << setw(3) << setfill('0') << i + 1;
-      wav(path.str() + ".wav", render(m, variant, sr), sr, bits, match);
+#ifdef PROCEDURAL_ONLY
+      auto data = renderCall(m, variant, sr);
+#else
+      auto data = render(m, variant, sr);
+#endif
+      wav(path.str() + ".wav", data, sr, bits, match);
     }
   }
   if (!total)
