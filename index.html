@@ -29,7 +29,7 @@
       <a href="?animal=dog#library">狗狗</a><a href="?animal=capy#library">水豚</a><a href="?animal=guinea#library">天竺鼠</a>
     </div>
     <div class="actions">
-      <a class="primary" href="synth.html?v=real1">開啟合成器 <span>↗</span></a>
+      <a class="primary" href="synth.html?v=grain1">開啟合成器 <span>↗</span></a>
       <a class="secondary" href="#library">探索音庫 <span>↓</span></a>
     </div>
     <small>支援離線調音　·　24 位元 WAV 匯出</small>
@@ -65,7 +65,7 @@
     <button id="bird">鳥鳴 <span>50</span></button>
   </div>
   <div id="modes" hidden>
-    <button id="live">真實錄音 · 6</button><button id="model">程序合成 · 50</button>
+    <button id="live">真實錄音 · 6</button><button id="model">顆粒合成 · 50</button> <a id="designCall" href="synth.html">開啟調音 ↗</a>
     <span>實錄含環境聲，請勿對動物反覆播放警戒或不安叫聲。</span>
   </div>
   <div class="controls">
@@ -96,9 +96,9 @@
 </section>
 <section id="compare" aria-labelledby="compareTitle">
   <div><span class="tag">SOUND LAB　 /　 A &amp; B</span>
-    <h2 id="compareTitle">同一聲，兩種版本</h2>
-    <p>用真實錄音校準音高與泛音，讓連叫的節奏有快有慢。兩版皆為合成音，建議先調低音量。</p>
-    <a href="reports/comparison.csv" download>下載 350 組頻譜比較 ↓</a>
+    <h2 id="compareTitle">新舊合成器試聽</h2>
+    <p>用真實錄音校準音高與泛音，讓連叫的節奏有快有慢。狗狗、水豚與天竺鼠新版採用實錄顆粒合成，部分編號已更換音型。</p>
+    <a href="reports/grains.csv" download>下載 150 組實錄比對 ↓</a>
   </div>
   <div class="bench">
     <div class="pick"><select id="family" aria-label="比較動物"></select><select id="patch" aria-label="比較音型"></select></div>
@@ -114,14 +114,14 @@
 </section>
 <footer>
   <p>貓咪與原有鳥鳴使用 K. J. Piczak 的 <a href="https://github.com/karolpiczak/ESC-50">ESC-50</a> 錄音重建，依 <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a> 限非商用。<a href="CREDITS">錄音署名</a></p>
-  <p>合成器另用純程序音型。動物語意與溝通效果尚未驗證，請勿引誘野鳥。</p>
+  <p><a href="https://github.com/jaylooloomi/voice-of-all-things/blob/main/docs/FIELD.md">顆粒合成的來源與授權</a>。動物語意與溝通效果尚未驗證，請勿引誘野鳥。</p>
   <div><a href="https://github.com/jaylooloomi/voice-of-all-things#readme">專案說明 ↗</a><a href="https://github.com/jaylooloomi/voice-of-all-things/archive/refs/heads/main.zip">下載專案 ZIP ↓</a><a href="#top">回到頂端 ↑</a></div>
 </footer>
 <script src="catalog.js"></script>
 <script src="levels.js"></script>
 <script src="waveforms.js"></script>
-<script src="pets.js?v=field2"></script>
+<script src="pets.js?v=grain1"></script>
 <script src="web/baseline.js?v=field2"></script>
 <script src="web/field.js?v=real1"></script>
-<script src="web/landing.js?v=real1"></script>
+<script src="web/landing.js?v=grain1"></script>
 </body></html>

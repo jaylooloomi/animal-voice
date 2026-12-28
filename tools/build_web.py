@@ -29,7 +29,11 @@ with tempfile.TemporaryDirectory() as tmp:
     source = (
         Path("src/procedural.h").read_text().split("Call pets[] = {")[1].split("};")[0]
     )
-    names = json.dumps(re.findall(r'\{"([^"]+)"', source), ensure_ascii=False)
+    labels = re.findall(r'\{"([^"]+)"', source)
+    field = re.findall(r'^\{"([^"]+)"', Path("src/grains.inc").read_text(), re.M)
+    assert len(field) == 30 and len(labels) == 20
+    labels = field[:10] + labels[:10] + field[10:20] + labels[10:] + field[20:]
+    names = json.dumps(labels, ensure_ascii=False)
     html = html.replace("PET_NAMES", names)
     Path("synth.html").write_text(html.replace("WASM_BASE64", encoded), encoding="utf8")
     wav = html[html.index("function wav(") : html.index("$('export').onclick")]

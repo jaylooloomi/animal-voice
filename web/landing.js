@@ -316,13 +316,14 @@ $("#model").onclick=()=>{live=false;show(group)};
 function show(next) {
   halt();
   group = next;
-  $("#category").textContent = categories[group] + (petGroups[group] ? " · 程序合成" : " · 錄音重建");
+  $("#category").textContent = categories[group] + (fieldGroups.includes(group) ? " · 顆粒合成" : petGroups[group] ? " · 程序合成" : " · 錄音重建");
   grid.replaceChildren();
   for (const id of Object.keys(categories))
     $("#" + id).setAttribute("aria-pressed", id === group);
   const hasField = fieldGroups.includes(group);
   const useField = hasField && live;
   $("#modes").hidden = !hasField;
+  $("#designCall").href = "synth.html?v=grain1&animal="+group;
   $("#live").setAttribute("aria-pressed",live);
   $("#model").setAttribute("aria-pressed",!live);
   $(".filters").hidden = useField;

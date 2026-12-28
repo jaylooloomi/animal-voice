@@ -32,7 +32,7 @@ select{width:100%;margin:8px 0 14px}.tools{margin-top:10px}p{font-size:14px;colo
 <canvas width="1000" height="320" aria-label="合成音訊波形"></canvas>
 <div class="line"><span id="code"></span><span id="status" aria-live="polite">待機</span></div></figure>
 <div class="tools" id="animals"></div>
-<p id="fieldNote" hidden>這裡播放程序合成音。<a style="color:#14634f" id="fieldLink" target="_blank" rel="noopener">聽真實錄音 ↗</a></p>
+<p id="fieldNote" hidden>實錄顆粒合成 · <a href="https://github.com/jaylooloomi/voice-of-all-things/blob/main/docs/FIELD.md" target="_blank" rel="noopener">來源與匯出授權</a> · <a style="color:#14634f" id="fieldLink" target="_blank" rel="noopener">聽真實錄音 ↗</a></p>
 <label>音型<select id="call"></select></label>
 <div>變體</div><div id="buttons"></div>
 <div class="tools"><button id="compare">切換至 B</button><button id="undo">復原</button><button id="reset">重設參數</button></div>
@@ -40,7 +40,7 @@ select{width:100%;margin:8px 0 14px}.tools{margin-top:10px}p{font-size:14px;colo
 <div id="knobs"></div>
 <div class="tools"><button id="save">儲存設定</button><button id="open">載入設定</button><input hidden type="file" accept=".json" id="file"></div>
 </aside></main>
-<p>這是程序合成音型，無法判讀動物語意。請先用耳機試聽，讓動物自由離開。按 Esc 停止。監聽音量不影響匯出。</p>
+<p>這是合成音型，無法判讀動物語意。請先用耳機試聽，讓動物自由離開。按 Esc 停止。監聽音量不影響匯出。</p>
 <script>
 const $=id=>document.getElementById(id)
 const names=['拱形喵聲','上揚喵聲','下滑喵聲','兩聲短喵','低聲呢喃','顫音','高音短叫','長音','呼嚕','沙啞低鳴','上滑音','下滑音','哨音','連續短鈴','轉音','咕咕聲','碎鳴','回勾音','振翅顫音','粗鳴']
@@ -49,7 +49,8 @@ const labels=['貓咪','通用鳥鳴','狗狗','白文鳥','水豚','鸚鵡','�
 names.push(...PET_NAMES)
 const specs=[['音高',.65,1.5,.01,1],['時長',.5,2,.01,1],['音色包絡',.7,1.4,.01,1],['氣息',0,1,.01,.17],['音高微動',0,1,.01,.1],['隨機種子',1,99999,1,42]]
 const defaults=()=>specs.map(s=>s[4])
-let params=[2,...defaults()],other=params.slice(),side='A',historyStack=[],otherHistory=[],context,playing,token=0,engine,audio,redraw
+const initialGroup=groups.indexOf(new URLSearchParams(location.search).get('animal'))
+let params=[Math.max(0,initialGroup)*50+2,...defaults()],other=params.slice(),side='A',historyStack=[],otherHistory=[],context,playing,token=0,engine,audio,redraw
 function remember(){historyStack.push(params.slice());if(historyStack.length>50)historyStack.shift()}
 function stop(){
  token++

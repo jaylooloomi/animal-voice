@@ -1,5 +1,5 @@
 #pragma once
-#include "engine.h"
+#include "field_bank.h"
 
 namespace animal {
 namespace design {
@@ -36,16 +36,6 @@ inline constexpr Call birds[] = {
     {"flutter", 3900, .52, 1, 0, {.71, .95, 1.25, 1.04, .86}, 27, .024, .02},
     {"caw", 615, .4, 2, .24, {.84, 1.09, 1.15, 1.04, .74}, 33, .041, .33}};
 inline constexpr Call pets[] = {
-    {"短吠", 270, .21, 1, 0, {0.9, 1.35, 1.09, 0.78, 0.52}, 38, 0.06, 0.4},
-    {"雙吠", 340, .18, 2, .17, {0.87, 1.22, 1.03, 0.8, 0.62}, 35, 0.05, 0.32},
-    {"低沉吠", 158, .32, 1, 0, {0.85, 1.28, 0.98, 0.74, 0.63}, 31, 0.08, 0.56},
-    {"連吠", 385, .16, 4, .16, {0.9, 1.26, 1.15, 0.89, 0.71}, 44, 0.06, 0.32},
-    {"低吼", 95, 1.3, 1, 0, {0.94, 1.02, 1.17, 0.99, 0.78}, 28, 0.09, 0.68},
-    {"嗚咽", 670, .63, 2, .15, {0.78, 1.06, 1.22, 1.15, 0.91}, 11, 0.04, 0.06},
-    {"長嚎", 370, 2.1, 1, 0, {0.63, 0.99, 1.1, 1.06, 0.69}, 6, 0.02, 0.08},
-    {"尖叫", 790, .28, 1, 0, {0.7, 1.33, 1.17, 0.9, 0.65}, 13, 0.03, 0.12},
-    {"輕吠", 230, .14, 2, .34, {1.1, 1.2, 0.94, 0.79, 0.66}, 32, 0.04, 0.52},
-    {"吠轉嚎", 348, 1.15, 1, 0, {1.02, 0.78, 1.14, 1.19, 0.85}, 9, 0.03, 0.19},
     {"單啾", 2050, .14, 1, 0, {0.8, 1.28, 1.18, 0.99, 0.71}, 23, 0.02, 0.05},
     {"雙啾", 1880, .12, 2, .12, {0.92, 1.13, 1.24, 0.94, 0.8}, 21, 0.03, 0.07},
     {"清脆短鳴", 2520, .095, 3, .16, {0.96, 1.33, 1.08, 0.89, 0.72}, 30, 0.02, 0.04},
@@ -56,16 +46,6 @@ inline constexpr Call pets[] = {
     {"短轉音", 1920, .32, 2, .08, {0.78, 1.3, 0.84, 1.17, 0.69}, 19, 0.06, 0.05},
     {"顫鳴", 2140, .44, 1, 0, {0.9, 1.12, 1.09, 0.98, 0.74}, 31, 0.07, 0.06},
     {"快速碎鳴", 1760, .08, 7, .045, {0.71, 1.21, 1.14, 0.83, 0.69}, 34, 0.04, 0.14},
-    {"輕哨", 2400, .21, 1, 0, {0.75, 1.11, 1.05, 0.86, 0.67}, 14, 0.02, 0.05},
-    {"雙哨", 2230, .18, 2, .16, {0.84, 1.03, 1.28, 1.17, 0.87}, 16, 0.03, 0.07},
-    {"細啾", 2950, .105, 3, .12, {0.93, 1.18, 1.02, 0.89, 0.78}, 26, 0.03, 0.06},
-    {"低咕", 143, .29, 2, .13, {0.94, 1.05, 1.01, 0.87, 0.75}, 29, 0.05, 0.37},
-    {"短吠", 490, .19, 1, 0, {0.91, 1.31, 1.06, 0.78, 0.56}, 42, 0.06, 0.48},
-    {"低鳴", 115, .78, 1, 0, {0.91, 1.1, 0.97, 1.07, 0.81}, 25, 0.06, 0.42},
-    {"鼻音", 325, .32, 2, .19, {0.94, 1.02, 1.11, 0.92, 0.72}, 13, 0.03, 0.29},
-    {"長哨", 1980, .61, 1, 0, {0.63, 0.97, 1.26, 1.11, 0.84}, 10, 0.02, 0.04},
-    {"脈衝低鳴", 174, .118, 5, .055, {1.09, 1.07, 0.98, 0.87, 0.78}, 30, 0.04, 0.32},
-    {"粗啞短叫", 281, .27, 2, .26, {0.8, 1.19, 0.94, 0.86, 0.59}, 38, 0.08, 0.58},
     {"虎皮鸚鵡・短啾", 2980, .11, 2, .14, {0.75, 1.24, 1.12, 0.87, 0.65}, 32, 0.04, 0.08},
     {"虎皮鸚鵡・碎語", 1980, .082, 8, .037, {1.23, 0.78, 1.36, 1.01, 0.74}, 39, 0.08, 0.14},
     {"虎皮鸚鵡・轉音", 2410, .25, 3, .09, {0.82, 1.27, 0.69, 1.18, 0.71}, 21, 0.08, 0.06},
@@ -76,16 +56,6 @@ inline constexpr Call pets[] = {
     {"玄鳳鸚鵡・回旋", 1730, .44, 2, .17, {1.21, 0.81, 0.74, 1.18, 1.39}, 13, 0.03, 0.05},
     {"玄鳳鸚鵡・顫哨", 2320, .47, 1, 0, {0.68, 0.95, 1.17, 1.06, 0.88}, 24, 0.06, 0.05},
     {"玄鳳鸚鵡・粗叫", 1060, .31, 3, .22, {0.76, 1.16, 1.24, 1.12, 0.74}, 36, 0.07, 0.32},
-    {"長咻", 1190, .59, 2, .23, {0.44, 0.88, 1.37, 1.52, 1.16}, 14, 0.03, 0.12},
-    {"短咻", 1380, .27, 3, .16, {0.58, 0.86, 1.4, 1.33, 0.92}, 18, 0.04, 0.09},
-    {"低咕嚕", 179, .91, 1, 0, {0.97, 1.04, 1.0, 0.95, 0.81}, 24, 0.04, 0.24},
-    {"碎咕", 372, .13, 6, .07, {0.91, 1.13, 1.09, 0.89, 0.71}, 29, 0.04, 0.19},
-    {"輕哼", 409, .23, 2, .19, {0.88, 1.11, 1.04, 0.97, 0.78}, 15, 0.03, 0.14},
-    {"上揚吱聲", 872, .38, 1, 0, {0.63, 0.95, 1.26, 1.62, 1.57}, 17, 0.04, 0.12},
-    {"雙吱", 1260, .19, 2, .105, {0.77, 1.34, 1.19, 0.92, 0.79}, 21, 0.03, 0.1},
-    {"顫叫", 720, .68, 1, 0, {0.9, 1.16, 1.07, 1.15, 0.82}, 27, 0.07, 0.17},
-    {"低隆聲", 118, 1.17, 1, 0, {1.02, 1.06, 1.01, 0.98, 0.88}, 21, 0.05, 0.33},
-    {"急促啾聲", 2220, .105, 6, .076, {0.78, 1.23, 1.12, 0.94, 0.73}, 32, 0.03, 0.09},
 };
 inline constexpr const char *ids[] = {"dog","java","capy","parrot","guinea"};
 inline double resonance(double f, double centre, double width) {
@@ -103,10 +73,6 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
   const double narrow = 1 + .044 * (variant - 2);
   if (pet == 1)
     tone = narrow * (type == 6 ? 2470. : 2820.) / c.base;
-  if (pet == 2 && bird)
-    tone = narrow * (type == 7 ? 2740. : 3060.) / c.base;
-  if (pet == 2 && type == 1)
-    tone = (1 + .025*(variant-2))*2710. / c.base;
   if (pet < 0 && bird && type == 2)
     tone = narrow * 1.19;
   if (pet == 3 && bird)
@@ -115,10 +81,6 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
     tone = 1 + .085 * (variant - 2);
   if (pet == 3 && type == 9)
     tone *= 1.25;
-  if (pet == 4 && type < 2)
-    tone = narrow * (type == 0 ? 1880. : 2120.) / c.base;
-  if (pet == 4 && type == 5)
-    tone *= 1.14;
   double step = double(hop) / rate;
   int nominal = int(std::round(c.seconds * (1 + .07 * (variant - 2)) / step));
   m.hz = int(c.base * tone + .5);
@@ -150,12 +112,6 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
       double energy = std::min({1., t * 9, (1 - t) * 5}) * (1 - .16 * t) *
                       (1 + .07 * std::sin(tau * t * 2.2 + r));
       if (pet >= 0) {
-        // Bark transients, rhythmic rumbles and individual syllable accents.
-        if ((pet == 0 && (type < 4 || type == 8)) || (pet == 2 && type == 4))
-          energy *= std::min(2., 27*t) * std::exp(-2.8*t);
-        if ((pet == 4 && (type == 2 || type == 8)) ||
-            (pet == 2 && type == 5) || (pet == 0 && type == 4))
-          energy *= .62 + .38 * wave;
         energy *= .91 + .09 * std::cos(r * 2.4 + t * 3);
       } else if (type == 8 && bird)
         energy *= .58 + .42 * wave;
@@ -178,7 +134,7 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
             double roll = pet == 1 ? .16 : pet == 3 && type < 5 ? .34 : .14;
             amp = std::pow(roll + .25*c.roughness, k-1);
           } else {
-            const double size = pet == 0 ? .83 : pet == 2 ? 1.12 : 1.8;
+            const double size = 1.8;
             amp = (.14 + resonance(hz, size*(490+355*open), 185)
                        + .66*resonance(hz, size*(1770-290*t), 330)
                        + .32*resonance(hz, size*2850, 410))/std::sqrt(double(k));
@@ -199,14 +155,6 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
               std::sqrt(double(k));
         }
         // Shape the moving formant separately from the fundamental.
-        if (pet == 0)
-          amp *= .26 + 1.65*resonance(hz, 830+130*open, 335);
-        if (pet == 4 && type > 1 && type < 5)
-          amp *= .37 + resonance(hz, 575+85*open, 265);
-        if (pet == 2 && !bird && type != 4)
-          amp *= .53 + resonance(hz, 520+80*open, 240);
-        if (pet == 4 && type < 2)
-          amp *= .15 + resonance(hz, 2720, 690);
         if (pet == 3 && type == 9)
           amp *= .2 + resonance(hz, 2900, 580);
         amp *= 1 + .09*std::sin(.77*k + seconds*31 + accent);
@@ -217,7 +165,6 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
       for (int k = 0; k < f.n; k++)
         f.p[k].amp *= norm;
       double air = energy * c.roughness;
-      if (pet == 0) air *= .68;
       if (pet == 1 || pet == 3) air += .075*energy*(1-t);
       f.noise = {air * .38, air, air * .58};
       m.frames.push_back(f);
@@ -239,9 +186,12 @@ inline std::vector<Model> proceduralBank() {
             bird ? design::birds[type] : design::cats[type], type, i, bird));
   for (int pet = 0; pet < 5; ++pet)
     for (int type = 0; type < 10; ++type) {
-      const auto &call = design::pets[pet*10+type];
-      bool whistle = pet == 1 || (pet == 3 && type != 4 && type != 9)
-                     || (pet == 2 && (type < 3 || type == 7));
+      if(pet==0 || pet==2 || pet==4){
+        fieldVariants(bank,(pet/2)*10+type,design::ids[pet],type);
+        continue;
+      }
+      const auto &call = design::pets[(pet/2)*10+type];
+      bool whistle = pet == 1 || (pet == 3 && type != 4 && type != 9);
       for (int i = 0; i < 5; ++i)
         bank.push_back(design::make(call, type, i, whistle, pet));
     }

@@ -6,7 +6,7 @@
 
 [狗狗](https://jaylooloomi.github.io/voice-of-all-things/?animal=dog#library) · [水豚](https://jaylooloomi.github.io/voice-of-all-things/?animal=capy#library) · [天竺鼠](https://jaylooloomi.github.io/voice-of-all-things/?animal=guinea#library)
 
-三類預設開啟真實錄音，每類 6 段。可切回程序合成。實錄保留原有音高和速度，不進入合成器的 WAV 匯出流程。請勿對動物反覆播放警戒或不安聲。[錄音清單與授權](sounds/field/README.md)
+三類預設開啟真實錄音，每類 6 段。切換「顆粒合成」可試聽取自實錄的可調音型。匯出與散布請遵守[原始授權](docs/FIELD.md)。請勿對動物反覆播放警戒或不安聲。[錄音清單與授權](sounds/field/README.md)
 
 | 動物 | 合成器代號 | 音型舉例 |
 |---|---|---|
@@ -18,7 +18,7 @@
 | 天竺鼠 | guinea | 長咻、低咕嚕、顫叫 |
 | 鳥鳴 | avian | 哨音、碎鳴 |
 
-首頁保留 100 段貓與鳥的錄音重建，另有 250 組由瀏覽器即時合成。網頁合成器的 350 組全部由程序產生，每類 10 種音型各 5 個變體。物種名稱表示設計目標，尚未通過物種辨識或自然度盲測。
+首頁保留 100 段貓與鳥的錄音重建，另有 250 組由瀏覽器即時合成。網頁合成器包含 150 組實錄顆粒合成與 200 組振盪器合成，每類 10 種音型各 5 個變體。物種名稱表示設計目標，尚未通過物種辨識或自然度盲測。
 
 **[線上試聽](https://jaylooloomi.github.io/voice-of-all-things/)**　·　[線上合成器](https://jaylooloomi.github.io/voice-of-all-things/synth.html)　·　[實測報告](https://jaylooloomi.github.io/voice-of-all-things/review.html)
 
@@ -26,7 +26,9 @@
 
 ## 新舊版試聽
 
-在[首頁比較區](https://jaylooloomi.github.io/voice-of-all-things/#compare)選動物和編號。舊版使用 `ad1a779` 的引擎，新版加入不等長音節、間隔變化、細微音高起伏及分物種的泛音調整。兩版共用相同參數與種子。請參閱[參考錄音與方法](docs/ACOUSTICS.md)及[逐組比較](reports/comparison.csv)。
+[狗狗合成器](https://jaylooloomi.github.io/voice-of-all-things/synth.html?animal=dog) · [水豚合成器](https://jaylooloomi.github.io/voice-of-all-things/synth.html?animal=capy) · [天竺鼠合成器](https://jaylooloomi.github.io/voice-of-all-things/synth.html?animal=guinea)
+
+在[首頁比較區](https://jaylooloomi.github.io/voice-of-all-things/#compare)可切換舊版 `9d36b87` 與新版。兩版共用相同控制參數與種子。狗狗、水豚、天竺鼠已更換引擎，部分編號改用其他叫聲，其餘四類維持原設定。詳見[實錄來源、授權與評估](docs/FIELD.md)及[逐組比較](reports/grains.csv)。未進行人工盲測。
 
 ## 目錄
 
@@ -79,9 +81,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 選擇合成方式
 
-| | Animal Studio · 錄音重建 | Animal Synth · 純程序合成 |
+| | Animal Studio · 錄音重建 | Animal Synth · 混合合成器 |
 |---|---|---|
-| 聲音來源 | 分析 ESC-50 錄音，再由振盪器重建 | 手寫 70 種音型，每種 5 個變體 |
+| 聲音來源 | 分析 ESC-50 錄音，再由振盪器重建 | 30 種實錄音型與 40 種手寫音型，每種 5 個變體 |
 | 瀏覽器 | 首頁音庫，100 段預先合成的 WAV | C++ 編譯為 WebAssembly，350 組可調預設 |
 | 識別碼 | `cat01`–`cat50`、`bird01`–`bird50` | `feline01`–`feline50`、`avian01`–`avian50` 及上表其餘五類各 01–50 |
 | 適合用途 | 按波形、時長與主要頻率挑選片段 | 調整音高、時長、音色、氣息、微動和種子 |
@@ -125,7 +127,7 @@ Studio 錄音重建音庫有 100 段不同的 44.1 kHz、單聲道、16 位元 P
 | 貓叫 | 0.9963 | 0.9851 | 0.9993 |
 | 鳥鳴 | 0.9700 | 0.9447 | 0.9962 |
 
-這些數字只衡量同一來源的重建結果，無法代表人耳自然度、純程序版品質或動物反應。
+這些數字只衡量同一來源的重建結果，無法代表人耳自然度、混合合成器品質或動物反應。
 
 <details>
 <summary>從 ESC-50 重新產生模型、音檔和波形</summary>

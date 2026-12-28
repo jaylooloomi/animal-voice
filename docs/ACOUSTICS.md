@@ -1,3 +1,5 @@
+> 歷史報告。新版三類顆粒合成的來源與測試見 [FIELD.md](FIELD.md)。
+
 # 合成音的頻帶比較
 
 [新舊試聽](https://jaylooloomi.github.io/voice-of-all-things/#compare) · [逐組結果](../reports/comparison.csv) · [參考錄音索引](../reports/sources.csv)

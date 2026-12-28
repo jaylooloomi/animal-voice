@@ -1,9 +1,11 @@
 #pragma once
+#include "granular.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
 #include <istream>
+#include <memory>
 #include <stdexcept>
 #include <vector>
 
@@ -24,6 +26,14 @@ struct Model {
   int start = 0, hz = 0;
   std::vector<Frame> frames;
   double gain = 1;
+  std::shared_ptr<const std::vector<float>> samples;
+  int variant = 2;
+  double tuning = 1;
+  double duration() const {
+    if (samples)
+      return samples->size() / 22050. / tuning;
+    return double(frames.size() * hop) / rate;
+  }
 };
 #ifndef PROCEDURAL_ONLY
 inline std::vector<Model> load(std::istream &in,
@@ -91,6 +101,7 @@ inline double oscillator(double phi) {
   return cosineTable[k] + (pos - i) * (cosineTable[k + 1] - cosineTable[k]);
 }
 class Voice {
+  Granular grain;
   const Model *model = nullptr;
   Params param;
   Frame prev;
@@ -170,6 +181,9 @@ public:
   void start(const Model &m, Params p, double sampleRate) {
     model = &m;
     param = p;
+    if (m.samples)
+      grain.start(*m.samples, m.variant, m.tuning, sampleRate, p.pitch,
+                  p.stretch, p.formant);
     sr = sampleRate;
     rng = p.seed ? p.seed : 1;
     drift = low = mid = high = 0;
@@ -177,9 +191,13 @@ public:
     prev = {};
   }
   bool active() const {
+    if (model && model->samples)
+      return grain.active();
     return model && (pos < length || index < int(model->frames.size()));
   }
   template <bool live = true> double tick() {
+    if (model && model->samples)
+      return grain.tick(param.variation, param.breath, noise());
     if (pos == length) {
       if (!active())
         return 0;
