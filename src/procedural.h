@@ -119,6 +119,104 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
     tone = narrow * (type == 0 ? 1880. : 2120.) / c.base;
   if (pet == 4 && type == 5)
     tone *= 1.14;
+  // Per-call register, spectral tilt, air level and syllable decay.
+  struct Trim { double pitch, tilt, air, decay; };
+  static constexpr Trim trims[] = {
+    {1, 0, 1, 0},
+    {0.9, 0, 1, 0},
+    {1.1, 0, 1, 0},
+    {1, -.32, .55, 0},
+    {1, .27, 1.5, 0},
+    {1, 0, 1, 1.6},
+    {1, 0, 1, -1},
+    {1, 0, .35, 0},
+    {1, 0, 1.9, 0},
+    {0.94, -.22, .65, 1.3},
+    {1.06, .18, 1.25, 1.2},
+  };
+  static constexpr unsigned char setting[70][5] = {
+    // feline
+    {6, 8, 4, 6, 6},
+    {6, 8, 4, 4, 4},
+    {6, 4, 4, 5, 9},
+    {10, 4, 3, 9, 6},
+    {6, 6, 6, 1, 6},
+    {6, 1, 4, 2, 6},
+    {3, 4, 4, 0, 3},
+    {3, 4, 4, 3, 3},
+    {4, 2, 4, 4, 4},
+    {4, 4, 6, 4, 4},
+    // avian
+    {6, 3, 1, 2, 10},
+    {4, 2, 6, 1, 1},
+    {10, 10, 10, 5, 5},
+    {6, 3, 6, 3, 1},
+    {3, 3, 5, 6, 8},
+    {2, 2, 2, 4, 4},
+    {8, 6, 6, 8, 8},
+    {4, 9, 6, 3, 10},
+    {6, 9, 6, 6, 1},
+    {2, 6, 1, 4, 2},
+    // dog
+    {2, 2, 4, 4, 4},
+    {4, 4, 4, 4, 4},
+    {1, 3, 1, 2, 2},
+    {4, 4, 2, 4, 4},
+    {3, 3, 1, 3, 3},
+    {3, 1, 1, 9, 9},
+    {10, 9, 9, 9, 9},
+    {2, 10, 10, 4, 4},
+    {2, 4, 1, 1, 2},
+    {1, 2, 4, 6, 1},
+    // java
+    {5, 6, 8, 6, 9},
+    {8, 5, 9, 6, 6},
+    {4, 4, 4, 6, 6},
+    {8, 8, 6, 6, 4},
+    {5, 9, 4, 4, 4},
+    {9, 1, 6, 6, 6},
+    {8, 6, 5, 3, 3},
+    {6, 6, 1, 6, 6},
+    {8, 3, 6, 3, 8},
+    {5, 5, 9, 9, 1},
+    // capy
+    {8, 9, 1, 1, 1},
+    {1, 1, 1, 1, 1},
+    {9, 9, 1, 1, 1},
+    {9, 3, 9, 3, 9},
+    {6, 1, 1, 1, 1},
+    {8, 8, 2, 8, 5},
+    {4, 4, 4, 4, 4},
+    {6, 6, 6, 6, 1},
+    {10, 10, 5, 9, 1},
+    {10, 4, 1, 1, 1},
+    // parrot
+    {2, 3, 3, 3, 3},
+    {3, 6, 6, 3, 3},
+    {6, 9, 3, 9, 9},
+    {6, 9, 6, 8, 3},
+    {2, 2, 2, 5, 2},
+    {1, 1, 1, 1, 1},
+    {10, 10, 5, 9, 9},
+    {6, 2, 2, 6, 6},
+    {10, 3, 3, 5, 9},
+    {2, 4, 4, 1, 1},
+    // guinea
+    {4, 6, 6, 1, 1},
+    {10, 10, 4, 6, 6},
+    {5, 5, 1, 1, 1},
+    {6, 6, 1, 1, 6},
+    {3, 3, 3, 3, 3},
+    {8, 6, 1, 6, 6},
+    {4, 4, 4, 2, 6},
+    {3, 1, 3, 3, 3},
+    {10, 5, 5, 5, 5},
+    {2, 3, 9, 1, 1},
+  };
+  const int family = pet < 0 ? int(bird) : pet + 2;
+  const auto &trim = trims[setting[family * 10 + type][variant]];
+
+  tone *= trim.pitch;
   double step = double(hop) / rate;
   int nominal = int(std::round(c.seconds * (1 + .07 * (variant - 2)) / step));
   m.hz = int(c.base * tone + .5);
@@ -199,6 +297,7 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
         energy *= .79 + .21 * std::sin(tau * t);
       if (type == 9)
         energy *= .7 + .3 * wave;
+      energy *= std::exp(trim.decay * (.35-t));
       energy *= (1+.055*flutter)*(1+.08*accent);
       Frame f;
       if(bird){
@@ -270,11 +369,12 @@ inline Model make(const Call &c, int type, int variant, bool bird, int pet = -1)
       }
       double norm = energy / std::sqrt(sum);
       for (int k = 0; k < f.n; k++)
-        f.p[k].amp *= norm;
+        f.p[k].amp *= norm * std::pow(1. + k, trim.tilt);
       double air = energy * c.roughness;
       if (pet == 0) air *= .68;
       if (pet == 1 || pet == 3) air += .075*energy*(1-t);
       air+=energy*(.11*std::exp(-16*t)+.06*t*t);
+      air *= trim.air;
       f.noise = {air * .38, air, air * .58};
       m.frames.push_back(f);
     }

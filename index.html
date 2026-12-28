@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#faf8ef">
 <meta name="description" content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。">
 <title>動物之聲 · Voice of All Things</title>
-<link rel="stylesheet" href="web/landing.css?v=pure1">
+<link rel="stylesheet" href="web/landing.css?v=voice3">
 </head>
 <body id="top">
 <header>
@@ -26,7 +26,7 @@
     <h1 id="name">動物之聲</h1>
     <p>從貓咪的呼嚕到文鳥的雙啾。7 類動物、350 組聲音，全由 C++ 即時合成，不使用錄音取樣。</p>
     <div class="actions">
-      <a class="primary" href="synth.html?v=pure2">開啟合成器 <span>↗</span></a>
+      <a class="primary" href="synth.html?v=voice3">開啟合成器 <span>↗</span></a>
       <a class="secondary" href="#library">探索音庫 <span>↓</span></a>
     </div>
     <small>支援離線調音　·　24 位元 WAV 匯出</small>
@@ -50,13 +50,14 @@
 <section id="compare" aria-labelledby="compareTitle">
   <div><span class="tag">SOUND LAB　 /　 A &amp; B</span>
     <h2 id="compareTitle">同一聲，兩種版本</h2>
-    <p>兩版皆為純合成。試試貓咪的收尾鼻音、狗狗起音的氣流，或鸚鵡連叫時的音高變化。</p>
+    <p>兩版都由公式發聲。選同一組音，比較音高、泛音和氣聲，留意叫聲如何收尾。</p>
+    <a href="reports/acoustics.csv" download>下載 350 組聲學比對 ↓</a><br>
     <a href="reports/pure-playback.csv" download>下載 350 組播放測試 ↓</a>
   </div>
   <div class="bench">
     <div class="pick"><select id="family" aria-label="比較動物"></select><select id="patch" aria-label="比較音型"></select></div>
     <div class="pick" id="versions"></div>
-    <a id="designPatch" href="synth.html?v=pure2">調整新版聲音 ↗</a>
+    <a id="designPatch" href="synth.html?v=voice3">調整新版聲音 ↗</a>
     <div class="pick"><span id="abStatus" role="status">點選試聽</span><button id="nextCall">下一組 →</button></div>
   </div>
 </section>
@@ -76,7 +77,7 @@
   </div>
   <div class="controls">
     <div class="tools">
-      <strong id="category"></strong><a id="designCall" href="synth.html?v=pure2">調整這類聲音 ↗</a>
+      <strong id="category"></strong><a id="designCall" href="synth.html?v=voice3">調整這類聲音 ↗</a>
       <div class="playback">
         <output id="statusText" aria-live="polite"></output>
         <span class="device">裝置音量鍵</span><label class="volume">音量 <input type="range" min="0" max="100" value="55" id="level"></label>
@@ -99,7 +100,7 @@
   <p>首頁與合成器使用相同的振盪器和合成音粒。動物語意與溝通效果尚未驗證，請勿引誘野鳥。</p>
   <div><a href="https://github.com/jaylooloomi/voice-of-all-things#readme">專案說明 ↗</a><a href="https://github.com/jaylooloomi/voice-of-all-things/archive/refs/heads/main.zip">下載專案 ZIP ↓</a><a href="#top">回到頂端 ↑</a></div>
 </footer>
-<script src="pets.js?v=pure1"></script>
-<script src="web/baseline.js?v=pure1"></script>
-<script src="web/landing.js?v=pure2"></script>
+<script src="pets.js?v=voice3"></script>
+<script src="web/baseline.js?v=voice3"></script>
+<script src="web/landing.js?v=voice3"></script>
 </body></html>
