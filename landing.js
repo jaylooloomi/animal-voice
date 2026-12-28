@@ -4,6 +4,8 @@ const grid = $("main"),
   level = $("#level");
 const heroLevel = $("#heroLevel"),
   heroStatus = $("#heroStatus");
+let petURL;
+const categories = {cat:"貓咪", bird:"鳥鳴", ...petGroups};
 let group = "cat",
   current = null,
   context;
@@ -177,7 +179,18 @@ function play(id, button) {
   try {
     if (navigator.audioSession) navigator.audioSession.type = "playback";
   } catch {}
-  const url = "sounds/" + id + ".wav";
+  if (petURL) URL.revokeObjectURL(petURL);
+  petURL = null;
+  let url = "sounds/" + id + ".wav";
+  if (petIndex.has(id)) {
+    try {
+      petURL = URL.createObjectURL(wav(petSamples(petIndex.get(id)), 2));
+      url = petURL;
+    } catch {
+      report("合成失敗，請使用支援 WebAssembly 的瀏覽器", id);
+      return;
+    }
+  }
   const clip = { id, url, abort: new AbortController() };
   current = clip;
   document.querySelectorAll('[data-call="' + id + '"]').forEach((el) => {
@@ -270,17 +283,19 @@ function birdLabel(id) {
 function show(next) {
   halt();
   group = next;
+  $("#category").textContent = categories[group] + (petGroups[group] ? " · 程序合成" : " · 錄音重建");
   grid.replaceChildren();
-  for (const id of ["cat", "bird"])
+  for (const id of Object.keys(categories))
     $("#" + id).setAttribute("aria-pressed", id === group);
   const key = query.value.trim().toLowerCase().replace(/\s/g, "");
   let matches = 0;
   for (const [id, ms, hz] of calls) {
     const kind = ms < 500 ? "短叫" : ms < 1000 ? "中段" : "長叫";
-    const species = birdLabel(id);
-    const name = (group === "cat" ? "貓叫 " : "鳥鳴 ") + id.slice(-2);
+    if (!id.startsWith(group)) continue;
+    const preset = petIndex.get(id);
+    const species = preset ? petNames[Math.floor((preset-100)/5)] : birdLabel(id);
+    const name = (group === "cat" ? "貓叫 " : categories[group]+" ") + id.slice(-2);
     if (
-      !id.startsWith(group) ||
       (!id.includes(key) && !(name + species).replace(/\s/g, "").includes(key))
     )
       continue;
@@ -297,14 +312,14 @@ function show(next) {
       '<span class="meta"><span>' +
       ms +
       " ms</span><span>" +
-      hz +
-      " Hz</span></span>";
+      (preset ? "變體 " + (preset%5+1) : hz+" Hz") +
+      "</span></span>";
     grid.append(
       clip(
         id,
         html,
         "call",
-        name + " " + kind + " " + species + "，" + ms + " 毫秒，" + hz + " 赫茲",
+        name + " " + kind + " " + species + "，" + ms + " 毫秒，" + (preset ? "變體 " + (preset%5+1) : hz + " 赫茲"),
       ),
     );
   }
@@ -323,7 +338,7 @@ function show(next) {
     grid.querySelector("button")?.focus();
   };
 }
-for (const id of ["cat", "bird"])
+for (const id of Object.keys(categories))
   $("#" + id).onclick = () => {
     if (group !== id) {
       query.value = "";

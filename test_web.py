@@ -49,7 +49,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     page.fill('#query','鳥鳴 37')
     assert page.locator('main button').get_attribute('data-call')=='bird37'
     page.set_viewport_size(dict(width=375,height=800))
-    for group in ('cat','bird'):
+    for group in ('cat','dog','java','capy','parrot','guinea','bird'):
         page.click('#'+group)
         assert page.locator('main button').count()==50
         page.locator('main button').first.click()
@@ -95,4 +95,4 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     assert not errors, errors
     browser.close()
     server.shutdown()
-    print('PASS: mobile, search, both groups, Escape and delayed audio cancellation')
+    print('PASS: mobile, search, seven groups, Escape and delayed audio cancellation')

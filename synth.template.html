@@ -31,7 +31,7 @@ select{width:100%;margin:8px 0 14px}.tools{margin-top:10px}p{font-size:14px;colo
 <figure><div class="line"><span id="title">音訊波形</span><small id="duration"></small></div>
 <canvas width="1000" height="320" aria-label="合成音訊波形"></canvas>
 <div class="line"><span id="code"></span><span id="status" aria-live="polite">待機</span></div></figure>
-<div class="tools"><button id="cat">貓咪</button><button id="bird">鳥鳴</button></div>
+<div class="tools" id="animals"></div>
 <label>音型<select id="call"></select></label>
 <div>變體</div><div id="buttons"></div>
 <div class="tools"><button id="compare">切換至 B</button><button id="undo">復原</button><button id="reset">重設參數</button></div>
@@ -43,6 +43,9 @@ select{width:100%;margin:8px 0 14px}.tools{margin-top:10px}p{font-size:14px;colo
 <script>
 const $=id=>document.getElementById(id)
 const names=['拱形喵聲','上揚喵聲','下滑喵聲','兩聲短喵','低聲呢喃','顫音','高音短叫','長音','呼嚕','沙啞低鳴','上滑音','下滑音','哨音','連續短鈴','轉音','咕咕聲','碎鳴','回勾音','振翅顫音','粗鳴']
+const groups=['cat','bird','dog','java','capy','parrot','guinea']
+const labels=['貓咪','通用鳥鳴','狗狗','白文鳥','水豚','鸚鵡','天竺鼠']
+names.push(...PET_NAMES)
 const specs=[['音高',.65,1.5,.01,1],['時長',.5,2,.01,1],['音色包絡',.7,1.4,.01,1],['氣息',0,1,.01,.17],['音高微動',0,1,.01,.1],['隨機種子',1,99999,1,42]]
 const defaults=()=>specs.map(s=>s[4])
 let params=[2,...defaults()],other=params.slice(),side='A',historyStack=[],otherHistory=[],context,playing,token=0,engine,audio,redraw
@@ -66,16 +69,15 @@ function stop(){
 }
 function refresh(){
  stop()
- const id=params[0],bird=id>=50,which=Math.floor(id/5)
- $('cat').setAttribute('aria-pressed',!bird)
- $('bird').setAttribute('aria-pressed',bird)
- $('call').replaceChildren(...names.map((n,i)=>new Option(n,i)).slice(bird?10:0,bird?20:10))
+ const id=params[0],group=Math.floor(id/50),which=Math.floor(id/5)
+ groups.forEach((key,i)=>$(key).setAttribute('aria-pressed',i===group))
+ $('call').replaceChildren(...names.map((n,i)=>new Option(n,i)).slice(group*10,group*10+10))
  $('call').value=which
  ;[...$('buttons').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===id%5))
  $('undo').disabled=!historyStack.length
  $('compare').textContent=side==='A'?'切換至 B':'切換至 A'
- $('title').textContent=side+' / '+(bird?'通用鳥鳴 · ':'')+names[which]
- $('code').textContent=(bird?'avian':'feline')+String(id%50+1).padStart(2,'0')
+ $('title').textContent=side+' / '+labels[group]+' · '+names[which]
+ $('code').textContent=(['feline','avian'][group]||groups[group])+String(id%50+1).padStart(2,'0')
  specs.forEach((s,i)=>{$('p'+i).value=params[i+1];$('o'+i).textContent=params[i+1].toFixed(i===5?0:2)})
  audio=null
  cancelAnimationFrame(redraw)
@@ -102,8 +104,12 @@ function render(){
  return audio
 }
 function select(id){remember();params[0]=id;refresh()}
-$('cat').onclick=()=>select(params[0]%50)
-$('bird').onclick=()=>select(50+params[0]%50)
+groups.forEach((id,i)=>{
+ const b=document.createElement('button')
+ b.id=id;b.textContent=labels[i]
+ b.onclick=()=>select(i*50+params[0]%50)
+ $('animals').append(b)
+})
 $('call').onchange=e=>select(5*Number(e.target.value)+params[0]%5)
 for(let i=0;i<5;i++){
  const b=document.createElement('button')
@@ -194,7 +200,7 @@ $('file').onchange=async e=>{
  try{
   if(f.size>4096)throw Error()
   const data=JSON.parse(await f.text()),p=data.params
-  if(data.format!=='AnimalSynth1'||!Array.isArray(p)||p.length!==7||!Number.isInteger(p[0])||p[0]<0||p[0]>99||!Number.isInteger(p[6])||!specs.every((s,i)=>Number.isFinite(p[i+1])&&p[i+1]>=s[1]&&p[i+1]<=s[2]))throw Error()
+  if(data.format!=='AnimalSynth1'||!Array.isArray(p)||p.length!==7||!Number.isInteger(p[0])||p[0]<0||p[0]>=names.length*5||!Number.isInteger(p[6])||!specs.every((s,i)=>Number.isFinite(p[i+1])&&p[i+1]>=s[1]&&p[i+1]<=s[2]))throw Error()
   remember();params=p;refresh()
  }catch{$('status').textContent='設定檔無效'}
 }
@@ -214,7 +220,7 @@ const noFile=()=>8
 WebAssembly.instantiate(Uint8Array.from(atob('WASM_BASE64'),c=>c.charCodeAt(0)),{wasi_snapshot_preview1:{fd_close:noFile,fd_seek:noFile,fd_write:noFile}}).then(({instance})=>{
  engine=instance.exports
  engine._initialize()
- if(engine.init()!==100)throw Error()
+ if(engine.init()!==names.length*5)throw Error()
  refresh();render()
  $('play').disabled=$('export').disabled=false
  $('notice').textContent='請先調低裝置音量，若動物表現不安就停止播放。'

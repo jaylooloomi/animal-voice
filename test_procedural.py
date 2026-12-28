@@ -9,7 +9,7 @@ import tempfile
 import wave
 
 exe = Path(sys.argv[1]).resolve()
-expected = {f'{kind}{i:02}' for i in range(1,51) for kind in ('avian','feline')}
+expected = {f'{kind}{i:02}' for i in range(1,51) for kind in ('avian','feline','dog','java','capy','parrot','guinea')}
 
 
 def render(root):
@@ -27,7 +27,7 @@ def render(root):
         assert 1000<peak<27000
         assert math.sqrt(sum(s*s for s in samples)/len(samples))>300
         results[path.stem]=hashlib.sha256(path.read_bytes()).digest()
-    assert set(results)==expected and len(set(results.values()))==100
+    assert set(results)==expected and len(set(results.values()))==350
     return results
 
 
@@ -38,4 +38,4 @@ with tempfile.TemporaryDirectory() as tmp:
     for name in ('voices.txt','detail.txt'):
         (root/name).write_text('invalid')
     assert original==render(root)
-    print('PASS: 100 unique calls, no recorded bank needed, deterministic output')
+    print('PASS: 350 unique calls, no recorded bank needed, deterministic output')

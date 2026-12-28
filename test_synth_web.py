@@ -57,7 +57,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server, sy
         print(width,'OK')
         if width==1200:
             assert page.evaluate('''()=>{
-            for(let i=0;i<100;i++){
+            for(let i=0;i<350;i++){
               select(i)
               const data=render()
               if(data.length<1000||!data.every(Number.isFinite)||!data.some(x=>x>.001))return false

@@ -709,3 +709,16 @@ footer div {
     font-size: 11px;
   }
 }
+.groups {flex-wrap:wrap;justify-content:center;border-radius:22px;gap:5px}
+.groups button {flex:1 0 auto;padding:10px 12px}
+#category {color:var(--ink);font-size:14px}
+.call small {font-size:13px;color:#35685a}
+.call.active small,.call:hover small {color:inherit}
+@media(max-width:760px){
+  .groups {display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;gap:4px}
+  .groups button {font-size:14px;padding:10px 0}
+  .groups span {display:none}
+  #statusText {position:static}
+  .playback {flex-wrap:wrap}
+  .call {scroll-margin-top:220px}
+}

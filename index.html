@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf8ef">
-<meta name="description" content="試聽 50 段貓叫與 50 段鳥鳴，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。">
+<meta name="description" content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。">
 <title>動物之聲 · Voice of All Things</title>
-<link rel="stylesheet" href="landing.css?v=audio2">
+<link rel="stylesheet" href="landing.css?v=pets1">
 </head>
 <body id="top">
 <header>
@@ -24,9 +24,9 @@
   <div class="intro">
     <span class="tag">ANIMAL SOUND STUDIO</span>
     <h1 id="name">動物之聲</h1>
-    <p>從一聲短喵，到一串鳥鳴。試聽 100 段叫聲，或親手調整音高、時長與氣息，做出自己的聲音。</p>
+    <p>從狗狗的短吠到白文鳥的雙啾。探索 7 類、350 段叫聲，或親手調整音高、時長與氣息，做出自己的聲音。</p>
     <div class="actions">
-      <a class="primary" href="synth.html?v=3">開啟合成器 <span>↗</span></a>
+      <a class="primary" href="synth.html?v=pets1">開啟合成器 <span>↗</span></a>
       <a class="secondary" href="#library">探索音庫 <span>↓</span></a>
     </div>
     <small>支援離線調音　·　24 位元 WAV 匯出</small>
@@ -52,11 +52,18 @@
     <div><span class="tag">ANIMAL STUDIO</span><h2 id="library-title">試聽音庫</h2></div>
     <p>先調低裝置音量，每次播放一段。動物若有不安，請立即停止。</p>
   </div>
+  <div class="groups" role="group" aria-label="選擇動物">
+    <button id="cat">貓咪 <span>50</span></button>
+    <button id="dog">狗狗 <span>50</span></button>
+    <button id="java">白文鳥 <span>50</span></button>
+    <button id="capy">水豚 <span>50</span></button>
+    <button id="parrot">鸚鵡 <span>50</span></button>
+    <button id="guinea">天竺鼠 <span>50</span></button>
+    <button id="bird">鳥鳴 <span>50</span></button>
+  </div>
   <div class="controls">
     <div class="tools">
-      <div class="groups" role="group" aria-label="選擇動物">
-        <button id="cat">貓咪 <span>50</span></button><button id="bird">鳥鳴 <span>50</span></button>
-      </div>
+      <strong id="category"></strong>
       <div class="playback">
         <output id="statusText" aria-live="polite"></output>
         <span class="device">裝置音量鍵</span><label class="volume">音量 <input type="range" min="0" max="100" value="55" id="level"></label>
@@ -65,7 +72,7 @@
       </div>
     </div>
     <div class="filters">
-      <input type="search" id="query" placeholder="搜尋編號或鳥名" aria-label="搜尋編號或鳥名">
+      <input type="search" id="query" placeholder="搜尋編號、鳥名或音型" aria-label="搜尋編號、鳥名或音型">
       <select id="length" aria-label="叫聲長度"><option value="">全部時長</option><option value="短叫">短叫 · 小於 0.5 秒</option><option value="中段">中段 · 0.5 至未滿 1 秒</option><option value="長叫">長叫 · 1 秒以上</option></select>
       <span id="count" aria-live="polite"></span>
     </div>
@@ -73,7 +80,7 @@
   </div>
   <main aria-label="聲音列表"></main>
   <div id="empty" hidden><p></p><button class="secondary"></button></div>
-  <p class="hint">波形顯示各段的相對振幅。卡片標示時長和主要頻率，點同一張卡片可停止播放。</p>
+  <p class="hint">波形顯示各段的相對振幅。錄音重建片段標示主要頻率，程序合成片段標示音型和變體，點同一張卡片可停止播放。</p>
 </section>
 <section class="insights">
   <div><span class="tag">FIELD NOTES</span><h2>用起來如何？</h2>
@@ -82,12 +89,13 @@
   <a class="primary" href="review.html">查看實測報告 <span>↗</span></a>
 </section>
 <footer>
-  <p>音庫使用 K. J. Piczak 的 <a href="https://github.com/karolpiczak/ESC-50">ESC-50</a> 錄音重建，依 <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a> 限非商用。<a href="CREDITS">錄音署名</a></p>
+  <p>貓咪與原有鳥鳴使用 K. J. Piczak 的 <a href="https://github.com/karolpiczak/ESC-50">ESC-50</a> 錄音重建，依 <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a> 限非商用。<a href="CREDITS">錄音署名</a></p>
   <p>合成器另用純程序音型。動物語意與溝通效果尚未驗證，請勿引誘野鳥。</p>
   <div><a href="https://github.com/jaylooloomi/voice-of-all-things#readme">專案說明 ↗</a><a href="https://github.com/jaylooloomi/voice-of-all-things/archive/refs/heads/main.zip">下載專案 ZIP ↓</a><a href="#top">回到頂端 ↑</a></div>
 </footer>
 <script src="catalog.js"></script>
 <script src="levels.js"></script>
 <script src="waveforms.js"></script>
-<script src="landing.js?v=birds3"></script>
+<script src="pets.js?v=pets1"></script>
+<script src="landing.js?v=pets1"></script>
 </body></html>
