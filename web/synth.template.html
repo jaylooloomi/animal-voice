@@ -3,35 +3,97 @@
 <title>Animal Synth · 動物之聲</title>
 <style>
 *{box-sizing:border-box}
-body{background:#f4f3ed;color:#182e2c;margin:0 auto;max-width:1080px;padding:30px 4vw;font:16px system-ui,sans-serif}
-h1{font-size:clamp(1.7rem,4vw,2.7rem);letter-spacing:-1px;margin:.25em 0 .5em}header,nav,.line,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+:root{--ink:#102048;--gold:linear-gradient(#fff88a,#ffd719);--cream:linear-gradient(135deg,#fffef9,#fff0dc);background:radial-gradient(ellipse at top,#c0efff,#78d2ff 85%) #78d2ff;color:var(--ink);font:700 16px/1.45 system-ui,sans-serif;min-height:100%}
+body{width:min(94%,1180px);margin:0 auto;padding:14px 0 30px}
+header,.line,.tools,nav,.home,.brand{display:flex;align-items:center;gap:10px}
 header,.line{justify-content:space-between}
-strong,small,output{font:600 13px monospace;letter-spacing:.05em}
-strong{color:#1a6953}small{color:#506864}button,select{color:inherit;background:#fffefa;font:inherit;padding:10px 14px;border:1px solid #c6d0c8;border-radius:10px;cursor:pointer}
-button:hover{border-color:#216e5c}button:disabled{opacity:.5;cursor:default}
-button[aria-pressed=true],#play{background:#155b4b;color:#fff;border-color:#155b4b}
-#stop{color:#92351b}main{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin:18px 0}
-article,aside{border-radius:20px;padding:20px;border:1px solid #d5d9d0;background:#fffefa;min-width:0}
-figure{padding:18px;background:#102f2c;color:#e4fbdf;margin:0 0 20px;border-radius:14px}
-canvas{display:block;width:100%;height:170px;margin:8px 0}
-#duration{color:#a9d6c0}#buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0 20px}
-#buttons button{padding:9px 0}
-label{display:block;margin-bottom:15px}input[type=range]{width:100%;accent-color:#167762;cursor:pointer;margin:9px 0 0}output{color:#14634f}
-select{width:100%;margin:8px 0 14px}.tools{margin-top:10px}p{font-size:14px;color:#435954;line-height:1.6}
-#notice{color:#92351b}#volume{width:90px;margin:0}
-@media(max-width:750px){main{grid-template-columns:1fr}body{padding:18px 4vw}article,aside{padding:14px}canvas{height:105px}nav{position:sticky;top:0;background:#f4f3ed;padding:8px 0;z-index:1}button{padding:9px 11px}}
+.brand{font-size:clamp(21px,2.5vw,32px);font-weight:950}
+.brand small{font-size:12px;line-height:1.05;border-left:2px solid;padding-left:10px}
+h1{text-align:center;font-size:clamp(30px,4vw,52px);letter-spacing:.05em;margin:0 0 4px;font-weight:1000;text-shadow:0 3px white}
+h1:before,h1:after{content:"✦";color:#ffdc24;font-size:.7em;margin:0 .5em;text-shadow:0 3px #ef9e45}
+button,select,input,.home{font:inherit;color:inherit;cursor:pointer;min-width:0}
+button,select,.home{border:1px solid #ecd1ae;border-radius:20px;padding:9px 16px;min-height:44px;background:var(--cream);box-shadow:inset 0 2px white,0 3px #dcb888,0 5px 9px #703c1b21}
+button:hover,select:hover,.home:hover{border-color:#164480}
+button:active,.home:active{transform:translateY(3px)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #164480;outline-offset:3px}
+.home,#play,button[aria-pressed=true],#animals button[aria-pressed=true]:before{background:var(--gold);box-shadow:inset 0 2px white,0 3px #efa622,0 6px 8px #814b203d}
+.home{text-decoration:none;border:2px solid;border-radius:28px}
+#animals{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+#animals button{position:relative;isolation:isolate;width:14.28%;padding:0 0 6px;border:none;background:none;box-shadow:none;font-size:clamp(16px,1.6vw,22px);font-weight:900}
+#animals button[aria-pressed=true]:before{content:"";position:absolute;inset:60% 4% 0;z-index:-1;border-radius:40px}
+.face{display:block;aspect-ratio:1;width:min(78%,112px);background:url(data:image/webp;base64,FACE_SHEET) no-repeat;background-size:1000% 700%;margin:auto;filter:drop-shadow(0 5px 4px #25396336)}
+#animals button:hover .face{transform:rotate(-6deg)}
+nav,article,aside{background:var(--cream);border:2px solid white;border-radius:30px;box-shadow:0 6px var(--rim,#eac396),0 13px 14px #15538738}
+nav{position:sticky;top:6px;z-index:4;padding:12px 20px;gap:16px}
+#play,#stop{min-width:110px}
+nav label{flex:1;min-width:0;padding:0 2%}
+nav input{flex:1;min-width:40px}
+#export{background:#b2eddf;border-color:#74cdb8;box-shadow:0 3px #65b7a9}
+#notice,p{font-size:14px;font-weight:500;text-align:center;margin:16px auto 10px}
+main{display:grid;grid-template-columns:1.08fr 1fr;gap:22px}
+article,aside{min-width:0;padding:22px;--rim:#ffacac}
+aside{--rim:#aa9fe7}
+figure{margin:0 0 16px;border-radius:22px;background:linear-gradient(145deg,#19365e,#102048);box-shadow:inset 0 3px 6px #061942;color:white;padding:15px 18px}
+#duration,#status{color:#ffe672}
+#code,#duration,output{font:700 14px monospace}
+.scope{display:flex;align-items:center;gap:14px}
+#portrait{width:24%;flex:none}
+canvas{width:70%;flex:1;min-width:0;height:123px}
+select{width:100%;margin:6px 0 14px;background:white}
+#buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 18px}
+.tools{flex-wrap:wrap}
+.tools button{flex:1;padding:9px 5px}
+#knobs label{display:block;margin-bottom:8px}
+output{padding:3px 12px;background:#fff;border:1px solid #ead5ba;border-radius:12px;color:#314a84}
+input[type=range]{width:100%;accent-color:#e18c04;height:32px;margin:0}
+#knobs label:nth-child(2n) input{accent-color:#1ca680}
+#knobs label:nth-child(3n) input{accent-color:#9364de}
+@media(max-width:800px){
+body{padding-top:10px}
+main{grid-template-columns:1fr}
+article,aside{padding:14px}
+.brand small{display:none}
+nav{padding:10px;gap:8px;display:grid;grid-template-columns:1fr 1fr 1.4fr;border-radius:24px}
+nav label{grid-area:2/1/3/-1}
+#play,#stop{min-width:0}
+button,.home{padding:8px}
+.home{font-size:14px}
+canvas{height:85px}
+#portrait{max-width:92px}
+#animals button{width:25%;font-size:15px}
+.face{width:min(78%,78px)}
+#notice{font-size:12px}
+figure{padding:12px;font-size:14px}
+#duration{font-size:12px}
+#buttons button{padding:6px}
+input,button,select{scroll-margin-top:136px}
+}
+@media(max-width:370px){button,.tools button{font-size:14px}.brand svg{display:none}.home{gap:4px}}
 </style>
-<header><strong>VOICE OF ALL THINGS</strong><small>純合成 · 48 kHz · 24 BIT</small></header>
-<h1>Animal Synth <span lang="zh-Hant">動物之聲</span></h1>
+<header><div class="brand"><svg width="38" height="36" viewBox="0 0 42 36" aria-hidden="true">
+          <path
+            d="M3 16v5M9 11v15M15 4v28M21 12v12M27 7v22M33 13v10M39 16v4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.6"
+            stroke-linecap="round"
+          />
+        </svg>
+        <b>動物之聲</b><small>VOICE OF<br />ALL THINGS</small>
+      </div>
+<a class="home" href="./?v=studio10"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a></header>
+<h1>動物合成器</h1>
+<div id="animals" role="group" aria-label="選擇動物"></div>
 <nav><button id="play" disabled>▶ 試聽</button><button id="stop">■ 停止</button>
-<label class="tools" style="margin:0">音量 <input type="range" id="volume" value="55" min="0" max="100"></label>
+<label class="tools" style="margin:0">音量 <output id="percent">55%</output><input type="range" id="volume" value="55" min="0" max="100"></label>
 <button id="export" disabled>匯出 WAV</button></nav>
 <p id="notice" role="status">正在載入合成器…</p>
 <main><article>
 <figure><div class="line"><span id="title">音訊波形</span><small id="duration"></small></div>
-<canvas width="1000" height="320" aria-label="合成音訊波形"></canvas>
+<div class="scope"><i class="face" id="portrait" aria-hidden="true"></i><canvas width="1000" height="320" aria-label="合成音訊波形"></canvas></div>
 <div class="line"><span id="code"></span><span id="status" aria-live="polite">待機</span></div></figure>
-<div class="tools" id="animals"></div>
+
 <label>音型<select id="call"></select></label>
 <div>變體</div><div id="buttons"></div>
 <div class="tools"><button id="compare">切換至 B</button><button id="undo">復原</button><button id="reset">重設參數</button></div>
@@ -54,6 +116,11 @@ const requested=Number(query.get('preset'))
 const defaultSlot=i=>i===0?4:2
 const initialSlot=initialGroup>=0 && Number.isInteger(requested) && requested>=1 && requested<=50 ? requested-1 : defaultSlot(Math.max(0,initialGroup))
 let params=[Math.max(0,initialGroup)*50+initialSlot,...defaults()],other=params.slice(),side='A',historyStack=[],otherHistory=[],context,playing,token=0,engine,audio,redraw
+const displayOrder=[0,2,3,4,5,6,1]
+function showFace(el,group,call){
+ el.style.backgroundPosition=(call*100/9)+'% '+(displayOrder.indexOf(group)*100/6)+'%'
+}
+$('volume').addEventListener('input',()=>{$('percent').textContent=$('volume').value+'%'})
 function remember(){historyStack.push(params.slice());if(historyStack.length>50)historyStack.shift()}
 function stop(){
  token++
@@ -75,6 +142,8 @@ function stop(){
 function refresh(){
  stop()
  const id=params[0],group=Math.floor(id/50),which=Math.floor(id/5)
+ showFace($('portrait'),group,which%10)
+ $('animals').querySelectorAll('.face').forEach((el,row)=>showFace(el,displayOrder[row],displayOrder[row]===group?which%10:0))
  groups.forEach((key,i)=>$(key).setAttribute('aria-pressed',i===group))
  $('call').replaceChildren(...names.map((n,i)=>new Option(n,i)).slice(group*10,group*10+10))
  $('call').value=which
@@ -96,9 +165,9 @@ function render(){
  $('duration').textContent=(size/48000).toFixed(3)+' s'
  const g=document.querySelector('canvas').getContext('2d')
  g.clearRect(0,0,1000,320)
- g.fillStyle='#2c5048'
+ g.fillStyle='#31557b'
  for(let x=0;x<1000;x+=100)g.fillRect(x,0,1,320)
- g.fillStyle='#a6efb1'
+ g.fillStyle='#70ebce'
  let peak=0
  for(const y of audio)peak=Math.max(peak,Math.abs(y))
  for(let i=0;i<500;i++){
@@ -109,9 +178,13 @@ function render(){
  return audio
 }
 function select(id){remember();params[0]=id;refresh()}
-groups.forEach((id,i)=>{
+displayOrder.forEach(i=>{
+ const id=groups[i]
  const b=document.createElement('button')
- b.id=id;b.textContent=labels[i]
+ b.id=id;b.textContent=id==='bird'?'鳥鳴':labels[i]
+ const face=document.createElement('i')
+ face.className='face';face.setAttribute('aria-hidden','true')
+ b.prepend(face)
  b.onclick=()=>select(i*50+defaultSlot(i))
  $('animals').append(b)
 })

@@ -9,7 +9,7 @@
       content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。"
     />
     <title>動物之聲 · Voice of All Things</title>
-    <link rel="stylesheet" href="web/landing.css?v=toys9" />
+    <link rel="stylesheet" href="web/landing.css?v=studio10" />
   </head>
   <body id="top">
     <header>
@@ -27,9 +27,8 @@
       </a>
       <nav aria-label="主要連結">
         <a href="#library">試聽音庫</a>
-        <a href="#compare">新舊試聽</a>
-        <a class="primary" href="synth.html?v=toys9&amp;animal=cat&amp;preset=5"
-          >開啟合成器 <span>↗</span></a
+        <a class="primary" href="synth.html?v=studio10&amp;animal=cat&amp;preset=5"
+          ><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 3v10m0 5v3M12 3v3m0 5v10M20 3v8m0 5v5"/><circle cx="4" cy="15.5" r="2.5"/><circle cx="12" cy="8.5" r="2.5"/><circle cx="20" cy="13.5" r="2.5"/></svg> 開啟合成器</a
         >
       </nav>
     </header>
@@ -118,30 +117,6 @@
         <a id="direct" hidden target="_blank" rel="noopener">開啟 WAV ↗</a>
       </div>
     </section>
-    <section id="compare" aria-labelledby="compareTitle">
-      <div>
-        <span class="tag">SOUND LAB　 /　 A &amp; B</span>
-        <h2 id="compareTitle">同一聲，兩種版本</h2>
-        <p>
-          試試貓咪 09 或狗狗 08，聽兩版的起音和收尾。貓咪 05、狗狗 03
-          保留原先的精選音色。
-        </p>
-        <a href="reports/vocal.csv" download>下載 350 組聲學比對 ↓</a><br />
-        <a href="reports/library-v7.csv" download>下載 350 張卡片測試 ↓</a>
-      </div>
-      <div class="bench">
-        <div class="pick">
-          <select id="family" aria-label="比較動物"></select
-          ><select id="patch" aria-label="比較音型"></select>
-        </div>
-        <div class="pick" id="versions"></div>
-        <a id="designPatch" href="synth.html?v=toys9">調整新版聲音 ↗</a>
-        <div class="pick">
-          <span id="abStatus" role="status">點選試聽</span
-          ><button id="nextCall">下一組 →</button>
-        </div>
-      </div>
-    </section>
     <footer>
       <p>
         7 類動物、70 種叫聲，全部由 C++
@@ -160,8 +135,7 @@
         ><a href="#top">回到頂端 ↑</a>
       </div>
     </footer>
-    <script src="pets.js?v=toys9"></script>
-    <script src="web/baseline.js?v=toys9"></script>
-    <script src="web/landing.js?v=toys9"></script>
+    <script src="pets.js?v=studio10"></script>
+    <script src="web/landing.js?v=studio10"></script>
   </body>
 </html>

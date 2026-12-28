@@ -29,8 +29,6 @@ function gain(id) {
 }
 function report(message, id = "") {
   heroStatus.textContent = message;
-  $("#abStatus").textContent = id === "before" || id === "after"
-    ? (id === "before" ? "舊版 · " : "新版 · ") + message : "點選試聽";
   info.textContent = id ? id + " " + message : "";
 }
 function update() {
@@ -99,8 +97,6 @@ function started(clip) {
   if (index !== undefined) {
     const animal = Object.keys(categories)[Math.floor(index / 50)];
     lastPlayed.set(animal, index % 50 + 1);
-    family.value=String(Math.floor(index/50));
-    fillPatches(index%50);
     if (animal === group) updateDesignCall();
     $(".primary").href = synthLink(animal, index % 50 + 1);
   }
@@ -193,8 +189,8 @@ function play(id, button) {
   if (petURL) URL.revokeObjectURL(petURL);
   petURL = null;
   try {
-    const preset = petIndex.get(id) ?? Number(patch.value);
-    petURL = URL.createObjectURL(wav(petSamples(preset, id === "before"), 2));
+    const preset = petIndex.get(id);
+    petURL = URL.createObjectURL(wav(petSamples(preset), 2));
   } catch {
     report("合成失敗，請使用支援 WebAssembly 的瀏覽器", id);
     return;
@@ -282,7 +278,6 @@ const query = $("#query"),
   empty = $("#empty");
 const requested = new URLSearchParams(location.search).get("animal");
 if (Object.keys(categories).includes(requested)) group = requested;
-const compareDefaults = {cat:9,dog:8,bird:6};
 const curated = {
   cat: [5, 10, 15, 18, 24, 29, 32, 40, 45, 49],
   bird: [2, 6, 11, 19, 21, 30, 32, 40, 44, 49],
@@ -295,7 +290,7 @@ const curated = {
 let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
-  return "synth.html?v=toys9&animal=" + animal + "&preset=" + slot;
+  return "synth.html?v=studio10&animal=" + animal + "&preset=" + slot;
 }
 function updateDesignCall() {
   const slot = lastPlayed.get(group);
@@ -332,9 +327,9 @@ function show(next) {
     matches++;
     if (lengthFilter.value && lengthFilter.value !== kind) continue;
     const animal = ["cat","dog","java","capy","parrot","guinea","bird"].indexOf(group);
-    const face = animal === 0 ? 8 + Math.floor(preset / 5) % 8 : animal;
+    const face = Math.floor(preset / 5) % 10;
     const html =
-      '<i aria-hidden="true" class="toy t' + face + '"></i><span class="label">' +
+      '<i aria-hidden="true" class="toy" style="background-position:' + (face * 100 / 9) + '% ' + (animal * 100 / 6) + '%"></i><span class="label">' +
       species +
       '<span class="icon"></span></span>' +
       "<small>" + name + " · " + kind + "</small>" +
@@ -375,8 +370,6 @@ for (const id of Object.keys(categories))
       lengthFilter.value = "";
     }
     show(id);
-    family.value=String(Object.keys(categories).indexOf(id));
-    fillPatches();
   };
 for (const mode of ["picks", "variants"]) {
   $("#" + mode).onclick = () => {
@@ -390,33 +383,3 @@ for (const mode of ["picks", "variants"]) {
 }
 query.oninput = lengthFilter.onchange = () => show(group);
 show(group);
-
-// Both versions render the same preset with identical controls and seed.
-const family = $("#family"), patch = $("#patch");
-const families = Object.values(petGroups);
-families.forEach((label,i)=>family.add(new Option(label,i)));
-family.value=String(Object.keys(categories).indexOf(group));
-function updateDesignPatch(){
-  const id = Number(patch.value);
-  $("#abStatus").textContent = [4,102].includes(id) ? "精選音色，兩版相同" : "點選試聽";
-  $("#designPatch").href = synthLink(Object.keys(categories)[Math.floor(id/50)], id%50+1);
-}
-function fillPatches(selected){
-  const g=Number(family.value);
-  patch.replaceChildren();
-  for(let i=0;i<50;i++){
-    const index=g*50+i;
-    const label=petNames[Math.floor(index/5)] || families[g];
-    patch.add(new Option(String(i+1).padStart(2,"0")+" · "+label,index));
-  }
-  patch.selectedIndex=selected ?? ((compareDefaults[Object.keys(categories)[g]] ?? 1)-1);
-  updateDesignPatch();
-}
-fillPatches();
-family.onchange=()=>{ halt(); fillPatches(); };
-patch.onchange=()=>{halt();updateDesignPatch()};
-$("#nextCall").onclick=()=>{ halt(); patch.selectedIndex=(patch.selectedIndex+1)%50; updateDesignPatch(); };
-for(const [id,label] of [["before","舊版"],["after","新版"]]){
-  levels[id]=1;
-  $("#versions").append(clip(id,'<span class="icon"></span>'+label,"version", "試聽"+label));
-}

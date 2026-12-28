@@ -20,6 +20,7 @@ with sync_playwright() as p:
     t.goto(url)
     hit = t.tap if mobile else t.click
     t.wait_for_function("petIndex.size===350")
+    t.add_script_tag(path="web/baseline.js")  # Historic reference, test only
     curated = os.getenv("CURATED") == "1"
     if curated:
         with open("reports/curation.csv") as source:

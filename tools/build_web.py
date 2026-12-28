@@ -32,6 +32,7 @@ with tempfile.TemporaryDirectory() as tmp:
     names = json.dumps(re.findall(r'\{"([^"]+)"', source), ensure_ascii=False)
     initial = re.search(r"const names=(\[.*?\])",html)[1]
     html = html.replace("PET_NAMES", names)
+    html = html.replace("FACE_SHEET", b64encode(Path("assets/faces.webp").read_bytes()).decode())
     Path("synth.html").write_text(html.replace("WASM_BASE64", encoded), encoding="utf8")
     wav = html[html.index("function wav(") : html.index("$('export').onclick")]
     runtime = (

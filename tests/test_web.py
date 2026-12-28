@@ -28,37 +28,22 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     assert page.locator("main button").get_attribute("data-call")=="cat09"
     page.click("#picks")
     assert len(set(page.locator("main .label").all_text_contents()))==10
-    assert page.input_value('#patch') == '8'
+    assert not page.locator('#compare').count()
+    for animal in ('dog','java','capy','parrot','guinea','bird','cat'):
+        page.click('#'+animal)
+        assert page.evaluate("new Set([...document.querySelectorAll('main .toy')].map(e=>e.style.backgroundPosition)).size===10")
+
     assert page.get_attribute('.primary','href').endswith('&animal=cat&preset=5')
     for key, index in [('cat05',4), ('dog03',102)]:
         page.click('#samples [data-call='+key+']')
         page.wait_for_function('current?.started && current.player.currentTime>0')
-        assert page.input_value('#patch') == str(index)
-        assert page.get_attribute('.primary','href') == page.get_attribute('#designPatch','href')
+        assert page.get_attribute('.primary','href').endswith(f"&animal={key[:-2]}&preset={index%50+1}")
         assert page.evaluate("""async i=>{
           const a=new Uint8Array(await (await fetch(petURL)).arrayBuffer())
           const b=new Uint8Array(await wav(petSamples(i),2).arrayBuffer())
           return a.length===b.length && a.every((v,j)=>v===b[j])
         }""",index)
     page.keyboard.press('Escape')
-    for i in range(7):
-        page.select_option('#family',str(i))
-        assert page.locator('#patch option').count()==50
-        for slot in range(1,51):
-            page.evaluate("""slot=>{
-              patch.selectedIndex=slot-1
-              patch.dispatchEvent(new Event('change'))
-            }""",slot)
-            group=['cat','bird','dog','java','capy','parrot','guinea'][i]
-            assert page.get_attribute('#designPatch','href').endswith(f"&animal={group}&preset={slot}")
-    page.select_option('#patch','349')
-    for version in ['before','after']:
-        page.click('[data-call='+version+']')
-        page.wait_for_function('current?.started && current.player.currentTime>0')
-        assert page.evaluate('current.id')==version
-    page.click('#nextCall')
-    assert page.input_value('#patch')=='300' and page.evaluate('!current')
-    assert page.get_attribute('#designPatch','href').endswith('&animal=guinea&preset=1')
     page.locator('#heroLevel').press('Home')
     page.locator('#samples button').first.click()
     assert page.locator('#heroStatus').inner_text()=='請調高音量'

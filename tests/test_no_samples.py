@@ -9,6 +9,7 @@ import shutil
 with tempfile.TemporaryDirectory() as temp:
     root = Path(temp)
     for source in (
+        "assets/faces.webp",
         "tools/build_web.py",
         "src/browser.cpp",
         "src/procedural.h",
