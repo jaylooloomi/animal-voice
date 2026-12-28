@@ -26,7 +26,7 @@
     <h1 id="name">動物之聲</h1>
     <p>從貓咪的呼嚕到文鳥的雙啾。7 類動物、350 組聲音，全由 C++ 即時合成，不使用錄音取樣。</p>
     <div class="actions">
-      <a class="primary" href="synth.html?v=pure1">開啟合成器 <span>↗</span></a>
+      <a class="primary" href="synth.html?v=pure2">開啟合成器 <span>↗</span></a>
       <a class="secondary" href="#library">探索音庫 <span>↓</span></a>
     </div>
     <small>支援離線調音　·　24 位元 WAV 匯出</small>
@@ -56,6 +56,7 @@
   <div class="bench">
     <div class="pick"><select id="family" aria-label="比較動物"></select><select id="patch" aria-label="比較音型"></select></div>
     <div class="pick" id="versions"></div>
+    <a id="designPatch" href="synth.html?v=pure2">調整新版聲音 ↗</a>
     <div class="pick"><span id="abStatus" role="status">點選試聽</span><button id="nextCall">下一組 →</button></div>
   </div>
 </section>
@@ -75,7 +76,7 @@
   </div>
   <div class="controls">
     <div class="tools">
-      <strong id="category"></strong><a id="designCall" href="synth.html?v=pure1">調整這類聲音 ↗</a>
+      <strong id="category"></strong><a id="designCall" href="synth.html?v=pure2">調整這類聲音 ↗</a>
       <div class="playback">
         <output id="statusText" aria-live="polite"></output>
         <span class="device">裝置音量鍵</span><label class="volume">音量 <input type="range" min="0" max="100" value="55" id="level"></label>
@@ -100,5 +101,5 @@
 </footer>
 <script src="pets.js?v=pure1"></script>
 <script src="web/baseline.js?v=pure1"></script>
-<script src="web/landing.js?v=pure1"></script>
+<script src="web/landing.js?v=pure2"></script>
 </body></html>

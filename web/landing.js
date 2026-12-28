@@ -95,6 +95,13 @@ window.addEventListener("pagehide", () => halt());
 function started(clip) {
   if (clip !== current) return;
   clip.started = true;
+  const index = petIndex.get(clip.id);
+  if (index !== undefined) {
+    const animal = Object.keys(categories)[Math.floor(index / 50)];
+    lastPlayed.set(animal, index % 50 + 1);
+    if (animal === group) updateDesignCall();
+    $(".primary").href = synthLink(animal, index % 50 + 1);
+  }
   clearTimeout(clip.timeout);
   const seconds = clip.player?.duration ?? clip.source?.buffer?.duration;
   // If the device interrupts playback, avoid a permanently active button.
@@ -272,11 +279,22 @@ const query = $("#query"),
   empty = $("#empty");
 const requested = new URLSearchParams(location.search).get("animal");
 if (Object.keys(categories).includes(requested)) group = requested;
+const lastPlayed = new Map();
+function synthLink(animal, slot) {
+  return "synth.html?v=pure2&animal=" + animal + "&preset=" + slot;
+}
+function updateDesignCall() {
+  const slot = lastPlayed.get(group);
+  const link = $("#designCall");
+  link.href = synthLink(group, slot ?? 3);
+  link.textContent = slot ? "調整第 " + String(slot).padStart(2,"0") + " 組 ↗" : "調整這類聲音 ↗";
+}
 function show(next) {
   halt();
   group = next;
   $("#category").textContent = categories[group] + " · 純合成";
-  $("#designCall").href = "synth.html?v=pure1&animal="+group;
+  updateDesignCall();
+  $(".primary").href = $("#designCall").href;
   grid.replaceChildren();
   for (const id of Object.keys(categories))
     $("#" + id).setAttribute("aria-pressed", id === group);
@@ -346,7 +364,11 @@ show(group);
 const family = $("#family"), patch = $("#patch");
 const families = Object.values(petGroups);
 families.forEach((label,i)=>family.add(new Option(label,i)));
-family.value="2";
+family.value=String(requested === group ? Object.keys(categories).indexOf(group) : 2);
+function updateDesignPatch(){
+  const id = Number(patch.value);
+  $("#designPatch").href = synthLink(Object.keys(categories)[Math.floor(id/50)], id%50+1);
+}
 function fillPatches(){
   const g=Number(family.value);
   patch.replaceChildren();
@@ -355,11 +377,12 @@ function fillPatches(){
     const label=petNames[Math.floor(index/5)] || families[g];
     patch.add(new Option(String(i+1).padStart(2,"0")+" · "+label,index));
   }
+  updateDesignPatch();
 }
 fillPatches();
 family.onchange=()=>{ halt(); fillPatches(); };
-patch.onchange=()=>halt();
-$("#nextCall").onclick=()=>{ halt(); patch.selectedIndex=(patch.selectedIndex+1)%50; };
+patch.onchange=()=>{halt();updateDesignPatch()};
+$("#nextCall").onclick=()=>{ halt(); patch.selectedIndex=(patch.selectedIndex+1)%50; updateDesignPatch(); };
 for(const [id,label] of [["before","舊版"],["after","新版"]]){
   levels[id]=1;
   $("#versions").append(clip(id,'<span class="icon"></span>'+label,"version", "試聽"+label));

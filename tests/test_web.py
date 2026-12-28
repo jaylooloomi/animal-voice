@@ -27,6 +27,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     for i in range(7):
         page.select_option('#family',str(i))
         assert page.locator('#patch option').count()==50
+        for slot in range(1,51):
+            page.evaluate("""slot=>{
+              patch.selectedIndex=slot-1
+              patch.dispatchEvent(new Event('change'))
+            }""",slot)
+            group=['cat','bird','dog','java','capy','parrot','guinea'][i]
+            assert page.get_attribute('#designPatch','href').endswith(f"&animal={group}&preset={slot}")
     page.select_option('#patch','349')
     for version in ['before','after']:
         page.click('[data-call='+version+']')
@@ -34,6 +41,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         assert page.evaluate('current.id')==version
     page.click('#nextCall')
     assert page.input_value('#patch')=='300' and page.evaluate('!current')
+    assert page.get_attribute('#designPatch','href').endswith('&animal=guinea&preset=1')
     page.locator('#heroLevel').press('Home')
     page.locator('#samples button').first.click()
     assert page.locator('#heroStatus').inner_text()=='請調高音量'
@@ -66,6 +74,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         assert page.locator('main button').count()==50
         page.locator('main button').first.click()
         page.wait_for_function('current?.player?.currentTime>0 && current.started && current.player.volume>0')
+        assert page.get_attribute('#designCall','href').endswith(f'&animal={group}&preset=1')
         page.keyboard.press('Escape')
         assert page.evaluate('!current && document.body.scrollWidth<=innerWidth')
         page.fill('#query','37')

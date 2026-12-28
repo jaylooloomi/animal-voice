@@ -14,7 +14,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server, sy
         page=browser.new_page(viewport={'width':width,'height':900})
         page.set_default_timeout(5000)
         page.on('pageerror',lambda e: print(e))
-        page.goto(f'http://127.0.0.1:{server.server_port}/synth.html')
+        base=f'http://127.0.0.1:{server.server_port}/synth.html'
+        for slot,expected in [('37','37'),('50','50'),('51','03'),('0','03'),('2.5','03')]:
+            page.goto(f'{base}?animal=parrot&preset={slot}')
+            assert page.inner_text('#code')=='parrot'+expected
+        page.goto(base)
         page.wait_for_function("document.querySelector('#export').disabled===false")
         page.context.set_offline(True)
         assert page.evaluate('document.body.scrollWidth<=innerWidth')

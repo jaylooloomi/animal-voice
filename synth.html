@@ -48,8 +48,11 @@ const labels=['貓咪','通用鳥鳴','狗狗','白文鳥','水豚','鸚鵡','�
 names.push(...["短吠", "雙吠", "低沉吠", "連吠", "低吼", "嗚咽", "長嚎", "尖叫", "輕吠", "吠轉嚎", "單啾", "雙啾", "清脆短鳴", "上揚哨", "下彎哨", "跳音", "低啾", "短轉音", "顫鳴", "快速碎鳴", "輕哨", "雙哨", "細啾", "低咕", "短吠", "低鳴", "鼻音", "長哨", "脈衝低鳴", "粗啞短叫", "虎皮鸚鵡・短啾", "虎皮鸚鵡・碎語", "虎皮鸚鵡・轉音", "虎皮鸚鵡・連啾", "虎皮鸚鵡・沙鳴", "玄鳳鸚鵡・上哨", "玄鳳鸚鵡・長哨", "玄鳳鸚鵡・回旋", "玄鳳鸚鵡・顫哨", "玄鳳鸚鵡・粗叫", "長咻", "短咻", "低咕嚕", "碎咕", "輕哼", "上揚吱聲", "雙吱", "顫叫", "低隆聲", "急促啾聲"])
 const specs=[['音高',.65,1.5,.01,1],['時長',.5,2,.01,1],['音色包絡',.7,1.4,.01,1],['氣息',0,1,.01,.17],['音高微動',0,1,.01,.1],['隨機種子',1,99999,1,42]]
 const defaults=()=>specs.map(s=>s[4])
-const initialGroup=groups.indexOf(new URLSearchParams(location.search).get('animal'))
-let params=[Math.max(0,initialGroup)*50+2,...defaults()],other=params.slice(),side='A',historyStack=[],otherHistory=[],context,playing,token=0,engine,audio,redraw
+const query=new URLSearchParams(location.search)
+const initialGroup=groups.indexOf(query.get('animal'))
+const requested=Number(query.get('preset'))
+const initialSlot=initialGroup>=0 && Number.isInteger(requested) && requested>=1 && requested<=50 ? requested-1 : 2
+let params=[Math.max(0,initialGroup)*50+initialSlot,...defaults()],other=params.slice(),side='A',historyStack=[],otherHistory=[],context,playing,token=0,engine,audio,redraw
 function remember(){historyStack.push(params.slice());if(historyStack.length>50)historyStack.shift()}
 function stop(){
  token++
@@ -190,7 +193,7 @@ $('play').onclick=async()=>{
 function download(blob,ext){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(blob)
- a.download=$('code').textContent+'-'+params[6]+ext
+ a.download=[$('code').textContent,side,...params.slice(1)].join('-')+ext
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 $('save').onclick=()=>download(new Blob([JSON.stringify({format:'AnimalSynth1',params})],{type:'application/json'}),'.json')
