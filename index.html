@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#faf8ef">
 <meta name="description" content="試聽 50 段貓叫與 50 段鳥鳴，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。">
 <title>動物之聲 · Voice of All Things</title>
-<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="landing.css?v=audio2">
 </head>
 <body id="top">
 <header>
@@ -29,11 +29,21 @@
       <a class="primary" href="synth.html">開啟合成器 <span>↗</span></a>
       <a class="secondary" href="#library">探索音庫 <span>↓</span></a>
     </div>
-    <small>瀏覽器即可調音　·　支援離線　·　24 位元 WAV 匯出</small>
+    <small>支援離線調音　·　24 位元 WAV 匯出</small>
+    <details class="help"><summary>聽不到聲音？</summary>
+      <p>請先點「聽貓叫」或「聽鳥鳴」。檢查裝置媒體音量、靜音和藍牙輸出。若在 App 內，請用 Safari 或 Chrome 開啟。</p>
+      <p>也可以用系統播放器試聽 <a href="sounds/cat01.wav" target="_blank" rel="noopener">貓叫 WAV</a> 或 <a href="sounds/bird06.wav" target="_blank" rel="noopener">鳥鳴 WAV</a>。</p>
+    </details>
   </div>
   <div class="feature">
     <img width="1536" height="1024" src="assets/cat-and-bird.webp" alt="黑白貓仰頭，與枝頭橘色小鳥相互鳴叫">
     <div id="samples" aria-label="精選試聽"></div>
+    <div class="quick">
+      <label class="volume">音量 <input type="range" min="0" max="100" value="55" id="heroLevel"><span id="percent">55%</span></label>
+      <span class="device">請用裝置音量鍵</span>
+      <span id="heroStatus" role="status">點選試聽</span>
+      <a id="direct" hidden target="_blank" rel="noopener">開啟 WAV ↗</a>
+    </div>
   </div>
 </section>
 <noscript>請開啟 JavaScript 以使用音庫播放器。</noscript>
@@ -49,8 +59,8 @@
       </div>
       <div class="playback">
         <output id="statusText" aria-live="polite"></output>
-        <label>音量 <input type="range" min="0" max="100" value="12" id="level"></label>
-        <label title="依有效發聲段的平均能量調整播放音量"><input type="checkbox" checked id="match">音量匹配</label>
+        <span class="device">裝置音量鍵</span><label class="volume">音量 <input type="range" min="0" max="100" value="55" id="level"></label>
+        <label class="volume" title="依有效發聲段的平均能量調整播放音量"><input type="checkbox" checked id="match">音量匹配</label>
         <button id="stopBtn">■ 停止 <kbd>Esc</kbd></button>
       </div>
     </div>
@@ -59,6 +69,7 @@
       <select id="length" aria-label="叫聲長度"><option value="">全部時長</option><option value="短叫">短叫 · 小於 0.5 秒</option><option value="中段">中段 · 0.5 至未滿 1 秒</option><option value="長叫">長叫 · 1 秒以上</option></select>
       <span id="count" aria-live="polite"></span>
     </div>
+    <p hidden id="audioError" role="alert">播放失敗。請確認媒體音量，或用 Safari、Chrome 開啟。<a target="_blank" rel="noopener"></a></p>
   </div>
   <main aria-label="聲音列表"></main>
   <div id="empty" hidden><p></p><button class="secondary"></button></div>
@@ -78,5 +89,5 @@
 <script src="catalog.js"></script>
 <script src="levels.js"></script>
 <script src="waveforms.js"></script>
-<script src="landing.js"></script>
+<script src="landing.js?v=audio2"></script>
 </body></html>

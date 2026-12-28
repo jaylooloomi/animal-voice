@@ -1,102 +1,220 @@
 const $ = (selector) => document.querySelector(selector);
 const grid = $("main"),
-  info = $("output"),
+  info = $("#statusText"),
   level = $("#level");
+const heroLevel = $("#heroLevel"),
+  heroStatus = $("#heroStatus");
 let group = "cat",
   current = null,
-  context,
-  serial = 0;
+  context;
+
+// Some mobile browsers expose a read-only volume control.
+const probe = new Audio();
+try {
+  probe.volume = 0.5;
+} catch {}
+const deviceVolume = Math.abs(probe.volume - 0.5) > 0.01;
+if (deviceVolume) {
+  document.body.classList.add("device-volume");
+  $("#match").checked = false;
+}
+
 function gain(id) {
-  return (level.value / 100) * ($("#match").checked ? levels[id] : 1);
+  return Math.min(
+    1,
+    (level.valueAsNumber / 100) * ($("#match").checked ? levels[id] : 1),
+  );
+}
+function report(message, id = "") {
+  heroStatus.textContent = message;
+  info.textContent = id ? id + " " + message : "";
 }
 function update() {
+  $("#percent").textContent = level.value + "%";
   if (!current) return;
-  if (current.node)
+  if (current.node) {
     current.node.gain.setTargetAtTime(
       gain(current.id),
       context.currentTime,
       0.004,
     );
-  else current.player.volume = Math.min(1, gain(current.id));
+  } else if (current.player && !deviceVolume) {
+    current.player.volume = gain(current.id);
+  }
+  if (current.started)
+    report(level.valueAsNumber ? "播放中" : "靜音", current.id);
 }
-level.oninput = $("#match").onchange = update;
-function halt() {
-  ++serial;
-  const previous = current;
+level.oninput = () => {
+  heroLevel.value = level.value;
+  update();
+};
+heroLevel.oninput = () => {
+  level.value = heroLevel.value;
+  update();
+};
+$("#match").onchange = update;
+
+function halt(message = "點選試聽", id = "") {
+  const prev = current;
   current = null;
-  document.querySelectorAll("button.active").forEach((button) => {
-    button.classList.remove("active");
-    button.setAttribute("aria-pressed", "false");
+  document.querySelectorAll("button.active").forEach((el) => {
+    el.classList.remove("active");
+    el.setAttribute("aria-pressed", "false");
   });
-  info.textContent = "";
-  if (!previous) return;
-  if (previous.node) {
+  report(message, id);
+  if (!prev) return;
+  clearTimeout(prev.timeout);
+  prev.abort.abort();
+  if (prev.player) {
+    const player = prev.player;
+    prev.player = null;
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+  }
+  if (prev.source) {
     const t = context.currentTime;
-    previous.node.gain.cancelScheduledValues(t);
-    previous.node.gain.setTargetAtTime(0, t, 0.001);
-    previous.source.stop(t + 0.008);
-  } else previous.player.pause();
+    prev.node.gain.cancelScheduledValues(t);
+    prev.node.gain.setTargetAtTime(0, t, 0.001);
+    prev.source.stop(t + 0.008);
+  }
 }
-$("#stopBtn").onclick = halt;
+$("#stopBtn").onclick = () => halt();
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") halt();
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) halt();
 });
-async function play(id, button) {
+window.addEventListener("pagehide", () => halt());
+
+function started(clip) {
+  if (clip !== current) return;
+  clip.started = true;
+  clearTimeout(clip.timeout);
+  const seconds = clip.player?.duration ?? clip.source?.buffer?.duration;
+  // If the device interrupts playback, avoid a permanently active button.
+  clip.timeout = setTimeout(
+    () => failed(clip),
+    (Number.isFinite(seconds) ? seconds : 5) * 1000 + 4000,
+  );
+  report(level.valueAsNumber ? "播放中" : "靜音", clip.id);
+}
+function finished(clip) {
+  if (clip === current) {
+    clip.source = null;
+    halt("播放完畢", clip.id);
+  }
+}
+function failed(clip) {
+  if (clip !== current) return;
+  halt("無法播放", clip.id);
+  const message = $("#audioError");
+  message.hidden = false;
+  const link = message.querySelector("a");
+  link.href = clip.url;
+  link.textContent = "直接開啟 " + clip.id + ".wav";
+  const heroLink = $("#direct");
+  heroLink.href = clip.url;
+  heroLink.hidden = false;
+}
+// The backup path is independent of the media element's streaming decoder.
+// Stop or a later selection invalidates every pending asynchronous step.
+async function backup(clip) {
+  if (current !== clip || clip.backup || clip.started) {
+    if (clip.started) failed(clip);
+    return;
+  }
+  clip.backup = true;
+  const player = clip.player;
+  clip.player = null;
+  if (player) {
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+  }
+  clearTimeout(clip.timeout);
+  clip.timeout = setTimeout(() => failed(clip), 6000);
+  try {
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    if (!AudioEngine) throw Error("No audio engine");
+    if (!context || context.state === "closed")
+      context = new AudioEngine({ latencyHint: "interactive" });
+    await context.resume();
+    if (current !== clip) return;
+    const response = await fetch(clip.url, { signal: clip.abort.signal });
+    if (!response.ok) throw Error(response.status);
+    const buffer = await context.decodeAudioData(await response.arrayBuffer());
+    if (current !== clip) return;
+    const source = context.createBufferSource(),
+      node = context.createGain();
+    clip.node = node;
+    source.buffer = buffer;
+    source.connect(node).connect(context.destination);
+    node.gain.value = gain(clip.id);
+    source.onended = () => finished(clip);
+    source.start();
+    clip.source = source;
+    started(clip);
+  } catch {
+    failed(clip);
+  }
+}
+function play(id, button) {
   if (button.classList.contains("active")) {
     halt();
     return;
   }
   halt();
-  const ticket = serial;
+  $("#audioError").hidden = true;
+  $("#direct").hidden = true;
+  if (!level.valueAsNumber && !deviceVolume) {
+    report("請調高音量", id);
+    return;
+  }
+  // Start native media synchronously inside the tap. Do not await a fetch
+  // before play(), especially on iPhone and in embedded browsers.
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+  } catch {}
+  const url = "sounds/" + id + ".wav";
+  const clip = { id, url, abort: new AbortController() };
+  current = clip;
   document.querySelectorAll('[data-call="' + id + '"]').forEach((el) => {
     el.classList.add("active");
     el.setAttribute("aria-pressed", "true");
   });
-  info.textContent = id;
-  const done = () => {
-    if (ticket === serial) {
-      current = null;
-      halt();
-    }
-  };
+  report("載入中", id);
   try {
-    const url = "sounds/" + id + ".wav";
-    if (location.protocol === "file:" || !window.AudioContext) {
-      const player = new Audio(url);
-      current = { id, player };
-      update();
-      player.onended = done;
-      await player.play();
-    } else {
-      context ??= new AudioContext({ latencyHint: "interactive" });
-      const earliest = context.currentTime + 0.009;
-      await context.resume();
-      const response = await fetch(url);
-      if (ticket !== serial) return;
-      if (!response.ok) throw Error(response.status);
-      const buffer = await context.decodeAudioData(
-        await response.arrayBuffer(),
-      );
-      if (ticket !== serial) return;
-      const source = context.createBufferSource(),
-        node = context.createGain();
-      source.buffer = buffer;
-      source.connect(node).connect(context.destination);
-      const t = Math.max(earliest, context.currentTime);
-      node.gain.setValueAtTime(0, t);
-      node.gain.linearRampToValueAtTime(gain(id), t + 0.005);
-      source.onended = done;
-      current = { id, source, node };
-      source.start(t);
-    }
-  } catch (error) {
-    if (ticket === serial) {
-      halt();
-      info.textContent = "播放失敗，請檢查 WAV 檔";
-    }
+    const player = (clip.player = new Audio());
+    player.setAttribute("playsinline", "");
+    player.muted = false;
+    if (!deviceVolume) player.volume = gain(id);
+    player.onplaying = () => {
+      if (clip.player === player) started(clip);
+    };
+    player.onpause = () => {
+      if (
+        clip.player === player &&
+        clip === current &&
+        !player.ended &&
+        clip.started
+      )
+        halt("已暫停", id);
+    };
+    player.onended = () => {
+      if (clip.player === player) finished(clip);
+    };
+    player.onerror = () => {
+      if (clip.player === player) backup(clip);
+    };
+    clip.timeout = setTimeout(() => backup(clip), 4000);
+    player.src = url;
+    player.play()?.catch(() => {
+      if (clip.player === player) backup(clip);
+    });
+  } catch {
+    backup(clip);
   }
 }
 function wave(id) {

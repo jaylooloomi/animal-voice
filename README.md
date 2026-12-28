@@ -2,13 +2,17 @@
 
 用 C++17 合成貓叫與鳥鳴。你可以先從 **50 段貓叫、50 段鳥鳴** 裡挑一段試聽，也可以在瀏覽器設計自己的叫聲，對照 A/B 版本，再匯出 48 kHz、24 位元 WAV。
 
+**[線上試聽](https://jaylooloomi.github.io/voice-of-all-things/)**　·　[線上合成器](https://jaylooloomi.github.io/voice-of-all-things/synth.html)　·　[實測報告](https://jaylooloomi.github.io/voice-of-all-things/review.html)
+
 **[下載完整專案 ZIP](https://github.com/jaylooloomi/voice-of-all-things/archive/refs/heads/main.zip)**　·　[下載單檔合成器](https://github.com/jaylooloomi/voice-of-all-things/raw/refs/heads/main/synth.html)　·　[下載使用體驗報告](https://github.com/jaylooloomi/voice-of-all-things/raw/refs/heads/main/review.html)
 
 ![動物之聲首頁，包含貓叫與鳥鳴試聽、合成器入口和音庫波形](assets/landing.jpg)
 
 ## 第一次使用
 
-下載 ZIP 並完整解壓，雙擊 **`index.html`**。直接在 GitHub 點開 HTML 檔會看到原始碼，請先將檔案存到本機。
+開啟線上首頁，先調低裝置音量，再按「聽貓叫」或「聽鳥鳴」。網頁不會自動播放。首頁與音庫共用音量設定，若裝置禁止網頁調音，請用實體音量鍵。若在 App 內聽不到，請在 Safari 或 Chrome 開啟，或展開「聽不到聲音？」直接播放 WAV。
+
+離線使用時，下載 ZIP 並完整解壓，雙擊 **`index.html`**。直接在 GitHub 點開 HTML 檔會看到原始碼，請先將檔案存到本機。
 
 | 想做什麼 | 開啟哪個檔案 | 可以試試 |
 |---|---|---|

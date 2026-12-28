@@ -636,3 +636,76 @@ footer div {
     font-size: 11px;
   }
 }
+.quick {
+  margin: 0 4%;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 11px 1% 14px;
+  border-top: 1px solid #ffffff40;
+  color: #fff;
+  font-size: 14px;
+}
+.quick input[type="range"] {
+  accent-color: #faca61;
+  width: clamp(85px, 12vw, 155px);
+}
+#percent {
+  font: 14px monospace;
+  min-width: 4ch;
+}
+#heroStatus {
+  color: #d7efda;
+}
+.help {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.help summary {
+  cursor: pointer;
+  width: max-content;
+}
+.help p,
+#audioError {
+  font-size: 14px;
+  margin: 6px 0;
+}
+.help a,
+#audioError a,
+#direct {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#direct {
+  cursor: pointer;
+}
+#statusText {
+  font: 600 13px system-ui;
+  letter-spacing: 0;
+}
+#samples .sample.active .wave {
+  color: #faca61;
+}
+.device,
+.device-volume .volume {
+  display: none;
+}
+.device-volume .device {
+  display: inline;
+}
+@media (max-width: 370px) {
+  .quick {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .quick label {
+    gap: 3px;
+    font-size: 12px;
+  }
+  #statusText {
+    font-size: 11px;
+  }
+}

@@ -22,8 +22,14 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         page.set_viewport_size(dict(width=width,height=880))
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert page.locator("main svg.wave").count()==50
+    page.locator('#heroLevel').press('Home')
+    page.locator('#samples button').first.click()
+    assert page.locator('#heroStatus').inner_text()=='請調高音量'
+    assert page.evaluate('!current && level.valueAsNumber===0')
+    page.locator('#level').press('End')
+    assert page.locator('#heroLevel').input_value()=='100'
     page.locator("#samples button").last.click()
-    page.wait_for_function("current?.id==='bird06'")
+    page.wait_for_function("current?.id==='bird06' && current.started && current.player.currentTime>0")
     page.locator("#samples button").last.click()
     assert page.evaluate("!current")
     page.click('a[href="#library"] >> nth=0')
@@ -43,7 +49,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         page.click('#'+group)
         assert page.locator('main button').count()==50
         page.locator('main button').first.click()
-        page.wait_for_function('current?.source?.buffer?.duration>0')
+        page.wait_for_function('current?.player?.currentTime>0 && current.started && current.player.volume>0')
         page.keyboard.press('Escape')
         assert page.evaluate('!current && document.body.scrollWidth<=innerWidth')
         page.fill('#query','37')
@@ -51,14 +57,16 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         page.fill('#query','')
     # Hold one pending response while switching and another during stop.
     page.evaluate('''()=>{
+      // Force native playback to fail, then exercise the Web Audio path.
+      HTMLMediaElement.prototype.play=()=>Promise.reject(new Error('unsupported'))
       const original=window.fetch
       window.fetch=(url)=>url.endsWith('01.wav')
         ? new Promise(resolve=>{window.unblock=()=>resolve(original(url))})
         : original(url)
-      window.started=[]
+      window.startedIds=[]
       const start=AudioBufferSourceNode.prototype.start
       AudioBufferSourceNode.prototype.start=function(...args){
-        window.started.push(current.id)
+        window.startedIds.push(current.id)
         return start.apply(this,args)
       }
     }''')
@@ -66,14 +74,20 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     buttons.first.click()
     page.wait_for_function('!!window.unblock')
     buttons.nth(1).click()
-    page.wait_for_function('current?.id==="bird02"')
+    page.wait_for_function('current?.id==="bird02" && current?.source?.buffer?.duration>0')
     page.evaluate('()=>{unblock();window.unblock=null}')
     buttons.first.click()
     page.wait_for_function('!!window.unblock')
     page.click('#stopBtn')
     page.evaluate('()=>unblock()')
     page.wait_for_timeout(350)
-    assert page.evaluate('!current && started.join()==="bird02"')
+    assert page.evaluate('!current && startedIds.join()==="bird02"')
+    # When both paths fail the visitor can still open a specific WAV.
+    page.evaluate("window.fetch=async()=>new Response(null,{status:404})")
+    buttons.nth(1).click()
+    page.wait_for_selector('#direct:visible')
+    assert page.get_attribute('#direct','href')=='sounds/bird02.wav'
+    assert page.evaluate('!current && !document.querySelector("button.active")')
     assert not errors, errors
     browser.close()
     server.shutdown()
