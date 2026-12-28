@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#faf8ef">
 <meta name="description" content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。">
 <title>動物之聲 · Voice of All Things</title>
-<link rel="stylesheet" href="web/landing.css?v=vocal7">
+<link rel="stylesheet" href="web/landing.css?v=curated8">
 </head>
 <body id="top">
 <header>
@@ -24,9 +24,9 @@
   <div class="intro">
     <span class="tag">ANIMAL SOUND STUDIO</span>
     <h1 id="name">動物之聲</h1>
-    <p>從貓咪的呼嚕到文鳥的雙啾。7 類動物、350 組聲音，全由 C++ 即時合成，不使用錄音取樣。</p>
+    <p>從貓咪的呼嚕到文鳥的雙啾。7 類動物、70 種叫聲，全由 C++ 即時合成，不使用錄音取樣。</p>
     <div class="actions">
-      <a class="primary" href="synth.html?v=vocal7&amp;animal=cat&amp;preset=5">開啟合成器 <span>↗</span></a>
+      <a class="primary" href="synth.html?v=curated8&amp;animal=cat&amp;preset=5">開啟合成器 <span>↗</span></a>
       <a class="secondary" href="#library">探索音庫 <span>↓</span></a>
     </div>
     <small>支援離線調音　·　24 位元 WAV 匯出</small>
@@ -47,37 +47,28 @@
   </div>
 </section>
 <noscript>請開啟 JavaScript 以使用音庫播放器。</noscript>
-<section id="compare" aria-labelledby="compareTitle">
-  <div><span class="tag">SOUND LAB　 /　 A &amp; B</span>
-    <h2 id="compareTitle">同一聲，兩種版本</h2>
-    <p>試試貓咪 09 或狗狗 08，聽兩版的起音和收尾。貓咪 05、狗狗 03 保留原先的精選音色。</p>
-    <a href="reports/vocal.csv" download>下載 350 組聲學比對 ↓</a><br>
-    <a href="reports/library-v7.csv" download>下載 350 張卡片測試 ↓</a>
-  </div>
-  <div class="bench">
-    <div class="pick"><select id="family" aria-label="比較動物"></select><select id="patch" aria-label="比較音型"></select></div>
-    <div class="pick" id="versions"></div>
-    <a id="designPatch" href="synth.html?v=vocal7">調整新版聲音 ↗</a>
-    <div class="pick"><span id="abStatus" role="status">點選試聽</span><button id="nextCall">下一組 →</button></div>
-  </div>
-</section>
 <section id="library" aria-labelledby="library-title">
   <div class="heading">
-    <div><span class="tag">SOUND LIBRARY　/　V7</span><h2 id="library-title">試聽音庫</h2></div>
+    <div><span class="tag">SOUND LIBRARY</span><h2 id="library-title">試聽音庫</h2></div>
     <p>先調低裝置音量，每次播放一段。動物若有不安，請立即停止。</p>
   </div>
+  <div class="views" role="group" aria-label="音庫顯示">
+    <button id="picks" aria-pressed="true">精選叫聲</button>
+    <button id="variants" aria-pressed="false">全部版本</button>
+    <span>每種叫聲精選一段，切換至全部版本可聽其餘四段。</span>
+  </div>
   <div class="groups" role="group" aria-label="選擇動物">
-    <button id="cat">貓咪 <span>50</span></button>
-    <button id="dog">狗狗 <span>50</span></button>
-    <button id="java">白文鳥 <span>50</span></button>
-    <button id="capy">水豚 <span>50</span></button>
-    <button id="parrot">鸚鵡 <span>50</span></button>
-    <button id="guinea">天竺鼠 <span>50</span></button>
-    <button id="bird">鳥鳴 <span>50</span></button>
+    <button id="cat">貓咪 <span>10</span></button>
+    <button id="dog">狗狗 <span>10</span></button>
+    <button id="java">白文鳥 <span>10</span></button>
+    <button id="capy">水豚 <span>10</span></button>
+    <button id="parrot">鸚鵡 <span>10</span></button>
+    <button id="guinea">天竺鼠 <span>10</span></button>
+    <button id="bird">鳥鳴 <span>10</span></button>
   </div>
   <div class="controls">
     <div class="tools">
-      <strong id="category"></strong><a id="designCall" href="synth.html?v=vocal7">調整這類聲音 ↗</a>
+      <strong id="category"></strong><a id="designCall" href="synth.html?v=curated8">調整這類聲音 ↗</a>
       <div class="playback">
         <output id="statusText" aria-live="polite"></output>
         <span class="device">裝置音量鍵</span><label class="volume">音量 <input type="range" min="0" max="100" value="55" id="level"></label>
@@ -94,13 +85,27 @@
   </div>
   <main aria-label="聲音列表"></main>
   <div id="empty" hidden><p></p><button class="secondary"></button></div>
-  <p class="hint">波形顯示各段的相對振幅。每張卡片標示音型、時長和變體，點同一張卡片可停止播放。</p>
+  <p class="hint">波形顯示各段的相對振幅。輸入原編號可搜尋全部版本，點同一張卡片可停止播放。</p>
+</section>
+<section id="compare" aria-labelledby="compareTitle">
+  <div><span class="tag">SOUND LAB　 /　 A &amp; B</span>
+    <h2 id="compareTitle">同一聲，兩種版本</h2>
+    <p>試試貓咪 09 或狗狗 08，聽兩版的起音和收尾。貓咪 05、狗狗 03 保留原先的精選音色。</p>
+    <a href="reports/vocal.csv" download>下載 350 組聲學比對 ↓</a><br>
+    <a href="reports/library-v7.csv" download>下載 350 張卡片測試 ↓</a>
+  </div>
+  <div class="bench">
+    <div class="pick"><select id="family" aria-label="比較動物"></select><select id="patch" aria-label="比較音型"></select></div>
+    <div class="pick" id="versions"></div>
+    <a id="designPatch" href="synth.html?v=curated8">調整新版聲音 ↗</a>
+    <div class="pick"><span id="abStatus" role="status">點選試聽</span><button id="nextCall">下一組 →</button></div>
+  </div>
 </section>
 <footer>
   <p>首頁與合成器使用同一套 C++ 聲源與共鳴模型。動物語意與溝通效果尚未驗證，請勿引誘野鳥。</p>
   <div><a href="https://github.com/jaylooloomi/voice-of-all-things#readme">專案說明 ↗</a><a href="https://github.com/jaylooloomi/voice-of-all-things/archive/refs/heads/main.zip">下載專案 ZIP ↓</a><a href="#top">回到頂端 ↑</a></div>
 </footer>
-<script src="pets.js?v=vocal7"></script>
-<script src="web/baseline.js?v=vocal7"></script>
-<script src="web/landing.js?v=vocal7"></script>
+<script src="pets.js?v=curated8"></script>
+<script src="web/baseline.js?v=curated8"></script>
+<script src="web/landing.js?v=curated8"></script>
 </body></html>

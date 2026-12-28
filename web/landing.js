@@ -283,15 +283,24 @@ const query = $("#query"),
 const requested = new URLSearchParams(location.search).get("animal");
 if (Object.keys(categories).includes(requested)) group = requested;
 const compareDefaults = {cat:9,dog:8,bird:6};
-const featured = {cat:5,dog:3,bird:6};
+const curated = {
+  cat: [5, 10, 15, 18, 24, 29, 32, 40, 45, 49],
+  bird: [2, 6, 11, 19, 21, 30, 32, 40, 44, 49],
+  dog: [3, 9, 13, 16, 22, 26, 31, 36, 41, 49],
+  java: [5, 9, 12, 20, 22, 27, 34, 38, 45, 46],
+  capy: [1, 7, 13, 17, 25, 27, 34, 36, 43, 48],
+  parrot: [4, 7, 11, 16, 23, 30, 31, 36, 42, 49],
+  guinea: [1, 9, 15, 16, 22, 30, 31, 36, 45, 49],
+};
+let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
-  return "synth.html?v=vocal7&animal=" + animal + "&preset=" + slot;
+  return "synth.html?v=curated8&animal=" + animal + "&preset=" + slot;
 }
 function updateDesignCall() {
   const slot = lastPlayed.get(group);
   const link = $("#designCall");
-  link.href = synthLink(group, slot ?? featured[group] ?? 3);
+  link.href = synthLink(group, slot ?? curated[group][0]);
   link.textContent = slot ? "調整第 " + String(slot).padStart(2,"0") + " 組 ↗" : "調整這類聲音 ↗";
 }
 function show(next) {
@@ -304,12 +313,16 @@ function show(next) {
   for (const id of Object.keys(categories))
     $("#" + id).setAttribute("aria-pressed", id === group);
   const key = query.value.trim().toLowerCase().replace(/\s/g, "");
+  const numbered = /[0-9]/.test(key);
+  const expanded = allVariants || numbered;
+  for (const badge of document.querySelectorAll(".groups span"))
+    badge.textContent = allVariants ? 50 : 10;
   let matches = 0;
   for (const [id, ms] of calls) {
     const kind = ms < 500 ? "短叫" : ms < 1000 ? "中段" : "長叫";
     if (!id.startsWith(group)) continue;
     const preset = petIndex.get(id);
-    const modelLabel = [4,102].includes(preset) ? "原版精選" : "新聲 · V7";
+    if (!expanded && !curated[group].includes(Number(id.slice(-2)))) continue;
     const species = petNames[Math.floor(preset/5)];
     const name = (group === "cat" ? "貓叫 " : categories[group]+" ") + id.slice(-2);
     if (
@@ -320,27 +333,25 @@ function show(next) {
     if (lengthFilter.value && lengthFilter.value !== kind) continue;
     const html =
       '<span class="label">' +
-      name +
-      " · " +
-      kind +
+      species +
       '<span class="icon"></span></span>' +
-      (species ? "<small>" + species + "</small>" : "") +
+      "<small>" + name + " · " + kind + "</small>" +
       wave(id) +
       '<span class="meta"><span>' +
       ms +
       " ms</span><span>" +
-      modelLabel +
+      (expanded ? "版本 " + (preset % 5 + 1) : id) +
       "</span></span>";
     grid.append(
       clip(
         id,
         html,
         "call",
-        name + " " + kind + " " + species + "，" + ms + " 毫秒，" + modelLabel,
+        name + " " + kind + " " + species + "，" + ms + " 毫秒",
       ),
     );
   }
-  $("#count").textContent = grid.children.length + " 段";
+  $("#count").textContent = grid.children.length + (expanded ? " 段" : " 種");
   empty.hidden = grid.children.length > 0;
   if (empty.hidden) return;
   const reset = empty.querySelector("button");
@@ -365,6 +376,16 @@ for (const id of Object.keys(categories))
     family.value=String(Object.keys(categories).indexOf(id));
     fillPatches();
   };
+for (const mode of ["picks", "variants"]) {
+  $("#" + mode).onclick = () => {
+    allVariants = mode === "variants";
+    $("#picks").setAttribute("aria-pressed", !allVariants);
+    $("#variants").setAttribute("aria-pressed", allVariants);
+    query.value = "";
+    lengthFilter.value = "";
+    show(group);
+  };
+}
 query.oninput = lengthFilter.onchange = () => show(group);
 show(group);
 

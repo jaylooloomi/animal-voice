@@ -20,6 +20,12 @@ with sync_playwright() as p:
     t.goto(url)
     hit = t.tap if mobile else t.click
     t.wait_for_function("petIndex.size===350")
+    curated = os.getenv("CURATED") == "1"
+    if curated:
+        with open("reports/curation.csv") as source:
+            rows = list(csv.DictReader(source))
+    else:
+        hit("#variants")
     with open(out, "w") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["card", "slot", "frames", "peak", "prior_equal", "wav_sha256"])
@@ -35,12 +41,19 @@ with sync_playwright() as p:
                 continue
 
             hit("#" + group)
-            assert t.locator("main button").count() == 50
-            for j in range(50):
+            slots = range(50)
+            if curated:
+                slots = [
+                    int(row["representative"][-2:]) - 1
+                    for row in rows[family * 50 : family * 50 + 50 : 5]
+                ]
+                assert len(set(t.locator("main .label").all_text_contents())) == 10
+            assert t.locator("main button").count() == len(slots)
+            for j in slots:
                 key = group + str(j + 1).zfill(2)
                 i = family * 50 + j
                 selector = 'main [data-call="' + key + '"]'
-                if j == 0:
+                if j == slots[0]:
                     hit(selector)
                 else:
                     t.locator(selector).evaluate("el=>el.click()")

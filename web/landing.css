@@ -760,3 +760,30 @@ footer div {
   #samples .sample {font-size:13px;gap:3px}
   #samples .icon {width:22px;height:22px;flex:none}
 }
+.views {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+.views button {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+.views button[aria-pressed=true] {
+  background: var(--ink);
+  color: white;
+}
+.views span {
+  color: var(--muted);
+  font-size: 14px;
+  margin-left: 12px;
+}
+.call small {align-self: flex-start}
+.call .label {text-align: left; gap: 4px}
+.call .icon {flex-shrink: 0}
+@media(max-width: 720px) {
+  .views span {width: 100%; margin: 6px 0 0; font-size: 13px}
+}

@@ -23,7 +23,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     for width in (320, 390, 768, 1360):
         page.set_viewport_size(dict(width=width,height=880))
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    assert page.locator("main svg.wave").count()==50
+    assert page.locator("main svg.wave").count()==10
+    page.fill("#query","cat09")
+    assert page.locator("main button").get_attribute("data-call")=="cat09"
+    page.click("#picks")
+    assert len(set(page.locator("main .label").all_text_contents()))==10
     assert page.input_value('#patch') == '8'
     assert page.get_attribute('.primary','href').endswith('&animal=cat&preset=5')
     for key, index in [('cat05',4), ('dog03',102)]:
@@ -66,6 +70,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     page.locator("#samples button").last.click()
     assert page.evaluate("!current")
     page.click('a[href="#library"] >> nth=0')
+    page.click('#variants')
     page.fill('#query','37')
     page.select_option('#length','短叫')
     assert page.locator('#empty').is_visible()
