@@ -1,6 +1,6 @@
 # 動物之聲 · Voice of All Things
 
-[開啟首頁](https://jaylooloomi.github.io/voice-of-all-things/?v=bank5) · [調音與 WAV 匯出](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=bank5) · [350 組播放紀錄](reports/pure-playback.csv)
+[開啟首頁](https://jaylooloomi.github.io/voice-of-all-things/?v=solo6) · [調音與 WAV 匯出](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6) · [350 組播放紀錄](reports/pure-playback.csv)
 
 **7 類動物、70 種音型、350 組純合成預設。** 首頁、離線網頁合成器與預設 C++ 建置不讀取動物錄音、錄音切片或錄音重建模型。每個音型有 5 個變體。先調低裝置音量，讓動物能自由離開。尚未驗證動物語意或溝通效果。
 
@@ -8,17 +8,17 @@
 
 | 直接調音 | 編號 | 音型舉例 |
 |---|---|---|
-| [貓咪](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=bank5&animal=cat) | feline01–50 | 上揚喵聲、尾音鼻腔共鳴、呼嚕 |
-| [白文鳥](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=bank5&animal=java) | java01–50 | 雙啾、跳音、快速碎鳴 |
-| [鸚鵡](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=bank5&animal=parrot) | parrot01–50 | 01–25 虎皮鸚鵡、26–50 玄鳳鸚鵡 |
-| [通用鳥鳴](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=bank5&animal=bird) | avian01–50 | 滑音、哨音、轉音，不指定鳥種 |
-| [狗狗](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=bank5&animal=dog) | dog01–50 | 短吠、低吼、長嚎 |
-| [水豚](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=bank5&animal=capy) | capy01–50 | 輕哨、低咕、短吠 |
-| [天竺鼠](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=bank5&animal=guinea) | guinea01–50 | 長咻、碎咕、顫叫 |
+| [貓咪](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=cat) | feline01–50 | 上揚喵聲、尾音鼻腔共鳴、呼嚕 |
+| [白文鳥](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=java) | java01–50 | 雙啾、跳音、快速碎鳴 |
+| [鸚鵡](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=parrot) | parrot01–50 | 01–25 虎皮鸚鵡、26–50 玄鳳鸚鵡 |
+| [通用鳥鳴](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=bird) | avian01–50 | 滑音、哨音、轉音，不指定鳥種 |
+| [狗狗](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=dog) | dog01–50 | 短吠、低吼、長嚎 |
+| [水豚](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=capy) | capy01–50 | 輕哨、低咕、短吠 |
+| [天竺鼠](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=guinea) | guinea01–50 | 長咻、碎咕、顫叫 |
 
 ## 從試聽接著調音
 
-音庫播放後，按「調整第 37 組」等連結，就能在合成器打開相同動物和編號。比較區可按「調整新版聲音」。例如[直接開啟白文鳥第 37 組](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=bank5&animal=java&preset=37)。連結可指定 1 到 50，未指定或超出範圍時開啟第 03 組。WAV 與 JSON 檔名含 A/B 版本及調音參數。
+音庫播放後，按「調整第 37 組」等連結，就能在合成器打開相同動物和編號。比較區可按「調整新版聲音」。例如[直接開啟白文鳥第 37 組](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=solo6&animal=java&preset=37)。連結可指定 1 到 50，未指定或超出範圍時開啟第 03 組。WAV 與 JSON 檔名含 A/B 版本及調音參數。
 
 ## 合成原理
 
@@ -32,7 +32,7 @@ C++ 以振盪器產生基音和泛音，動態調整共鳴、氣流雜訊、起�
 
 ## 前版貓狗發聲模型修訂
 
-[貓咪 A/B](https://jaylooloomi.github.io/voice-of-all-things/?v=bank5&animal=cat#compare) · [狗狗 A/B](https://jaylooloomi.github.io/voice-of-all-things/?v=bank5&animal=dog#compare) · [350 組實錄對照](reports/dynamics.csv) · [方法與限制](docs/DYNAMICS.md)
+[貓咪 A/B](https://jaylooloomi.github.io/voice-of-all-things/?v=solo6&animal=cat#compare) · [狗狗 A/B](https://jaylooloomi.github.io/voice-of-all-things/?v=solo6&animal=dog#compare) · [350 組實錄對照](reports/dynamics.csv) · [方法與限制](docs/DYNAMICS.md)
 
 貓狗停用上一輪逐組調音表。貓聲增加音高平滑與母音漸強，犬聲分開處理吠聲、低吼和長嚎。其他五類保留原聲。建議比較貓 26–30 的顫音與狗 21–25 的低吼。聲學指標無法代替人耳盲測。
 

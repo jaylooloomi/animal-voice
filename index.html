@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#faf8ef">
 <meta name="description" content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。">
 <title>動物之聲 · Voice of All Things</title>
-<link rel="stylesheet" href="web/landing.css?v=bank5">
+<link rel="stylesheet" href="web/landing.css?v=solo6">
 </head>
 <body id="top">
 <header>
@@ -26,12 +26,12 @@
     <h1 id="name">動物之聲</h1>
     <p>從貓咪的呼嚕到文鳥的雙啾。7 類動物、350 組聲音，全由 C++ 即時合成，不使用錄音取樣。</p>
     <div class="actions">
-      <a class="primary" href="synth.html?v=bank5">開啟合成器 <span>↗</span></a>
+      <a class="primary" href="synth.html?v=solo6&amp;animal=cat&amp;preset=5">開啟合成器 <span>↗</span></a>
       <a class="secondary" href="#library">探索音庫 <span>↓</span></a>
     </div>
     <small>支援離線調音　·　24 位元 WAV 匯出</small>
     <details class="help"><summary>聽不到聲音？</summary>
-      <p>請先點「聽貓叫」或「聽鳥鳴」。檢查裝置媒體音量、靜音和藍牙輸出。若在 App 內，請用 Safari 或 Chrome 開啟。</p>
+      <p>請先點「貓咪 05」、「狗狗 03」或「鳥鳴 06」。檢查裝置媒體音量、靜音和藍牙輸出。若在 App 內，請用 Safari 或 Chrome 開啟。</p>
       <p>若播放失敗，可點「開啟 WAV」聆聽瀏覽器剛剛合成的音檔。</p>
     </details>
   </div>
@@ -57,7 +57,7 @@
   <div class="bench">
     <div class="pick"><select id="family" aria-label="比較動物"></select><select id="patch" aria-label="比較音型"></select></div>
     <div class="pick" id="versions"></div>
-    <a id="designPatch" href="synth.html?v=bank5">調整新版聲音 ↗</a>
+    <a id="designPatch" href="synth.html?v=solo6">調整新版聲音 ↗</a>
     <div class="pick"><span id="abStatus" role="status">點選試聽</span><button id="nextCall">下一組 →</button></div>
   </div>
 </section>
@@ -77,7 +77,7 @@
   </div>
   <div class="controls">
     <div class="tools">
-      <strong id="category"></strong><a id="designCall" href="synth.html?v=bank5">調整這類聲音 ↗</a>
+      <strong id="category"></strong><a id="designCall" href="synth.html?v=solo6">調整這類聲音 ↗</a>
       <div class="playback">
         <output id="statusText" aria-live="polite"></output>
         <span class="device">裝置音量鍵</span><label class="volume">音量 <input type="range" min="0" max="100" value="55" id="level"></label>
@@ -100,7 +100,7 @@
   <p>首頁與合成器使用相同的振盪器和合成音粒。動物語意與溝通效果尚未驗證，請勿引誘野鳥。</p>
   <div><a href="https://github.com/jaylooloomi/voice-of-all-things#readme">專案說明 ↗</a><a href="https://github.com/jaylooloomi/voice-of-all-things/archive/refs/heads/main.zip">下載專案 ZIP ↓</a><a href="#top">回到頂端 ↑</a></div>
 </footer>
-<script src="pets.js?v=bank5"></script>
-<script src="web/baseline.js?v=bank5"></script>
-<script src="web/landing.js?v=bank5"></script>
+<script src="pets.js?v=solo6"></script>
+<script src="web/baseline.js?v=solo6"></script>
+<script src="web/landing.js?v=solo6"></script>
 </body></html>

@@ -51,7 +51,8 @@ const defaults=()=>specs.map(s=>s[4])
 const query=new URLSearchParams(location.search)
 const initialGroup=groups.indexOf(query.get('animal'))
 const requested=Number(query.get('preset'))
-const initialSlot=initialGroup>=0 && Number.isInteger(requested) && requested>=1 && requested<=50 ? requested-1 : 2
+const defaultSlot=i=>i===0?4:2
+const initialSlot=initialGroup>=0 && Number.isInteger(requested) && requested>=1 && requested<=50 ? requested-1 : defaultSlot(Math.max(0,initialGroup))
 let params=[Math.max(0,initialGroup)*50+initialSlot,...defaults()],other=params.slice(),side='A',historyStack=[],otherHistory=[],context,playing,token=0,engine,audio,redraw
 function remember(){historyStack.push(params.slice());if(historyStack.length>50)historyStack.shift()}
 function stop(){
@@ -111,7 +112,7 @@ function select(id){remember();params[0]=id;refresh()}
 groups.forEach((id,i)=>{
  const b=document.createElement('button')
  b.id=id;b.textContent=labels[i]
- b.onclick=()=>select(i*50+params[0]%50)
+ b.onclick=()=>select(i*50+defaultSlot(i))
  $('animals').append(b)
 })
 $('call').onchange=e=>select(5*Number(e.target.value)+params[0]%5)

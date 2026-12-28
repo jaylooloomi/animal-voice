@@ -99,6 +99,8 @@ function started(clip) {
   if (index !== undefined) {
     const animal = Object.keys(categories)[Math.floor(index / 50)];
     lastPlayed.set(animal, index % 50 + 1);
+    family.value=String(Math.floor(index/50));
+    fillPatches(index%50);
     if (animal === group) updateDesignCall();
     $(".primary").href = synthLink(animal, index % 50 + 1);
   }
@@ -262,8 +264,9 @@ function clip(id, html, style, label) {
   return button;
 }
 for (const [id, title] of [
-  ["cat01", "聽貓叫"],
-  ["bird06", "聽鳥鳴"],
+  ["cat05", "貓咪 05"],
+  ["dog03", "狗狗 03"],
+  ["bird06", "鳥鳴 06"],
 ]) {
   $("#samples").append(
     clip(
@@ -279,14 +282,15 @@ const query = $("#query"),
   empty = $("#empty");
 const requested = new URLSearchParams(location.search).get("animal");
 if (Object.keys(categories).includes(requested)) group = requested;
+const featured = {cat:5,dog:3,bird:6};
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
-  return "synth.html?v=bank5&animal=" + animal + "&preset=" + slot;
+  return "synth.html?v=solo6&animal=" + animal + "&preset=" + slot;
 }
 function updateDesignCall() {
   const slot = lastPlayed.get(group);
   const link = $("#designCall");
-  link.href = synthLink(group, slot ?? 3);
+  link.href = synthLink(group, slot ?? featured[group] ?? 3);
   link.textContent = slot ? "調整第 " + String(slot).padStart(2,"0") + " 組 ↗" : "調整這類聲音 ↗";
 }
 function show(next) {
@@ -323,7 +327,7 @@ function show(next) {
       '<span class="meta"><span>' +
       ms +
       " ms</span><span>" +
-      ("變體 " + (preset%5+1)) +
+      ([4,102].includes(preset) ? "新版精選" : "變體 " + (preset%5+1)) +
       "</span></span>";
     grid.append(
       clip(
@@ -356,6 +360,8 @@ for (const id of Object.keys(categories))
       lengthFilter.value = "";
     }
     show(id);
+    family.value=String(Object.keys(categories).indexOf(id));
+    fillPatches();
   };
 query.oninput = lengthFilter.onchange = () => show(group);
 show(group);
@@ -364,12 +370,12 @@ show(group);
 const family = $("#family"), patch = $("#patch");
 const families = Object.values(petGroups);
 families.forEach((label,i)=>family.add(new Option(label,i)));
-family.value=String(requested === group ? Object.keys(categories).indexOf(group) : 2);
+family.value=String(Object.keys(categories).indexOf(group));
 function updateDesignPatch(){
   const id = Number(patch.value);
   $("#designPatch").href = synthLink(Object.keys(categories)[Math.floor(id/50)], id%50+1);
 }
-function fillPatches(){
+function fillPatches(selected){
   const g=Number(family.value);
   patch.replaceChildren();
   for(let i=0;i<50;i++){
@@ -377,6 +383,7 @@ function fillPatches(){
     const label=petNames[Math.floor(index/5)] || families[g];
     patch.add(new Option(String(i+1).padStart(2,"0")+" · "+label,index));
   }
+  patch.selectedIndex=selected ?? ((featured[Object.keys(categories)[g]] ?? 1)-1);
   updateDesignPatch();
 }
 fillPatches();

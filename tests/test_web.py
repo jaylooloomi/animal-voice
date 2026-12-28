@@ -24,6 +24,19 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         page.set_viewport_size(dict(width=width,height=880))
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert page.locator("main svg.wave").count()==50
+    assert page.input_value('#patch') == '4'
+    assert page.get_attribute('.primary','href').endswith('&animal=cat&preset=5')
+    for key, index in [('cat05',4), ('dog03',102)]:
+        page.click('#samples [data-call='+key+']')
+        page.wait_for_function('current?.started && current.player.currentTime>0')
+        assert page.input_value('#patch') == str(index)
+        assert page.get_attribute('.primary','href') == page.get_attribute('#designPatch','href')
+        assert page.evaluate("""async i=>{
+          const a=new Uint8Array(await (await fetch(petURL)).arrayBuffer())
+          const b=new Uint8Array(await wav(petSamples(i),2).arrayBuffer())
+          return a.length===b.length && a.every((v,j)=>v===b[j])
+        }""",index)
+    page.keyboard.press('Escape')
     for i in range(7):
         page.select_option('#family',str(i))
         assert page.locator('#patch option').count()==50

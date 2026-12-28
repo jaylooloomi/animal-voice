@@ -20,6 +20,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server, sy
             assert page.inner_text('#code')=='parrot'+expected
         page.goto(base)
         page.wait_for_function("document.querySelector('#export').disabled===false")
+        assert page.inner_text('#code')=='feline05'
+        page.click('#dog')
+        assert page.inner_text('#code')=='dog03'
+        page.click('#cat')
+        assert page.inner_text('#code')=='feline05'
         page.context.set_offline(True)
         assert page.evaluate('document.body.scrollWidth<=innerWidth')
         page.click('#bird')
