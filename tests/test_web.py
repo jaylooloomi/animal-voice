@@ -61,6 +61,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     page.set_viewport_size(dict(width=375,height=800))
     for group in ('cat','dog','java','capy','parrot','guinea','bird'):
         page.click('#'+group)
+        if group in ('dog','capy','guinea'):
+            assert page.locator('main button').count()==6
+            assert page.locator('#credits li').count()==6
+            page.locator('main button').first.click()
+            page.wait_for_function("current?.player?.currentTime>0 && current.url.endsWith('.mp3')")
+            page.click('#model')
+            assert page.evaluate('!current')
         assert page.locator('main button').count()==50
         page.locator('main button').first.click()
         page.wait_for_function('current?.player?.currentTime>0 && current.started && current.player.volume>0')

@@ -32,6 +32,7 @@ select{width:100%;margin:8px 0 14px}.tools{margin-top:10px}p{font-size:14px;colo
 <canvas width="1000" height="320" aria-label="合成音訊波形"></canvas>
 <div class="line"><span id="code"></span><span id="status" aria-live="polite">待機</span></div></figure>
 <div class="tools" id="animals"></div>
+<p id="fieldNote" hidden>這裡播放程序合成音。<a style="color:#14634f" id="fieldLink" target="_blank" rel="noopener">聽真實錄音 ↗</a></p>
 <label>音型<select id="call"></select></label>
 <div>變體</div><div id="buttons"></div>
 <div class="tools"><button id="compare">切換至 B</button><button id="undo">復原</button><button id="reset">重設參數</button></div>
@@ -70,6 +71,9 @@ function stop(){
 function refresh(){
  stop()
  const id=params[0],group=Math.floor(id/50),which=Math.floor(id/5)
+ $('fieldNote').hidden=!['dog','capy','guinea'].includes(groups[group])
+ $('fieldLink').href='https://jaylooloomi.github.io/voice-of-all-things/?animal='+groups[group]+'#library'
+ $('fieldLink').textContent='聽'+labels[group]+'真實錄音 ↗'
  groups.forEach((key,i)=>$(key).setAttribute('aria-pressed',i===group))
  $('call').replaceChildren(...names.map((n,i)=>new Option(n,i)).slice(group*10,group*10+10))
  $('call').value=which

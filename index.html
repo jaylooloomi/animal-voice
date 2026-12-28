@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf8ef">
-<meta name="description" content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。">
+<meta name="description" content="試聽狗狗、水豚、天竺鼠的 18 段真實錄音和 7 類動物的 350 組聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。">
 <title>動物之聲 · Voice of All Things</title>
-<link rel="stylesheet" href="web/landing.css?v=field2">
+<link rel="stylesheet" href="web/landing.css?v=real1">
 </head>
 <body id="top">
 <header>
@@ -24,9 +24,12 @@
   <div class="intro">
     <span class="tag">ANIMAL SOUND STUDIO</span>
     <h1 id="name">動物之聲</h1>
-    <p>從水豚的低咕到文鳥的雙啾，探索 7 類、350 段叫聲。選一段試聽，或打開合成器調整音高、時長和氣息。</p>
+    <p>先聽狗狗、水豚和天竺鼠的 18 段真實錄音，再探索 350 組合成音。</p>
+    <div class="fieldNav" aria-label="真實錄音"><b>原聲</b>
+      <a href="?animal=dog#library">狗狗</a><a href="?animal=capy#library">水豚</a><a href="?animal=guinea#library">天竺鼠</a>
+    </div>
     <div class="actions">
-      <a class="primary" href="synth.html?v=field2">開啟合成器 <span>↗</span></a>
+      <a class="primary" href="synth.html?v=real1">開啟合成器 <span>↗</span></a>
       <a class="secondary" href="#library">探索音庫 <span>↓</span></a>
     </div>
     <small>支援離線調音　·　24 位元 WAV 匯出</small>
@@ -42,23 +45,11 @@
       <label class="volume">音量 <input type="range" min="0" max="100" value="55" id="heroLevel"><span id="percent">55%</span></label>
       <span class="device">請用裝置音量鍵</span>
       <span id="heroStatus" role="status">點選試聽</span>
-      <a id="direct" hidden target="_blank" rel="noopener">開啟 WAV ↗</a>
+      <a id="direct" hidden target="_blank" rel="noopener">開啟音檔 ↗</a>
     </div>
   </div>
 </section>
 <noscript>請開啟 JavaScript 以使用音庫播放器。</noscript>
-<section id="compare" aria-labelledby="compareTitle">
-  <div><span class="tag">SOUND LAB　 /　 A &amp; B</span>
-    <h2 id="compareTitle">同一聲，兩種版本</h2>
-    <p>用真實錄音校準音高與泛音，讓連叫的節奏有快有慢。兩版皆為合成音，建議先調低音量。</p>
-    <a href="reports/comparison.csv" download>下載 350 組頻譜比較 ↓</a>
-  </div>
-  <div class="bench">
-    <div class="pick"><select id="family" aria-label="比較動物"></select><select id="patch" aria-label="比較音型"></select></div>
-    <div class="pick" id="versions"></div>
-    <div class="pick"><span id="abStatus" role="status">點選試聽</span><button id="nextCall">下一組 →</button></div>
-  </div>
-</section>
 <section id="library" aria-labelledby="library-title">
   <div class="heading">
     <div><span class="tag">ANIMAL STUDIO</span><h2 id="library-title">試聽音庫</h2></div>
@@ -66,12 +57,16 @@
   </div>
   <div class="groups" role="group" aria-label="選擇動物">
     <button id="cat">貓咪 <span>50</span></button>
-    <button id="dog">狗狗 <span>50</span></button>
+    <button id="dog">狗狗 <span>實錄</span></button>
     <button id="java">白文鳥 <span>50</span></button>
-    <button id="capy">水豚 <span>50</span></button>
+    <button id="capy">水豚 <span>實錄</span></button>
     <button id="parrot">鸚鵡 <span>50</span></button>
-    <button id="guinea">天竺鼠 <span>50</span></button>
+    <button id="guinea">天竺鼠 <span>實錄</span></button>
     <button id="bird">鳥鳴 <span>50</span></button>
+  </div>
+  <div id="modes" hidden>
+    <button id="live">真實錄音 · 6</button><button id="model">程序合成 · 50</button>
+    <span>實錄含環境聲，請勿對動物反覆播放警戒或不安叫聲。</span>
   </div>
   <div class="controls">
     <div class="tools">
@@ -91,8 +86,25 @@
     <p hidden id="audioError" role="alert">播放失敗。請確認媒體音量，或用 Safari、Chrome 開啟。<a target="_blank" rel="noopener"></a></p>
   </div>
   <main aria-label="聲音列表"></main>
+  <details id="credits" hidden><summary>錄音來源、剪輯與授權</summary>
+    <p>保留自然音高和速度，部分片段經裁切，統一轉為單聲道 MP3，調整音量及首尾淡化。各片段沿用下列授權。</p>
+    <ol></ol>
+    <p>犬吠 02–06 使用 K. J. Piczak 的 <a href="https://github.com/karolpiczak/ESC-50/blob/master/LICENSE">ESC-10 子集</a>（CC BY 3.0），原錄音為 CC0。水豚錄音與本頁剪輯限非商用，須相同方式分享。</p>
+  </details>
   <div id="empty" hidden><p></p><button class="secondary"></button></div>
   <p class="hint">波形顯示各段的相對振幅。錄音重建片段標示主要頻率，程序合成片段標示音型和變體，點同一張卡片可停止播放。</p>
+</section>
+<section id="compare" aria-labelledby="compareTitle">
+  <div><span class="tag">SOUND LAB　 /　 A &amp; B</span>
+    <h2 id="compareTitle">同一聲，兩種版本</h2>
+    <p>用真實錄音校準音高與泛音，讓連叫的節奏有快有慢。兩版皆為合成音，建議先調低音量。</p>
+    <a href="reports/comparison.csv" download>下載 350 組頻譜比較 ↓</a>
+  </div>
+  <div class="bench">
+    <div class="pick"><select id="family" aria-label="比較動物"></select><select id="patch" aria-label="比較音型"></select></div>
+    <div class="pick" id="versions"></div>
+    <div class="pick"><span id="abStatus" role="status">點選試聽</span><button id="nextCall">下一組 →</button></div>
+  </div>
 </section>
 <section class="insights">
   <div><span class="tag">FIELD NOTES</span><h2>用起來如何？</h2>
@@ -110,5 +122,6 @@
 <script src="waveforms.js"></script>
 <script src="pets.js?v=field2"></script>
 <script src="web/baseline.js?v=field2"></script>
-<script src="web/landing.js?v=field2"></script>
+<script src="web/field.js?v=real1"></script>
+<script src="web/landing.js?v=real1"></script>
 </body></html>

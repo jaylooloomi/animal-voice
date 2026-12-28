@@ -750,3 +750,13 @@ footer div {
   #compare {grid-template-columns:100%;gap:20px;margin:20px 0 38px}
   .pick select {padding:9px 4px;font-size:14px}
 }
+#modes:not([hidden]),.fieldNav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0}
+.fieldNav b{color:var(--rust);font-size:14px;margin-right:4px}
+.fieldNav a,#modes button{border:1px solid #b1bfb0;border-radius:24px;padding:7px 15px;font-size:15px;font-weight:600}
+.fieldNav a:hover,#modes button[aria-pressed=true]{background:var(--green);color:white}
+#modes span,#credits{font-size:14px;color:var(--muted)}
+#credits{margin:18px 0 36px}
+#credits summary{cursor:pointer;font-weight:700}
+#credits a{text-decoration:underline}
+.filters[hidden]{display:none}
+@media(max-width:380px){.fieldNav a,#modes button{padding:7px 10px}}

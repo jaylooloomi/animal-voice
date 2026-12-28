@@ -1,6 +1,12 @@
 # 動物之聲 · Voice of All Things
 
-用 C++17 合成動物叫聲。首頁與網頁合成器各有 **7 類、350 組**，每類 50 組。先調低音量，再從音庫選擇動物，或在合成器調音、比較 A/B 版本及匯出 48 kHz、24 位元 WAV。
+用 C++17 合成動物叫聲。首頁新增 **18 段真實錄音**，另外保留 7 類、每類 50 組的聲音庫。先調低音量，再從音庫選擇動物，或在合成器調音、比較 A/B 版本及匯出 48 kHz、24 位元 WAV。
+
+### 直接聽原聲
+
+[狗狗](https://jaylooloomi.github.io/voice-of-all-things/?animal=dog#library) · [水豚](https://jaylooloomi.github.io/voice-of-all-things/?animal=capy#library) · [天竺鼠](https://jaylooloomi.github.io/voice-of-all-things/?animal=guinea#library)
+
+三類預設開啟真實錄音，每類 6 段。可切回程序合成。實錄保留原有音高和速度，不進入合成器的 WAV 匯出流程。請勿對動物反覆播放警戒或不安聲。[錄音清單與授權](sounds/field/README.md)
 
 | 動物 | 合成器代號 | 音型舉例 |
 |---|---|---|

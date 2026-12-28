@@ -117,7 +117,7 @@ function failed(clip) {
   message.hidden = false;
   const link = message.querySelector("a");
   link.href = clip.url;
-  link.textContent = "直接開啟 " + clip.id + ".wav";
+  link.textContent = "直接開啟 " + clip.id + (fieldClips[clip.id] ? ".mp3" : ".wav");
   const heroLink = $("#direct");
   heroLink.href = clip.url;
   heroLink.hidden = false;
@@ -183,7 +183,7 @@ function play(id, button) {
   } catch {}
   if (petURL) URL.revokeObjectURL(petURL);
   petURL = null;
-  let url = "sounds/" + id + ".wav";
+  let url = fieldClips[id] ? "sounds/field/"+id+".mp3" : "sounds/" + id + ".wav";
   if (petIndex.has(id) || id === "before" || id === "after") {
     try {
       petURL = URL.createObjectURL(wav(petSamples(petIndex.get(id) ?? Number(patch.value), id === "before"), 2));
@@ -282,6 +282,37 @@ function birdLabel(id) {
   if ([19, 25].includes(n)) return "混鳴來源 · 含黑頂林鶯";
   return "鳥種待確認";
 }
+const fieldGroups = ["dog","capy","guinea"];
+const requested = new URLSearchParams(location.search).get("animal");
+if (fieldGroups.includes(requested)) group = requested;
+let live = true;
+function renderField() {
+  const licenses = {
+    "CC BY-SA 3.0":"by-sa/3.0",
+    "CC BY-NC-SA 4.0":"by-nc-sa/4.0",
+    "ESC-50":"by/3.0"
+  };
+  const list = $("#credits ol");
+  list.replaceChildren();
+  for (const [id, item] of Object.entries(fieldClips)) {
+    if (!id.startsWith(group)) continue;
+    levels[id] = 1;
+    waveforms[id] = item.wave;
+    const time = (item.ms/1000).toFixed(2)+" 秒";
+    const html = '<span class="label">'+item.name+'<span class="icon"></span></span>'+
+      wave(id)+'<span class="meta"><span>實錄 '+id.slice(-2)+'</span><span>'+time+'</span></span>';
+    grid.append(clip(id, html, "call", categories[group]+"實錄 "+item.name+" "+time));
+    const row = document.createElement("li");
+    const license = licenses[item.license];
+    const terms = license ? '<a href="https://creativecommons.org/licenses/'+license+'/">'+
+      (item.license==="ESC-50" ? "CC BY 3.0" : item.license)+'</a>' : item.license;
+    row.innerHTML = '<a href="'+item.url+'">'+item.name+' · '+item.author+'</a> · '+terms+
+      ' · 從 '+item.start+' 秒起';
+    list.append(row);
+  }
+}
+$("#live").onclick=()=>{live=true;show(group)};
+$("#model").onclick=()=>{live=false;show(group)};
 function show(next) {
   halt();
   group = next;
@@ -289,6 +320,20 @@ function show(next) {
   grid.replaceChildren();
   for (const id of Object.keys(categories))
     $("#" + id).setAttribute("aria-pressed", id === group);
+  const hasField = fieldGroups.includes(group);
+  const useField = hasField && live;
+  $("#modes").hidden = !hasField;
+  $("#live").setAttribute("aria-pressed",live);
+  $("#model").setAttribute("aria-pressed",!live);
+  $(".filters").hidden = useField;
+  $("#credits").hidden = !useField;
+  $(".hint").hidden = useField;
+  empty.hidden = true;
+  if(useField){
+    $("#category").textContent=categories[group]+" · 真實錄音";
+    renderField();
+    return;
+  }
   const key = query.value.trim().toLowerCase().replace(/\s/g, "");
   let matches = 0;
   for (const [id, ms, hz] of calls) {
@@ -342,6 +387,7 @@ function show(next) {
 }
 for (const id of Object.keys(categories))
   $("#" + id).onclick = () => {
+    live = true;
     if (group !== id) {
       query.value = "";
       lengthFilter.value = "";
