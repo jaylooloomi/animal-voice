@@ -25,6 +25,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check=True,
     )
     html = Path("web/synth.template.html").read_text(encoding="utf8")
+    html = html.replace("/* SHARED_LANGUAGES */", Path("web/languages.js").read_text())
     encoded = b64encode(wasm.read_bytes()).decode()
     source = (
         Path("src/procedural.h").read_text().split("Call pets[] = {")[1].split("};")[0]

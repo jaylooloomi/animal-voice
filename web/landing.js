@@ -26,8 +26,14 @@ function gain(id) {
   );
 }
 function report(message, id = "") {
-  info.toggleAttribute("data-alert", message === "請調高音量" || message.startsWith("合成失敗"));
-  info.textContent = id ? id + " " + message : "";
+  lastMessage = [message, id];
+  info.toggleAttribute(
+    "data-alert",
+    message === "請調高音量" || message.startsWith("合成失敗"),
+  );
+  info.textContent = id
+    ? id + " " + tr(message.startsWith("合成失敗") ? "error" : message)
+    : "";
 }
 function update() {
   if (!current) report("");
@@ -88,9 +94,9 @@ function started(clip) {
   const index = petIndex.get(clip.id);
   if (index !== undefined) {
     const animal = Object.keys(categories)[Math.floor(index / 50)];
-    lastPlayed.set(animal, index % 50 + 1);
+    lastPlayed.set(animal, (index % 50) + 1);
     if (animal === group) updateDesignCall();
-    $(".primary").href = synthLink(animal, index % 50 + 1);
+    $(".primary").href = synthLink(animal, (index % 50) + 1);
   }
   clearTimeout(clip.timeout);
   const seconds = clip.player?.duration ?? clip.source?.buffer?.duration;
@@ -114,7 +120,8 @@ function failed(clip) {
   message.hidden = false;
   const link = message.querySelector("a");
   link.href = clip.url;
-  link.textContent = "直接開啟 " + clip.id + ".wav";
+  link.dataset.id = clip.id;
+  link.textContent = tr("openWave") + " " + clip.id + ".wav";
 }
 // The backup path is independent of the media element's streaming decoder.
 // Stop or a later selection invalidates every pending asynchronous step.
@@ -248,14 +255,20 @@ function clip(id, html, style, label) {
   return button;
 }
 for (const [id, title, portrait] of [
-  ["cat05", "貓咪 05",0],
-  ["dog03", "狗狗 03",1],
-  ["bird06", "鳥鳴 06",6],
+  ["cat05", "貓咪 05", 0],
+  ["dog03", "狗狗 03", 1],
+  ["bird06", "鳥鳴 06", 6],
 ]) {
   $("#samples").append(
     clip(
       id,
-      '<i aria-hidden="true" class="toy t'+portrait+'"></i><span>'+title+'</span>'+wave(id)+'<span class="icon"></span>',
+      '<i aria-hidden="true" class="toy t' +
+        portrait +
+        '"></i><span>' +
+        title +
+        "</span>" +
+        wave(id) +
+        '<span class="icon"></span>',
       "sample",
       title + " " + id,
     ),
@@ -278,18 +291,27 @@ const curated = {
 let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
-  return "synth.html?v=picker14&animal=" + animal + "&preset=" + slot;
+  return (
+    "synth.html?v=lang16&lang=" +
+    locale +
+    "&animal=" +
+    animal +
+    "&preset=" +
+    slot
+  );
 }
 function updateDesignCall() {
   const slot = lastPlayed.get(group);
   const link = $("#designCall");
   link.href = synthLink(group, slot ?? curated[group][0]);
-  link.textContent = slot ? "調整第 " + String(slot).padStart(2,"0") + " 組 ↗" : "調整這類聲音 ↗";
+  link.textContent = slot
+    ? tr("slot").replace("#", String(slot).padStart(2, "0"))
+    : tr("tune");
 }
-function show(next) {
-  halt();
+function show(next, translating = false) {
+  if (!translating) halt();
   group = next;
-  $("#category").textContent = categories[group] + " · 純合成";
+  $("#category").textContent = animalName(group);
   updateDesignCall();
   $(".primary").href = $("#designCall").href;
   grid.replaceChildren();
@@ -307,44 +329,69 @@ function show(next) {
     if (!id.startsWith(group)) continue;
     const preset = petIndex.get(id);
     if (!expanded && !curated[group].includes(Number(id.slice(-2)))) continue;
-    const species = petNames[Math.floor(preset/5)];
-    const name = (group === "cat" ? "貓叫 " : categories[group]+" ") + id.slice(-2);
+    const index = Math.floor(preset / 5);
+    const species = callNames[locale][index];
+    const name = animalName(group) + " " + id.slice(-2);
     if (
-      (!id.includes(key) && !(name + species).replace(/\s/g, "").includes(key))
+      key &&
+      !id.includes(key) &&
+      !languages.some((lang) => {
+        const text =
+          animalName(group, lang) + id.slice(-2) + callNames[lang][index];
+        return text.toLowerCase().replace(/\s/g, "").includes(key);
+      }) &&
+      !(group === "cat" && key === "貓叫" + id.slice(-2))
     )
       continue;
     matches++;
     if (lengthFilter.value && lengthFilter.value !== kind) continue;
-    const animal = ["cat","dog","java","capy","parrot","guinea","bird"].indexOf(group);
+    const animal = [
+      "cat",
+      "dog",
+      "java",
+      "capy",
+      "parrot",
+      "guinea",
+      "bird",
+    ].indexOf(group);
     const face = Math.floor(preset / 5) % 10;
     const html =
-      '<i aria-hidden="true" class="toy" style="background-position:' + (face * 100 / 9) + '% ' + (animal * 100 / 6) + '%"></i><span class="label">' +
+      '<i aria-hidden="true" class="toy" style="background-position:' +
+      (face * 100) / 9 +
+      "% " +
+      (animal * 100) / 6 +
+      '%"></i><span class="label">' +
       species +
       '<span class="icon"></span></span>' +
-      "<small>" + name + " · " + kind + "</small>" +
+      "<small>" +
+      name +
+      " · " +
+      tr(kind) +
+      "</small>" +
       wave(id) +
       '<span class="meta"><span>' +
       ms +
       " ms</span><span>" +
-      (expanded ? "版本 " + (preset % 5 + 1) : id) +
+      (expanded ? tr("variant") + " " + ((preset % 5) + 1) : id) +
       "</span></span>";
     grid.append(
       clip(
         id,
         html,
         "call",
-        name + " " + kind + " " + species + "，" + ms + " 毫秒",
+        name + " " + tr(kind) + " " + species + "，" + ms + " ms",
       ),
     );
   }
-  $("#count").textContent = grid.children.length + (expanded ? " 段" : " 種");
+  $("#count").textContent = tr(expanded ? "takes" : "count").replace(
+    "#",
+    grid.children.length,
+  );
   empty.hidden = grid.children.length > 0;
   if (empty.hidden) return;
   const reset = empty.querySelector("button");
-  empty.querySelector("p").textContent = matches
-    ? "找到 " + matches + " 段，但都不屬於「" + lengthFilter.value + "」。"
-    : "找不到符合的聲音。試試 01 到 50 之間的編號。";
-  reset.textContent = matches ? "清除時長限制" : "清除搜尋條件";
+  empty.querySelector("p").textContent = tr(matches ? "filtered" : "missing");
+  reset.textContent = tr(matches ? "resetLength" : "clear");
   reset.onclick = () => {
     if (!matches) query.value = "";
     lengthFilter.value = "";
@@ -373,4 +420,162 @@ for (const mode of ["picks", "variants"]) {
   };
 }
 query.oninput = lengthFilter.onchange = () => show(group);
-show(group);
+let locale = "zh-Hant",
+  lastMessage = ["", ""];
+const copy = {
+  banner: [
+    "日系可愛設計玩具音效板",
+    "Animal Soundboard",
+    "どうぶつサウンドボード",
+    "동물 사운드보드",
+  ],
+  library: ["試聽音庫", "Library", "音声一覧", "소리 목록"],
+  synth: ["開啟合成器", "Synth", "シンセ", "합성기"],
+  nav: ["主要連結", "Navigation", "ナビゲーション", "탐색"],
+  device: ["裝置音量鍵", "Device volume", "端末の音量", "기기 음량"],
+  picks: ["精選叫聲", "Picks", "おすすめ", "추천"],
+  all: ["全部版本", "All takes", "全種類", "전체"],
+  views: ["音庫顯示", "Library view", "表示方法", "보기 방식"],
+  tools: ["音庫工具", "Tools", "ツール", "도구"],
+  query: [
+    "搜尋編號或音型",
+    "Find ID or call",
+    "番号・声で検索",
+    "번호 또는 소리 검색",
+  ],
+  length: ["全部時長", "Duration", "すべての長さ", "전체 길이"],
+  短叫: ["短叫", "Short", "短い", "짧게"],
+  中段: ["中段", "Medium", "普通", "보통"],
+  長叫: ["長叫", "Long", "長い", "길게"],
+  match: ["音量匹配", "Match volume", "音量を揃える", "음량 맞춤"],
+  tune: ["調整這類聲音", "Tune sound", "音を調整", "소리 조절"],
+  slot: ["調整第 # 組", "Tune #", "番号 # を調整", "#번 조절"],
+  count: ["# 種", "# calls", "# 種", "#종"],
+  takes: ["# 段", "# takes", "# 件", "#개"],
+  popular: ["人氣試聽", "Popular calls", "人気の鳴き声", "인기 소리"],
+  footer: [
+    "70 種叫聲由 C++ 合成，動物溝通效果尚未驗證。請先調低音量，動物若有不安請立即停止。",
+    "70 calls synthesized in C++. Communication with animals is unverified. Start quietly and stop if the animal seems distressed.",
+    "C++ で合成した70種類の鳴き声です。動物との意思疎通は未検証です。音量を下げ、動物が不安そうならすぐに停止してください。",
+    "C++로 합성한 소리 70종입니다. 동물과의 소통 효과는 검증되지 않았습니다. 음량을 낮추고 동물이 불안해하면 즉시 멈추세요.",
+  ],
+  docs: ["專案說明", "Project", "プロジェクト", "프로젝트"],
+  zip: ["下載專案 ZIP", "Download ZIP", "ZIP を保存", "ZIP 다운로드"],
+  top: ["回到頂端", "Back to top", "先頭へ", "맨 위로"],
+  missing: [
+    "找不到符合的聲音。試試 01 到 50 之間的編號。",
+    "No results. Try a number from 01 to 50.",
+    "該当なし。01～50 の番号をお試しください。",
+    "결과가 없습니다. 01~50 사이의 번호를 입력하세요.",
+  ],
+  filtered: [
+    "沒有符合所選時長的聲音。",
+    "No calls match this duration.",
+    "この長さの音はありません。",
+    "선택한 길이의 소리가 없습니다.",
+  ],
+  clear: ["清除搜尋條件", "Clear search", "検索をクリア", "검색 지우기"],
+  resetLength: [
+    "清除時長限制",
+    "Clear duration",
+    "長さをリセット",
+    "길이 초기화",
+  ],
+  openWave: ["直接開啟", "Open", "開く", "열기"],
+  errorAudio: [
+    "播放失敗，請檢查媒體音量。",
+    "Playback failed. Check media volume.",
+    "再生できません。音量をご確認ください。",
+    "재생 실패. 미디어 음량을 확인하세요.",
+  ],
+  播放中: ["播放中", "Playing", "再生中", "재생 중"],
+  靜音: ["靜音", "Muted", "消音", "음소거"],
+  播放完畢: ["播放完畢", "Finished", "再生終了", "재생 완료"],
+  無法播放: ["無法播放", "Cannot play", "再生エラー", "재생 실패"],
+  請調高音量: [
+    "請調高音量",
+    "Turn up the volume",
+    "音量を上げてください",
+    "음량을 높이세요",
+  ],
+  載入中: ["載入中", "Loading", "読み込み中", "불러오는 중"],
+  已暫停: ["已暫停", "Paused", "一時停止", "일시정지"],
+};
+const tr = (k) => (copy[k] || translations[k])[languages.indexOf(locale)];
+const animalName = (id, lang = locale) =>
+  translations.species[languages.indexOf(lang)].split(",")[
+    Object.keys(categories).indexOf(id)
+  ];
+function localize(lang) {
+  locale = lang;
+  document.title = tr("banner") + " · Voice of All Things";
+  $('meta[name="description"]').content = tr("footer");
+  $("h1").setAttribute("aria-label", tr("banner"));
+  $("textPath").textContent = tr("banner");
+  for (const [selector, key] of Object.entries({
+    ".brand b": "brand",
+    "nav a:first-child": "library",
+    ".device": "device",
+    ".tray .volume b": "volLabel",
+    "#stopBtn": "stop",
+    "#picks": "picks",
+    "#variants": "all",
+    ".filters b": "tools",
+    ".feature h2": "popular",
+    "footer p": "footer",
+  }))
+    $(selector).textContent = tr(key);
+  for (const [selector, key] of Object.entries({
+    ".brand": "brand",
+    nav: "nav",
+    ".github": "repo",
+    "#lang": "language",
+    "#level": "volLabel",
+    "#library": "library",
+    ".groups": "animals",
+    ".views": "views",
+    main: "library",
+    ".filters": "tools",
+    "#query": "query",
+    "#length": "length",
+    "#samples": "popular",
+  }))
+    $(selector).setAttribute("aria-label", tr(key));
+  $(".github").title = tr("repo");
+  $(".primary").lastChild.nodeValue = tr("synth");
+  $("#match").parentElement.lastChild.nodeValue = tr("match");
+  $("#audioError").firstChild.nodeValue = tr("errorAudio") + " ";
+  if ($("#direct").dataset.id)
+    $("#direct").textContent =
+      tr("openWave") + " " + $("#direct").dataset.id + ".wav";
+  document
+    .querySelectorAll("footer a")
+    .forEach((a, i) => (a.textContent = tr(["docs", "zip", "top"][i])));
+  query.placeholder = tr("query");
+  Array.from(lengthFilter.options).forEach(
+    (o, i) =>
+      (o.textContent =
+        tr(o.value || "length") + ["", " <0.5s", " 0.5–1s", " ≥1s"][i]),
+  );
+  for (const id of Object.keys(categories))
+    $("#" + id + " b").textContent = animalName(id);
+  document.querySelectorAll("#samples button").forEach((b) => {
+    const id = b.dataset.call;
+    const title = animalName(id.slice(0, -2)) + " " + id.slice(-2);
+    b.querySelector("span").textContent = title;
+    b.setAttribute("aria-label", title);
+  });
+  const target = new URL($(".primary").href).searchParams;
+  show(group, true);
+  if (target.has("animal"))
+    $(".primary").href = synthLink(target.get("animal"), target.get("preset"));
+  report(...lastMessage);
+  if (current)
+    document
+      .querySelectorAll('[data-call="' + current.id + '"]')
+      .forEach((el) => {
+        el.classList.add("active");
+        el.setAttribute("aria-pressed", "true");
+      });
+}
+bindLanguage(localize);

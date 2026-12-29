@@ -9,7 +9,7 @@
       content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。"
     />
     <title>動物之聲 · Voice of All Things</title>
-    <link rel="stylesheet" href="web/landing.css?v=sky15" />
+    <link rel="stylesheet" href="web/landing.css?v=lang16" />
   </head>
   <body id="top">
     <header>
@@ -29,7 +29,7 @@
         <a href="#library">試聽音庫</a>
         <a
           class="primary"
-          href="synth.html?v=picker14&amp;animal=cat&amp;preset=5"
+          href="synth.html?v=lang16&amp;animal=cat&amp;preset=5"
           ><svg
             width="24"
             height="24"
@@ -47,18 +47,44 @@
           </svg>
           開啟合成器</a
         >
-      <a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></nav>
+        <select id="lang" aria-label="Language">
+          <option value="zh-Hant">繁中</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option></select
+        ><a
+          class="github"
+          href="https://github.com/jaylooloomi/voice-of-all-things"
+          aria-label="GitHub 專案"
+          title="GitHub 專案"
+          target="_blank"
+          rel="noopener"
+          ><svg
+            width="28"
+            height="28"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+            /></svg
+        ></a>
+      </nav>
     </header>
     <noscript>請開啟 JavaScript 以使用音庫播放器。</noscript>
     <section id="library" aria-label="試聽音庫">
-      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <svg width="0" height="0" aria-hidden="true" style="position: absolute">
         <defs>
           <filter id="lettering" color-interpolation-filters="sRGB">
             <!-- The navy and gold artwork has less blue than the sky. -->
-            <feColorMatrix type="matrix" values="1 0 0 0 0
+            <feColorMatrix
+              type="matrix"
+              values="1 0 0 0 0
                                                  0 1 0 0 0
                                                  0 0 1 0 0
-                                                 0 0 -1.7 0 1.52"/>
+                                                 0 0 -1.7 0 1.52"
+            />
           </filter>
         </defs>
       </svg>
@@ -69,28 +95,41 @@
           src="assets/banner.webp"
           alt="日系可愛設計玩具音效板"
         />
+        <svg class="translated" viewBox="0 0 1536 120" aria-hidden="true">
+          <path id="curve" fill="none" d="M255 101 Q768 22 1281 101" />
+          <text text-anchor="middle">
+            <textPath href="#curve" startOffset="50%"></textPath>
+          </text>
+          <path
+            d="M590 104 Q760 121 939 96 M245 60l-26 -9m31 -12 -17 -17m14 59 -19 9 M1291 60l26 -9m-31 -12 17 -17m-14 59 19 9"
+            stroke="#ffe343"
+            stroke-width="12"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </svg>
       </h1>
       <div class="groups" role="group" aria-label="選擇動物">
         <button id="cat">
-          <i aria-hidden="true" class="toy t0"></i>貓咪 <span>10</span>
+          <i aria-hidden="true" class="toy t0"></i><b>貓咪 </b><span>10</span>
         </button>
         <button id="dog">
-          <i aria-hidden="true" class="toy t1"></i>狗狗 <span>10</span>
+          <i aria-hidden="true" class="toy t1"></i><b>狗狗 </b><span>10</span>
         </button>
         <button id="java">
-          <i aria-hidden="true" class="toy t2"></i>白文鳥 <span>10</span>
+          <i aria-hidden="true" class="toy t2"></i><b>白文鳥 </b><span>10</span>
         </button>
         <button id="capy">
-          <i aria-hidden="true" class="toy t3"></i>水豚 <span>10</span>
+          <i aria-hidden="true" class="toy t3"></i><b>水豚 </b><span>10</span>
         </button>
         <button id="parrot">
-          <i aria-hidden="true" class="toy t4"></i>鸚鵡 <span>10</span>
+          <i aria-hidden="true" class="toy t4"></i><b>鸚鵡 </b><span>10</span>
         </button>
         <button id="guinea">
-          <i aria-hidden="true" class="toy t5"></i>天竺鼠 <span>10</span>
+          <i aria-hidden="true" class="toy t5"></i><b>天竺鼠 </b><span>10</span>
         </button>
         <button id="bird">
-          <i aria-hidden="true" class="toy t6"></i>鳥鳴 <span>10</span>
+          <i aria-hidden="true" class="toy t6"></i><b>鳥鳴 </b><span>10</span>
         </button>
       </div>
       <div class="controls">
@@ -110,7 +149,7 @@
                 stroke-linecap="round"
                 d="M30 12Q38 20 30 28M37 6Q51 20 37 34"
               /></svg
-            >音量 <span id="percent">55%</span
+            ><b>音量</b> <span id="percent">55%</span
             ><input type="range" min="0" max="100" value="55" id="level"
           /></label>
           <button id="stopBtn">■ 停止</button>
@@ -174,6 +213,7 @@
       </div>
     </footer>
     <script src="pets.js?v=desk13"></script>
-    <script src="web/landing.js?v=picker14"></script>
+    <script src="web/languages.js?v=lang16"></script>
+    <script src="web/landing.js?v=lang16"></script>
   </body>
 </html>
