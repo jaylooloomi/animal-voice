@@ -1778,3 +1778,65 @@ html:has(#quiz[open]){overflow:hidden}
  .shelf{grid-template-columns:1.05fr 1.25fr 44px;max-width:440px;row-gap:10px}
  .shelf #quizOpen{grid-column:1/-1;font-size:16px}
 }
+.activities,.shelf{width:min(100%,630px);display:grid;grid-template-columns:1fr 1.3fr 48px;gap:8px;margin:16px auto}
+.activities{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+.activities button,#studio button,#difficulty button{
+  background:var(--cream);border:2px solid white;min-height:46px;
+  box-shadow:0 4px #dbab72,0 8px 10px #16497b28;border-radius:24px;
+  color:var(--ink);font:bold 16px/1.2 system-ui;padding:6px;overflow-wrap:anywhere;
+}
+.activities #quizOpen,#studio #ambience,#studio button[aria-pressed=true],#difficulty button[aria-pressed=true]{
+  background:linear-gradient(#fffba4,#ffce10);box-shadow:0 4px #db8810,0 8px 10px #16497b33;
+}
+#studio{margin:auto;border-radius:32px;border:3px solid white;padding:20px;width:min(580px,96vw);
+  color:var(--ink);background:linear-gradient(#c9f2ff,#73d0ff);box-shadow:0 7px #448fc1;max-height:93dvh;overflow:auto}
+#studio::backdrop{background:#06204d99;backdrop-filter:blur(5px)}
+html:has(#studio[open]){overflow:hidden}
+#studioTitle{margin:0;font-size:22px}
+#studioClose{width:46px;font-size:24px!important}
+#studio .instrument,#channels label,.master{display:flex;align-items:center;gap:12px;margin:14px auto;font-weight:bold}
+#mascot{width:20%}
+#instrument{flex:1;width:0;min-width:0;font:bold 16px system-ui;color:var(--ink);padding:8px 30px 8px 12px;
+  border:2px solid #fff;border-radius:24px;min-height:48px;appearance:none;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffdc40'/%3E%3Cpath d='m7.8 10.3 4.2 4.1 4.2-4.1' fill='none' stroke='%23152a50' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6'/%3E%3C/svg%3E");
+  background:var(--arrow) right 6px center/22px 22px no-repeat,var(--cream)}
+#keys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;touch-action:none;background:#122a51;padding:9px 6px 14px;border-radius:18px}
+#keys button{border-radius:6px 6px 12px 12px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:clamp(115px,25vh,202px);gap:8px;padding:0 0 10px}
+#keys small{background:#e4f2f6;border-radius:7px;padding:4px;color:#47607f;font-size:12px}
+#keys button.down{translate:0 4px;box-shadow:0 1px #e19820;background:linear-gradient(#fffabb,#ffd42b)}
+#places,#difficulty{display:flex;gap:10px;margin:14px 0}
+#places button,#difficulty button{flex:1;min-width:0}
+#channels,.master{border-radius:22px;background:#fff7ea;padding:6px 14px}
+#channels label{margin:3px 0}
+#channels i{width:15%;max-width:64px;display:flex}
+#channels span{width:23%;overflow-wrap:anywhere}
+#studio input{min-width:0;flex:1;height:44px;accent-color:#df8700}
+#studio output{width:4em;text-align:right;font:700 14px system-ui}
+#studio #ambience{margin:15px auto 0;width:100%}
+#soundMessage{text-align:center}
+#badges{display:flex;gap:4px;justify-content:center;margin:10px 0}
+#badges span{padding:5px 7px;border-radius:18px;background:#ffffff70;font-size:13px}
+#badges .won{background:#ffec7c;box-shadow:0 2px #dc9738}
+#answers.six .toy{width:min(20vw,9dvh,78px)}
+@media(max-width:600px){
+ .activities{gap:5px}
+ .activities button{font-size:13px;padding:4px;min-height:54px}
+ #studio{padding:12px}
+ #channels label,.master{gap:6px;font-size:13px}
+ #channels,.master{padding:4px 8px}
+ #studio output{width:3.3em;font-size:12px}
+ #quiz{padding:12px}
+ #quiz #difficulty button{font-size:13px;min-height:44px}
+ #answers .toy{width:min(22vw,11dvh,85px)}
+}
+
+#channels i{display:block;aspect-ratio:8/7;flex:none}
+#channels svg,#mascot svg{width:100%;height:auto;display:block}
+#badges{flex-wrap:wrap}
+#badges span{font-size:12px;padding:5px}
+#keys button:focus-visible,#studio button:focus-visible,.activities button:focus-visible{outline:3px solid #165f9f;outline-offset:2px}
+@media(max-width:380px){
+  .activities button{font-size:12px}
+  #quiz .quizStats{font-size:14px}
+  #instrument{font-size:14px}
+}

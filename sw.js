@@ -1,6 +1,6 @@
 // Only serve the two app pages and their fixed dependencies offline.
 const prefix = "voices-shell-" + self.registration.scope;
-const version = prefix + "plush41";
+const version = prefix + "stage50";
 const files = [
   "./", "index.html", "synth.html", "pets.js", "web/languages.js",
   "web/landing.js", "web/landing.css", "manifest.webmanifest",

@@ -459,28 +459,42 @@ function animalArt(group, variant=0) {
   if(group===0) ears=shape('M20 79Q17 5 35 22L68 48Z',fur)+shape('M28 62L30 32L53 49Z',pink);
   if(group===2) ears=ellipse(32,77,21,36,fill("brown"),'transform="rotate(26 32 77)"');
   if(bird) ears=shape('M73 56Q49 21 77 35Q76 12 92 25L85 55',fur);
+  if(group===3||group===1)ears="";
+  if(group===5)ears=shape("M65 51Q30 44 28 19Q54 39 70 30L47 8Q101 16 96 52",fur);
+  if(group===4)ears=ellipse(35,58,13,14,fill('brown'));
+  if(group===6)ears=ellipse(34,61,18,12,fill('brown'));
   if(group===11){
     ears='';
     for(let i=0;i<17;i++) ears+='<g transform="rotate('+(-100+i*12.5)+' 80 93)">'+shape('M57 63Q58 43 74 '+(16+6*(i%2))+'Q91 34 95 65Z',fill('brown'))+'</g>';
   }
-  const muzzle=bird?'':pair(ellipse(67,102,23,18,cream));
+  const markings=[
+    pair(shape("M55 43Q66 62 59 62L48 46M74 40L80 61L80 39",rim)+shape("M17 83L37 89L16 92M16 95L38 96L19 101",rim)),
+    shape("M18 101Q25 83 60 85Q117 82 142 106Q81 153 18 101",fill("milk")),
+    ellipse(48,76,25,30,fill("brown"))+shape("M67 40Q85 36 93 40L86 84H73Z",cream),
+    pair(ellipse(41,87,18,20,cream)),
+    ellipse(80,99,38,27,fill("brown")),
+    pair(ellipse(36,97,13,14,fill("bill"))),
+    shape("M37 64Q49 41 78 40L63 94L23 94Z",fill("brown"))
+  ][group]||"";
+  const muzzle=bird||group===4?'':pair(ellipse(67,102,23,18,cream));
   const eyes=[2,4,8].includes(variant)?'<path d="M43 85Q51 73 60 82" fill="none" stroke="#462722" stroke-linecap="round" stroke-width="5"/>':
     ellipse(52,80,7,9,fill("eye"))+ellipse(50,77,2.1,2.5,'white');
-  const lip=bird?ellipse(80,97,group===9?23:14,8,fill('bill')):
+  const lip=bird?ellipse(80,97,group===9?23:14,group===3?11:8,group===3?pink:fill("bill")):
     ellipse(80,94,group===11?10:7,5,group===7?pink:fill("eye"));
-  const mouth=ellipse(80,105,11,11,"#69222b")+ellipse(80,110,8,5,"#ff8a86");
+  const mouth=bird ? ellipse(80,103,group===9?19:12,10,"#cb5624")+ellipse(80,101,group===9?17:10,6,"#76271d"):
+    shape("M69 100Q80 104 91 100Q92 118 80 118Q68 118 69 100","#69222b")+ellipse(80,112,8,5,"#ff8a86");
   const bib=[0,2,6,8,11].includes(group)?shape('M21 102Q37 87 58 92Q76 50 92 84Q132 89 139 104Q125 129 80 129Q33 128 21 102',cream):'';
   return '<svg aria-hidden="true" viewBox="0 0 160 140"><defs>'+
     gradient("coat",light,coat,rim)+gradient("milk","#fffefa","#fff1d9","#d8ac86")+
     gradient("brown","#c08960","#894a2e","#46291e")+gradient("rose","#ffd1c3","#ff9888","#bc5d4d")+
     gradient("bill","#ffe880","#ffa429","#e46519")+gradient("eye","#613e35","#321d20","#140a11")+
-    '<filter id="'+id+'pile" color-interpolation-filters="sRGB"><feTurbulence baseFrequency=".53" numOctaves="3" type="fractalNoise" seed="8" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="wool"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="wool" operator="in"/><feBlend in2="wool" mode="overlay"/></filter></defs>'+
+    '<filter id="'+id+'pile" color-interpolation-filters="sRGB"><feTurbulence baseFrequency=".53" numOctaves="3" type="fractalNoise" seed="8" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="wool"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="wool" operator="in"/><feBlend in2="wool" mode="soft-light"/></filter></defs>'+
     '<g transform="rotate('+tilt+' 80 75)"><g filter="'+fill("pile")+'">'+
     (group===11?ears:pair('<g class="ear">'+ears+'</g>'))+
-    shape("M15 94C15 24 145 20 145 94C145 143 15 143 15 94",fur)+bib+muzzle+
-    pair(ellipse(36,97,10,6,pink,'opacity=".64"'))+'</g>'+
+    shape("M15 94C15 24 145 20 145 94C145 143 15 143 15 94",fur)+markings+bib+muzzle+
+    pair(ellipse(36,97,10,6,pink,'opacity=".46"'))+'</g>'+
     pair('<g class="lid">'+eyes+'</g>')+
-    '<g class="jaw" style="--rest:'+(variant%3===0?.69:.12)+'">'+mouth+'</g>'+lip+'</g></svg>';
+    '<g class="jaw" style="--rest:'+(variant%3===0?.69:.12)+'">'+mouth+'</g><g class="snout">'+lip+'</g>'+'</g></svg>';
 }
 
 const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
@@ -489,11 +503,11 @@ puppetStyle.textContent=`
 .jaw{transform-origin:80px 97px;transform:scaleY(var(--rest))}
 .performing{background-image:none!important}
 .performing svg{display:block;width:100%;height:100%}
-.performing .jaw{transform:scaleY(var(--jaw));transition:transform 55ms linear}
-.performing .lid{transform-origin:52px 81px;animation:blink 1.3s .07s infinite}
-.performing .ear{transform-origin:52px 62px;animation:flick .34s ease-in-out alternate infinite}
+.performing .jaw{transform:scale(var(--width),var(--jaw))}
+.performing .lid{transform-origin:52px 81px;animation:blink var(--blink) .04s infinite}
+.performing .ear{transform-origin:52px 62px;transform:rotate(var(--angle));transition:transform 85ms ease-out}
 @keyframes blink{0%,10%,22%,100%{transform:scaleY(1)}16%{transform:scaleY(.1)}}
-@keyframes flick{from{transform:rotate(4deg)}to{transform:rotate(-11deg)}}
+.performing .snout{transform:translateY(var(--lift))}
 @media(prefers-reduced-motion:reduce){.performing *{animation:none!important;transition:none!important}}
 `;
 document.head.append(puppetStyle);
@@ -504,14 +518,26 @@ function perform(el,index,energy){
       el.innerHTML=animalArt(Math.floor(index/50),Math.floor(index/5)%10);
       el.dataset.temporary="1";
     }
+    el.style.setProperty("--blink",1.1+(index%9)*.12+"s");
     el.classList.add("performing");
   }
-  el.style.setProperty("--jaw",.09+.91*Math.sqrt(Math.min(1,energy)));
+  // Fast attack, slower jaw release. Use elapsed time, independent of display rate.
+  const now=performance.now(), prev=el.motion || {time:now-20,value:0};
+  const target=Math.sqrt(Math.min(1,Math.max(0,energy-.018)));
+  const bird=[1,3,5,9,10].includes(Math.floor(index/50));
+  const tau=target>prev.value ? (bird?10:20) : (bird?37:74);
+  const v=target+(prev.value-target)*Math.exp((prev.time-now)/tau);
+  el.motion={time:now,value:v};
+  el.style.setProperty("--jaw",.08+v);
+  el.style.setProperty("--width",1.02-v*.2);
+  el.style.setProperty("--angle",(v*12-4)+"deg");
+  el.style.setProperty("--lift",(-v*(bird?4:1.8))+"px");
 }
 function restPuppets(){
   document.querySelectorAll(".performing").forEach(el=>{
     el.classList.remove("performing");
-    el.style.removeProperty("--jaw");
+    delete el.motion;
+    for(const key of ["jaw","width","angle","lift","blink"])el.style.removeProperty("--"+key);
     if(el.dataset.temporary){el.replaceChildren();delete el.dataset.temporary}
   });
 }

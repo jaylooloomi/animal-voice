@@ -31,7 +31,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     assert not page.locator('#compare').count()
     for animal in ('dog','java','capy','parrot','guinea','bird','cat'):
         page.click('#'+animal)
-        assert page.evaluate("new Set([...document.querySelectorAll('main .toy')].map(e=>e.style.backgroundPosition)).size===10")
+        assert page.evaluate("new Set([...document.querySelectorAll('main .toy')].map(e=>e.dataset.pose)).size===10")
 
     assert page.get_attribute('.primary','href').endswith('&animal=cat&preset=5')
     for key, index in [('cat05',4), ('dog03',102)]:

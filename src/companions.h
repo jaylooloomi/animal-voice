@@ -119,6 +119,13 @@ inline void render(std::vector<float> &out, int index, double pitch,
         hz *= 1 + .03 * std::sin(tau * t * roughRate) + .16 * wander;
       }
       hz *= 1 + pitchStep + registerOffset;
+      // Keep the low snorts distinct from tooth clicks and high calls.
+      if (animal == 0 && !click && type != 9)
+        hz *= .80;
+      if (animal == 1 && !click && type != 5)
+        hz *= 1.24;
+      if (animal == 3)
+        hz *= v.hz >= 3300 ? .91 : 1.06;
       phase += tau * hz / sr;
       double voiced = 0;
       const int harmonics = animal == 2                  ? 34
@@ -132,10 +139,14 @@ inline void render(std::vector<float> &out, int index, double pitch,
         };
         double a = 1. / (h * h);
         if (animal == 2 && type != 5)
-          a = (.24 + 2 * band(720 + 480 * bell, 185) +
-               1.7 * band(2240 - 440 * u, 330) + band(3460, 380)) /
+          a = (.24 + 1.24 * band(720 + 480 * bell, 185) +
+               2.65 * band(1990 - 260 * u, 290) + .43 * band(3460, 380)) /
               std::sqrt(h);
-        else if (animal == 0 || animal == 4)
+        else if (animal == 0 && !click)
+          a = (.23 + band(225 + 110 * bell, 130) + .21 * band(1250, 300)) / h;
+        else if (animal == 1 && !click)
+          a = (.43 + 1.69 * band(8360 + 450 * bell, 1200)) / std::sqrt(h);
+        else if (animal == 4)
           a = (.19 + band(480 + 230 * bell, 140) +
                .72 * band(1560 + 270 * u, 350)) /
               h;
@@ -144,9 +155,9 @@ inline void render(std::vector<float> &out, int index, double pitch,
         voiced += a * std::sin(h * phase + .11 * h * h);
       }
       const double white = noise();
-      slow += .048 * color * (white - slow);
-      fast += (animal == 4 ? .28 : .52) * color * (white - fast);
-      mid += .11 * color * (white - mid);
+      slow += (animal == 4 ? .018 : .048) * color * (white - slow);
+      fast += (animal == 4 ? .19 : .52) * color * (white - fast);
+      mid += (animal == 4 ? .084 : .11) * color * (white - mid);
       const double grain =
           std::sin(tau * t * roughRate + 2 * std::sin(tau * t * 6));
       double rustle = (fast - slow) * (1 + .35 * std::sin(phase));
@@ -156,7 +167,7 @@ inline void render(std::vector<float> &out, int index, double pitch,
                  (fast - mid) * std::exp(-7 * u);
         voiced *= .64 + .31 * grain;
       } else if (animal == 0) {
-        rustle = .9 * (mid - slow) + .24 * (fast - mid);
+        rustle = .65 * (mid - slow) + .12 * (fast - mid);
         voiced *= .81 + .18 * grain + .11 * std::sin(.5 * phase);
       } else if (reed) {
         voiced *= .85 + .2 * std::sin(.5 * phase) + .09 * grain;

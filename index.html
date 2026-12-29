@@ -24,7 +24,7 @@
     <link rel="alternate" hreflang="vi" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=vi" />
     <link rel="alternate" hreflang="th" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=th" />
     <title>動物之聲 · Voice of All Things</title>
-    <link rel="stylesheet" href="web/landing.css?v=plush41" />
+    <link rel="stylesheet" href="web/landing.css?v=stage50" />
   </head>
   <body id="top">
     <header>
@@ -44,7 +44,7 @@
         <a href="#library">試聽音庫</a>
         <a
           class="primary"
-          href="synth.html?v=plush41&amp;animal=cat&amp;preset=5"
+          href="synth.html?v=stage50&amp;animal=cat&amp;preset=5"
           ><svg
             width="24"
             height="24"
@@ -181,8 +181,12 @@
           ></a>
         </p>
       </div>
-      <div class="shelf">
+      <div class="activities">
+        <button id="pianoOpen" aria-haspopup="dialog"></button>
+        <button id="sceneOpen" aria-haspopup="dialog"></button>
         <button id="quizOpen" aria-haspopup="dialog"></button>
+      </div>
+      <div class="shelf">
         <button id="star" aria-pressed="false"></button>
         <select id="favorites"></select>
         <button id="runList" disabled>▶</button>
@@ -223,20 +227,36 @@
       <h2>人氣試聽</h2>
       <div id="samples" aria-label="精選試聽"></div>
     </section>
+    <dialog id="studio" aria-labelledby="studioTitle">
+      <div class="quizHead"><h2 id="studioTitle"></h2><button id="studioClose">×</button></div>
+      <section id="piano">
+        <div class="instrument"><div id="mascot"></div><select id="instrument"></select></div>
+        <div id="keys"></div>
+      </section>
+      <section id="scenes" hidden>
+        <div id="places"><button id="forest"></button><button id="farm"></button></div>
+        <div id="channels"></div>
+        <button id="ambience"></button>
+      </section>
+      <label class="master"><span></span><input type="range" id="master" min="0" max="100" value="45"><output>45%</output></label>
+      <div id="soundMessage" role="status"></div>
+    </dialog>
     <dialog id="quiz" aria-labelledby="quizTitle">
       <div class="quizHead">
         <h2 id="quizTitle"></h2>
         <button id="quizClose" autofocus>×</button>
       </div>
-      <div class="quizStats"><b id="round"></b><span id="points"></span></div>
+      <div id="difficulty"><button></button><button></button><button></button></div>
+      <div class="quizStats"><b id="round"></b><span id="streak"></span><span id="points"></span></div>
       <button id="listen"></button>
       <div id="answers"></div>
       <div id="result" role="status"></div>
       <button id="advance" disabled></button>
+      <div id="badges"></div>
     </dialog>
     <footer>
       <p>
-        70 種叫聲由 C++
+        120 種叫聲由 C++
         合成，動物溝通效果尚未驗證。請先調低音量，動物若有不安請立即停止。
       </p>
       <div>
@@ -248,8 +268,8 @@
         ><a href="#top">回到頂端 ↑</a>
       </div>
     </footer>
-    <script src="pets.js?v=plush41"></script>
-    <script src="web/languages.js?v=plush41"></script>
-    <script src="web/landing.js?v=plush41"></script>
+    <script src="pets.js?v=stage50"></script>
+    <script src="web/languages.js?v=stage50"></script>
+    <script src="web/landing.js?v=stage50"></script>
   </body>
 </html>
