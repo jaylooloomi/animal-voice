@@ -77,22 +77,48 @@ inline void render(std::vector<float> &out, int index, double pitch,
   constexpr double tau = 6.283185307179586, sr = 48000.;
   const double shape = take - 2,
                mix = std::min(.99, v.noise * (.76 + 1.4 * air));
-  double slow = 0, fast = 0;
+  // Mouse-like whistles and chick calls use a lighter, narrow-band source.
+  // The two dry contact sounds use pairs of damped transients instead.
+  const bool click = (animal == 0 && type == 4) || (animal == 1 && type == 7) ||
+                     (animal == 4 && type == 6);
+  const bool whistle = animal == 1 || animal == 3 || (animal == 2 && type == 5);
+  const bool reed = animal == 2 && !whistle;
+  double slow = 0, fast = 0, mid = 0;
+  const double registerOffset = .025 * noise();
   for (int j = 0; j < v.count; ++j) {
     const double scale = 1 + .045 * shape + .045 * noise() - .026 * j;
     int n = int(sr * duration * v.length * (1 - .065 * shape + .075 * noise()));
     if (j)
       out.resize(out.size() + int(sr * v.gap * duration * (1 + .125 * noise())),
                  0);
+    const double phrase = v.count == 1 ? .5 : double(j) / (v.count - 1);
+    const double pitchStep = (reed      ? -.12
+                              : whistle ? .07
+                                        : -.04) *
+                             (phrase - .5);
+    const double onset = .085 + .05 * noise(), roughRate = 27 + 6 * noise();
+    const double seconds = n / sr, ampStep = 1 + .1 * noise();
     double phase = 0, wander = 0;
     for (int k = 0; k < n; ++k) {
       const double u = double(k) / n, t = k / sr, bell = std::sin(u * tau / 2);
       wander += .009 * (noise() - wander);
       const double vibrato = std::sin(tau * t * (12 + take) + 4 * u);
-      const double hz =
-          v.hz * pitch * scale *
-          (1 + (v.end - 1) * u + (.19 + .06 * shape) * bell) *
-          (1 + drift * (.18 * vibrato + .65 * wander) + .002 * noise());
+      double hz = v.hz * pitch * scale *
+                  (1 + (v.end - 1) * u + (.19 + .06 * shape) * bell) *
+                  (1 + drift * (.18 * vibrato + .65 * wander) + .002 * noise());
+      // Beak opening and breath pressure evolve independently of the base
+      // contour.
+      if (whistle) {
+        const double glide = animal == 3 ? .22 : .12;
+        hz *= 1 + glide * std::sin(tau * u) * bell - .09 * std::exp(-40 * u) +
+              (.006 + .02 * drift) * std::sin(tau * t * (43 + 7 * shape));
+      } else if (reed) {
+        hz *= 1 - .15 * std::exp(-21 * u) - .07 * u +
+              .027 * std::sin(tau * t * roughRate);
+      } else {
+        hz *= 1 + .03 * std::sin(tau * t * roughRate) + .16 * wander;
+      }
+      hz *= 1 + pitchStep + registerOffset;
       phase += tau * hz / sr;
       double voiced = 0;
       const int harmonics = animal == 2                  ? 34
@@ -120,13 +146,50 @@ inline void render(std::vector<float> &out, int index, double pitch,
       const double white = noise();
       slow += .048 * color * (white - slow);
       fast += (animal == 4 ? .28 : .52) * color * (white - fast);
-      const double rustle = (fast - slow) * (1 + .35 * std::sin(phase));
-      double env = std::pow(bell, animal == 3 ? .85 : .53) *
-                   std::exp(-u * (animal == 2 ? 1.8 : .53));
-      if (type == 4 || type == 9)
-        env *= .78 + .22 * std::sin(tau * t * (27 + shape));
-      if (animal == 0 && type == 4)
-        env *= std::exp(-6 * u);
+      mid += .11 * color * (white - mid);
+      const double grain =
+          std::sin(tau * t * roughRate + 2 * std::sin(tau * t * 6));
+      double rustle = (fast - slow) * (1 + .35 * std::sin(phase));
+      if (animal == 4) {
+        // Nasal huffs have a turbulent leading edge and a darker decaying tail.
+        rustle = (mid - slow) * (1.6 + .62 * grain) +
+                 (fast - mid) * std::exp(-7 * u);
+        voiced *= .64 + .31 * grain;
+      } else if (animal == 0) {
+        rustle = .9 * (mid - slow) + .24 * (fast - mid);
+        voiced *= .81 + .18 * grain + .11 * std::sin(.5 * phase);
+      } else if (reed) {
+        voiced *= .85 + .2 * std::sin(.5 * phase) + .09 * grain;
+        rustle *= .43 + .6 * std::exp(-9 * u);
+      } else {
+        rustle *= .11 + .68 * std::exp(-22 * u) + .37 * std::pow(u, 5);
+        voiced += .063 * bell * std::sin(phase * (animal == 3 ? 1.51 : 1.92));
+      }
+      double env;
+      if (click) {
+        const double hit = t - .36 * seconds;
+        const double strike =
+            std::exp(-t * 330) + (hit < 0 ? 0 : .48 * std::exp(-hit * 440));
+        voiced = strike * (std::sin(tau * t * 1830 * color) +
+                           .4 * std::sin(tau * t * 3310 * color));
+        rustle = white * strike;
+        env = std::min(1., t * 2400) * std::min(1., (seconds - t) * 1200);
+      } else {
+        const double attack = reed          ? .045
+                              : whistle     ? onset
+                              : animal == 4 ? .065
+                                            : .13;
+        env = (1 - std::exp(-3 * u / attack)) *
+              std::pow(1 - u, reed ? 1.45 : .63) *
+              (1 + .28 * bell + .08 * grain * (whistle ? .18 : 1.));
+        if (whistle)
+          env *= std::pow(bell, .48);
+        if (animal == 4)
+          env *= .67 + .33 * std::exp(-10 * u);
+        if (type == 4 || type == 9)
+          env *= .8 + .2 * grain;
+      }
+      env *= ampStep * std::min(1., (n - 1 - k) / 72.);
       out.push_back(
           float(env * std::pow(.907, j) * ((1 - mix) * voiced + mix * rustle)));
     }

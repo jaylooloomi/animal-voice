@@ -434,27 +434,84 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 
-// Inline vector portraits also work in a downloaded, single-file instrument.
-function animalArt(group, variant) {
-  const [fur, shadow, cheek] = [
-    ["#fffaf2","#dfb4aa","#ffabae"],["#ffd69a","#b36532","#fff4df"],
-    ["#fffceb","#d5ba97","#ffb780"],["#fff58a","#f5a517","#ff9b48"],
-    ["#ffddae","#9e573d","#ff9992"]
-  ][group-7];
-  const bird=group===9||group===10, id="coat"+group+"v"+variant;
-  const closed=[2,4,8].includes(variant);
+// The pile is procedural so the same layered puppet works in the offline HTML.
+let puppetSerial = 0;
+function animalArt(group, variant=0) {
+  const id="plush"+(++puppetSerial);
+  const [light,coat,rim]=[
+    ["#ffda97","#f99a39","#ad4f20"],["#aad9ff","#548adb","#263872"],
+    ["#ffedd1","#dd985c","#934522"],["#fff","#fff3ed","#d1aaa0"],
+    ["#f5c08b","#ce8645","#854023"],["#fffbd4","#ffdd52","#d38a25"],
+    ["#fff9f0","#eca153","#9f4b28"],["#fff","#fff1e8","#cd948d"],
+    ["#fff3cd","#efaf66","#ae5726"],["#fff","#fffcdb","#cf9b54"],
+    ["#fffcc2","#ffdf46","#e49319"],["#fff0ce","#f7d19c","#a85c35"]
+  ][group];
+  const bird=[1,3,5,9,10].includes(group);
   const tilt=[0,7,-6,4,0,-9,10,-4,5,-8][variant];
-  const pair=shape=>shape+'<g transform="translate(160 0) scale(-1 1)">'+shape+'</g>';
-  const ears=group===7 ? pair('<ellipse cx="54" cy="43" rx="16" ry="37" fill="'+fur+'"/><ellipse cx="54" cy="40" rx="9" ry="26" fill="'+cheek+'"/>'):
-    group===8 ? pair('<circle cx="40" cy="49" r="22" fill="#b97344"/><circle cx="40" cy="49" r="15" fill="#f9aa91"/>'):
-    group===11 ? '<path fill="#894f36" d="M13 103L3 70 20 73 14 42 35 52 32 22 57 40 65 13 82 37 97 17 105 41 131 27 126 54 149 45 142 71 156 70 146 106Z"/>':
-    '<path d="M69 52Q43 15 84 37Q81 10 102 27L88 50" fill="'+shadow+'"/>';
-  const eyes=closed ? '<path d="M42 83q10-11 20 0" fill="none" stroke="#3d2729" stroke-width="5" stroke-linecap="round"/>':
-    '<ellipse cx="52" cy="81" rx="7" ry="9" fill="#30202a"/><circle cx="50" cy="78" r="2.5" fill="white"/>';
-  const beak=bird ? '<ellipse cx="80" cy="97" rx="'+(group===9?24:13)+'" ry="11" fill="#eb761d"/><path d="M63 96Q80 73 97 96Q80 103 63 96" fill="#ffb22e"/>':
-    '<ellipse cx="80" cy="92" rx="8" ry="5" fill="#603332"/><path d="M68 101q6 6 12-5 6 11 12 5" fill="none" stroke="#603332" stroke-width="3"/>';
-  return '<svg viewBox="0 0 160 140"><defs><radialGradient id="'+id+'" cx=".38" cy=".28" r=".78"><stop stop-color="'+fur+'"/><stop offset=".7" stop-color="'+fur+'"/><stop offset="1" stop-color="'+shadow+'"/></radialGradient></defs><g transform="rotate('+tilt+' 80 75)">'+ears+
-    '<path fill="url(#'+id+')" d="M15 94C15 23 145 16 145 94C145 141 15 141 15 94"/>'+
-    pair('<ellipse cx="36" cy="99" rx="12" ry="7" opacity=".65" fill="'+cheek+'"/>'+eyes)+
-    (variant%3===0?'<ellipse cx="80" cy="105" rx="9" ry="11" fill="#aa4740"/>':'')+beak+'</g></svg>';
+  const fill=name=>'url(#'+id+name+')';
+  const ellipse=(x,y,a,b,c,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'" '+extra+'/>';
+  const shape=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>';
+  const pair=s=>s+'<g transform="translate(160 0) scale(-1 1)">'+s+'</g>';
+  const gradient=(name,a,b,c)=>'<radialGradient id="'+id+name+'" cx=".38" cy=".27" r=".77"><stop stop-color="'+a+'"/><stop offset=".54" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
+  const fur=fill('coat'),cream=fill('milk'),pink=fill('rose');
+  let ears=ellipse(40,57,21,22,fur)+ellipse(40,57,13,14,pink);
+  if(group===7) ears='<g transform="rotate(-14 55 62)">'+ellipse(55,41,15,36,fur)+ellipse(55,42,9,27,pink)+'</g>';
+  if(group===0) ears=shape('M20 79Q17 5 35 22L68 48Z',fur)+shape('M28 62L30 32L53 49Z',pink);
+  if(group===2) ears=ellipse(32,77,21,36,fill("brown"),'transform="rotate(26 32 77)"');
+  if(bird) ears=shape('M73 56Q49 21 77 35Q76 12 92 25L85 55',fur);
+  if(group===11){
+    ears='';
+    for(let i=0;i<17;i++) ears+='<g transform="rotate('+(-100+i*12.5)+' 80 93)">'+shape('M57 63Q58 43 74 '+(16+6*(i%2))+'Q91 34 95 65Z',fill('brown'))+'</g>';
+  }
+  const muzzle=bird?'':pair(ellipse(67,102,23,18,cream));
+  const eyes=[2,4,8].includes(variant)?'<path d="M43 85Q51 73 60 82" fill="none" stroke="#462722" stroke-linecap="round" stroke-width="5"/>':
+    ellipse(52,80,7,9,fill("eye"))+ellipse(50,77,2.1,2.5,'white');
+  const lip=bird?ellipse(80,97,group===9?23:14,8,fill('bill')):
+    ellipse(80,94,group===11?10:7,5,group===7?pink:fill("eye"));
+  const mouth=ellipse(80,105,11,11,"#69222b")+ellipse(80,110,8,5,"#ff8a86");
+  const bib=[0,2,6,8,11].includes(group)?shape('M21 102Q37 87 58 92Q76 50 92 84Q132 89 139 104Q125 129 80 129Q33 128 21 102',cream):'';
+  return '<svg aria-hidden="true" viewBox="0 0 160 140"><defs>'+
+    gradient("coat",light,coat,rim)+gradient("milk","#fffefa","#fff1d9","#d8ac86")+
+    gradient("brown","#c08960","#894a2e","#46291e")+gradient("rose","#ffd1c3","#ff9888","#bc5d4d")+
+    gradient("bill","#ffe880","#ffa429","#e46519")+gradient("eye","#613e35","#321d20","#140a11")+
+    '<filter id="'+id+'pile" color-interpolation-filters="sRGB"><feTurbulence baseFrequency=".53" numOctaves="3" type="fractalNoise" seed="8" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="wool"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="wool" operator="in"/><feBlend in2="wool" mode="overlay"/></filter></defs>'+
+    '<g transform="rotate('+tilt+' 80 75)"><g filter="'+fill("pile")+'">'+
+    (group===11?ears:pair('<g class="ear">'+ears+'</g>'))+
+    shape("M15 94C15 24 145 20 145 94C145 143 15 143 15 94",fur)+bib+muzzle+
+    pair(ellipse(36,97,10,6,pink,'opacity=".64"'))+'</g>'+
+    pair('<g class="lid">'+eyes+'</g>')+
+    '<g class="jaw" style="--rest:'+(variant%3===0?.69:.12)+'">'+mouth+'</g>'+lip+'</g></svg>';
+}
+
+const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
+const puppetStyle=document.createElement("style");
+puppetStyle.textContent=`
+.jaw{transform-origin:80px 97px;transform:scaleY(var(--rest))}
+.performing{background-image:none!important}
+.performing svg{display:block;width:100%;height:100%}
+.performing .jaw{transform:scaleY(var(--jaw));transition:transform 55ms linear}
+.performing .lid{transform-origin:52px 81px;animation:blink 1.3s .07s infinite}
+.performing .ear{transform-origin:52px 62px;animation:flick .34s ease-in-out alternate infinite}
+@keyframes blink{0%,10%,22%,100%{transform:scaleY(1)}16%{transform:scaleY(.1)}}
+@keyframes flick{from{transform:rotate(4deg)}to{transform:rotate(-11deg)}}
+@media(prefers-reduced-motion:reduce){.performing *{animation:none!important;transition:none!important}}
+`;
+document.head.append(puppetStyle);
+function perform(el,index,energy){
+  if(!el || motionPreference.matches)return;
+  if(!el.classList.contains("performing")){
+    if(!el.firstElementChild){
+      el.innerHTML=animalArt(Math.floor(index/50),Math.floor(index/5)%10);
+      el.dataset.temporary="1";
+    }
+    el.classList.add("performing");
+  }
+  el.style.setProperty("--jaw",.09+.91*Math.sqrt(Math.min(1,energy)));
+}
+function restPuppets(){
+  document.querySelectorAll(".performing").forEach(el=>{
+    el.classList.remove("performing");
+    el.style.removeProperty("--jaw");
+    if(el.dataset.temporary){el.replaceChildren();delete el.dataset.temporary}
+  });
 }

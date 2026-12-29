@@ -26,6 +26,12 @@ function gain(id) {
   );
 }
 function report(message, id = "") {
+  if ($("#quiz").open) {
+    $("#listen").textContent = (current ? "■ "+tr("stop").replace("■","").trim() : "▶︎ "+gameText("hear"));
+    if (message==="請調高音量" || message==="無法播放" || message.startsWith("合成失敗"))
+      $("#result").textContent=tr(message.startsWith("合成失敗")?"error":message);
+    return;
+  }
   lastMessage = [message, id];
   info.toggleAttribute(
     "data-alert",
@@ -55,6 +61,7 @@ function update() {
 level.oninput = $("#match").onchange = update;
 
 function halt(message = "點選試聽", id = "") {
+  restPuppets();
   clearTimeout(nextClip);
   const prev = current;
   current = null;
@@ -94,8 +101,13 @@ window.addEventListener("pagehide", () => halt());
 function started(clip) {
   if (clip !== current) return;
   clip.started = true;
-  selectedId = clip.id;
-  refreshShelf();
+  if(clip.quiz){
+    game.heard=true;
+    $("#answers").querySelectorAll("button").forEach(b=>b.disabled=!!game.pick);
+  }else{
+    selectedId = clip.id;
+    refreshShelf();
+  }
   const startTime = context?.currentTime;
   function animate() {
     if (clip !== current) return;
@@ -104,12 +116,14 @@ function started(clip) {
     const progress = Math.min(1, time / duration) || 0;
     document.querySelectorAll("button.active").forEach(el => {
       el.style.setProperty("--played", progress * 100 + "%");
+      const energy=waveforms[clip.id][Math.min(51,Math.floor(progress*52))]/100;
+      perform(el.querySelector(".toy"),petIndex.get(clip.id),energy);
     });
     clip.frame = requestAnimationFrame(animate);
   }
   animate();
   const index = petIndex.get(clip.id);
-  if (index !== undefined) {
+  if (!clip.quiz && index !== undefined) {
     const animal = Object.keys(categories)[Math.floor(index / 50)];
     lastPlayed.set(animal, (index % 50) + 1);
     if (animal === group) updateDesignCall();
@@ -135,6 +149,7 @@ function finished(clip) {
 function failed(clip) {
   if (clip !== current) return;
   halt("無法播放", clip.id);
+  if(clip.quiz)return;
   const message = $("#audioError");
   message.hidden = false;
   const link = message.querySelector("a");
@@ -210,9 +225,9 @@ function play(id, button) {
     return;
   }
   const url = petURL;
-  const clip = { id, url, abort: new AbortController() };
+  const clip = { id, url, quiz:button.id==="listen", abort: new AbortController() };
   current = clip;
-  document.querySelectorAll('[data-call="' + id + '"]').forEach((el) => {
+  if(!clip.quiz) document.querySelectorAll('[data-call="' + id + '"]').forEach((el) => {
     el.classList.add("active");
     el.setAttribute("aria-pressed", "true");
   });
@@ -323,7 +338,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=voices30&lang=" +
+    "synth.html?v=plush41&lang=" +
     locale +
     "&animal=" +
     animal +
@@ -508,6 +523,7 @@ const animalName = (id, lang = locale) =>
 let localized = false;
 function localize(lang) {
   locale = lang;
+  drawQuiz();
   document.title = tr("banner") + " · Voice of All Things";
   $('meta[name="description"]').content = tr("footer");
   $("h1").setAttribute("aria-label", tr("banner"));
@@ -572,7 +588,7 @@ function localize(lang) {
     $(".primary").href = synthLink(target.get("animal"), target.get("preset"));
   localized = true;
   report(...lastMessage);
-  if (current)
+  if (current && !current.quiz)
     document
       .querySelectorAll('[data-call="' + current.id + '"]')
       .forEach((el) => {
@@ -631,4 +647,84 @@ $("#runList").onclick = () => {
   const [id,...rest] = $("#reverse").checked ? [...favorites].reverse() : favorites;
   playSaved(id, rest);
 };
+
+// One round per species, with a separate shuffle for the four answer positions.
+const gameCopy={
+  title:["猜猜我是誰","Guess the animal","鳴き声クイズ","동물 소리 퀴즈","猜猜我是谁","¿Qué animal es?","Quel animal ?","Tierquiz","Que animal é?","Tebak hewan","Đoán con vật","ทายเสียงสัตว์"],
+  hear:["聽叫聲","Listen","聴く","듣기","听叫声","Escuchar","Écouter","Anhören","Ouvir","Dengar","Nghe","ฟัง"],
+  next:["下一題","Next","次へ","다음","下一题","Siguiente","Suivant","Weiter","Próxima","Lanjut","Tiếp","ถัดไป"],
+  again:["再玩一次","Play again","もう一度","다시 하기","再玩一次","Otra vez","Rejouer","Nochmal","De novo","Lagi","Chơi lại","เล่นอีก"],
+  close:["關閉","Close","閉じる","닫기","关闭","Cerrar","Fermer","Schließen","Fechar","Tutup","Đóng","ปิด"],
+};
+const gameText=key=>gameCopy[key][languages.indexOf(locale)];
+const quiz=$("#quiz");
+let game;
+function shuffle(list){
+  const items=list.slice();
+  for(let i=items.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [items[i],items[j]]=[items[j],items[i]];
+  }
+  return items;
+}
+function beginQuiz(){
+  game={deck:shuffle(Object.keys(categories)).slice(0,5),score:0,round:0};
+  nextQuestion();
+}
+function nextQuestion(){
+  halt();
+  const animal=game.deck[game.round++];
+  const slots=curated[animal];
+  game.id=animal+String(slots[Math.floor(Math.random()*slots.length)]).padStart(2,"0");
+  game.animal=animal;
+  game.pick=null;
+  game.heard=false;
+  const others=shuffle(Object.keys(categories).filter(x=>x!==animal));
+  game.options=shuffle([animal,...others.slice(0,3)]);
+  drawQuiz();
+  $("#listen").focus();
+}
+function drawQuiz(){
+  $("#quizOpen").textContent="♫  "+gameText("title");
+  if(!quiz.open)return;
+  $("#quizTitle").textContent=gameText("title");
+  $("#quizClose").setAttribute("aria-label",gameText("close"));
+  $("#round").textContent=game.round+" / 5";
+  $("#points").textContent="★ "+game.score;
+  $("#listen").textContent="▶︎ "+gameText("hear");
+  $("#result").textContent=game.pick?
+    (game.pick===game.animal?"✓ ":"✗ → ")+animalName(game.animal)+(game.round===5?"  ·  ★ "+game.score+"/5":""):"";
+  $("#advance").textContent=gameText(game.round===5?"again":"next");
+  $("#advance").disabled=!game.pick;
+  $("#answers").replaceChildren(...game.options.map(key=>{
+    const b=document.createElement("button");
+    b.append($("#"+key+" .toy").cloneNode(true),document.createTextNode(animalName(key)));
+    b.disabled=!game.heard||!!game.pick;
+    if(game.pick && key===game.animal)b.className="correct";
+    else if(game.pick===key)b.className="wrong";
+    b.onclick=()=>{
+      if(!game.heard||game.pick)return;
+      halt();
+      game.pick=key;
+      if(key===game.animal)game.score++;
+      drawQuiz();
+      $("#advance").focus();
+    };
+    return b;
+  }));
+}
+$("#quizOpen").onclick=()=>{
+  halt();
+  quiz.showModal();
+  beginQuiz();
+};
+$("#listen").onclick=()=>{
+  if(current){halt();return}
+  if(!game.pick)$("#result").textContent="";
+  play(game.id,$("#listen"));
+};
+$("#advance").onclick=()=>game.round===5?beginQuiz():nextQuestion();
+$("#quizClose").onclick=()=>quiz.close();
+quiz.onclose=()=>{halt();game=null};
 bindLanguage(localize);
+if(location.hash==="#quiz")$("#quizOpen").click();
