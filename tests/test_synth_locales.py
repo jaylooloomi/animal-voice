@@ -10,6 +10,11 @@ snapshot = """async () => {
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
   let boxes={},errors=[]
   if(document.documentElement.scrollWidth>innerWidth || document.body.scrollWidth>innerWidth)errors.push("page overflows")
+  const select=document.getElementById('call'),style=getComputedStyle(select)
+  const ctx=document.createElement('canvas').getContext('2d')
+  ctx.font=style.font
+  const space=select.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
+  if(callNames[document.documentElement.lang].some(text=>ctx.measureText(text).width>space+1))errors.push('call name clipped')
   let controls=[...document.querySelectorAll("header a, #lang, button, input[type=range], #call, #buttons, #animals, nav, figure, canvas, main, aside, article, #knobs, .files")]
   controls.forEach((el,i)=>{
     let name=el.id||el.className||el.tagName+i
@@ -42,7 +47,7 @@ with sync_playwright() as p:
         """()=>{for (const [id,v] of [['volume',38],['p0',1.17],['p5',789]]){let e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}}"""
     )
     original = page.evaluate(snapshot)["state"]
-    for width in (320, 375, 560, 768, 801, 1024, 1440):
+    for width in (320, 375, 560, 768, 801, 881, 1024, 1440):
         page.set_viewport_size({"width": width, "height": 850})
         for lang in ("zh-Hant", "en", "ja", "ko"):
             page.select_option("#lang", value=lang)

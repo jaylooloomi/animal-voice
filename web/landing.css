@@ -1562,6 +1562,9 @@ main .label {
   .filters .volume {
     font-size: 13px;
   }
+  .filters {
+    grid-template-columns: 1.08fr 1fr;
+  }
   #length {
     font-size: 13px;
     padding-left: 5px;

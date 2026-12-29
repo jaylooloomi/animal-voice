@@ -292,7 +292,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=lang16&lang=" +
+    "synth.html?v=audit17&lang=" +
     locale +
     "&animal=" +
     animal +
@@ -383,10 +383,11 @@ function show(next, translating = false) {
       ),
     );
   }
-  $("#count").textContent = tr(expanded ? "takes" : "count").replace(
-    "#",
-    grid.children.length,
-  );
+  const total = grid.children.length;
+  $("#count").textContent =
+    locale === "en" && total === 1
+      ? (expanded ? "1 take" : "1 call")
+      : tr(expanded ? "takes" : "count").replace("#", total);
   empty.hidden = grid.children.length > 0;
   if (empty.hidden) return;
   const reset = empty.querySelector("button");
@@ -506,11 +507,13 @@ const animalName = (id, lang = locale) =>
   translations.species[languages.indexOf(lang)].split(",")[
     Object.keys(categories).indexOf(id)
   ];
+let localized = false;
 function localize(lang) {
   locale = lang;
   document.title = tr("banner") + " · Voice of All Things";
   $('meta[name="description"]').content = tr("footer");
   $("h1").setAttribute("aria-label", tr("banner"));
+  $("h1 img").alt = tr("banner");
   $("textPath").textContent = tr("banner");
   for (const [selector, key] of Object.entries({
     ".brand b": "brand",
@@ -567,8 +570,9 @@ function localize(lang) {
   });
   const target = new URL($(".primary").href).searchParams;
   show(group, true);
-  if (target.has("animal"))
+  if (localized && target.has("animal"))
     $(".primary").href = synthLink(target.get("animal"), target.get("preset"));
+  localized = true;
   report(...lastMessage);
   if (current)
     document

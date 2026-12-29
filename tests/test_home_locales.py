@@ -22,7 +22,7 @@ with sync_playwright() as p:
     hit = t.tap if mobile else t.click
     hit("#parrot")
     problems = []
-    for w in [320, 375, 560, 768, 801, 1024, 1440]:
+    for w in [320, 375, 560, 768, 801, 881, 1024, 1440]:
         t.set_viewport_size(dict(width=w, height=830))
         issues = t.evaluate("""()=>{
    const out=[],pick=document.querySelector('#lang')
@@ -35,6 +35,11 @@ with sync_playwright() as p:
     let ref
     for(const lang of ['zh-Hant','en','ja','ko']){
      pick.value=lang;pick.dispatchEvent(new Event('change'))
+     const select=document.getElementById('length'),style=getComputedStyle(select)
+     const ctx=document.createElement('canvas').getContext('2d')
+     ctx.font=style.font
+     const space=select.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
+     if(Array.from(select.options,o=>o.text).some(text=>ctx.measureText(text).width>space+1))out.push(lang+' duration clipped')
      if(document.documentElement.lang!==lang || document.documentElement.scrollWidth>innerWidth)out.push(lang+' page')
      let curr=boxes()
      if(!ref)ref=curr
