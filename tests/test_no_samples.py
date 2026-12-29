@@ -13,6 +13,7 @@ with tempfile.TemporaryDirectory() as temp:
         "web/languages.js",
         "tools/build_web.py",
         "src/browser.cpp",
+        "src/companions.h",
         "src/procedural.h",
         "src/engine.h",
         "src/articulation.h",

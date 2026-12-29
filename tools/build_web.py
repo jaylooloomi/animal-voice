@@ -31,6 +31,8 @@ with tempfile.TemporaryDirectory() as tmp:
         Path("src/procedural.h").read_text().split("Call pets[] = {")[1].split("};")[0]
     )
     names = json.dumps(re.findall(r'\{"([^"]+)"', source), ensure_ascii=False)
+    extra = html.split("const companionNames = ",1)[1].split(";",1)[0]
+    names = json.dumps(json.loads(names) + json.loads(extra)["zh-Hant"], ensure_ascii=False)
     initial = re.search(r"const names=(\[.*?\])",html)[1]
     html = html.replace("PET_NAMES", names)
     html = html.replace("FACE_SHEET", b64encode(Path("assets/faces.webp").read_bytes()).decode())

@@ -1,24 +1,38 @@
 # 動物之聲 · Voice of All Things
 
-[開啟首頁](https://jaylooloomi.github.io/voice-of-all-things/?v=audit17) · [調音與 WAV 匯出](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=audit17) · [350 組播放紀錄](reports/library-v7.csv)
+[開啟首頁](https://jaylooloomi.github.io/voice-of-all-things/?v=voices30) · [調音與 WAV 匯出](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30) · [原有 350 組播放紀錄](reports/library-v7.csv)
 
-**7 類動物、70 種音型、350 組純合成預設。** 首頁、離線網頁合成器與預設 C++ 建置不讀取動物錄音、錄音切片或錄音重建模型。首頁每種音型只列一個[代表音](reports/curation.csv)。切換「全部版本」可聽每種音型的 5 個版本，也能直接搜尋原編號。先調低裝置音量，讓動物能自由離開。尚未驗證動物語意或溝通效果。
+**網頁版提供 12 類動物、120 種音型、600 組純合成預設。** 首頁、離線網頁合成器與預設 C++ 建置不讀取動物錄音、錄音切片或錄音重建模型。首頁每種音型只列一個代表音。切換「全部版本」可聽每種音型的 5 個版本，也能直接搜尋原編號。先調低裝置音量，讓動物能自由離開。尚未驗證動物語意或溝通效果。
 
 另有兩個[獨立 C++ 發聲模型](docs/SOLO.md)。編譯後執行 `./synth meow --seed 42 --match` 或 `./synth bark --seed 42 --match`，即可在 exports 取得新版試聽音檔。網頁與命令列的 feline05、dog03 也使用這兩個模型。
 
 | 直接調音 | 編號 | 音型舉例 |
 |---|---|---|
-| [貓咪](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=audit17&animal=cat) | feline01–50 | 上揚喵聲、尾音鼻腔共鳴、呼嚕 |
-| [白文鳥](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=audit17&animal=java) | java01–50 | 雙啾、跳音、快速碎鳴 |
-| [鸚鵡](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=audit17&animal=parrot) | parrot01–50 | 01–25 虎皮鸚鵡、26–50 玄鳳鸚鵡 |
-| [通用鳥鳴](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=audit17&animal=bird) | avian01–50 | 滑音、哨音、轉音，不指定鳥種 |
-| [狗狗](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=audit17&animal=dog) | dog01–50 | 短吠、低吼、長嚎 |
-| [水豚](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=audit17&animal=capy) | capy01–50 | 輕哨、低咕、短吠 |
-| [天竺鼠](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=audit17&animal=guinea) | guinea01–50 | 長咻、碎咕、顫叫 |
+| [貓咪](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=cat) | feline01–50 | 上揚喵聲、尾音鼻腔共鳴、呼嚕 |
+| [白文鳥](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=java) | java01–50 | 雙啾、跳音、快速碎鳴 |
+| [鸚鵡](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=parrot) | parrot01–50 | 01–25 虎皮鸚鵡、26–50 玄鳳鸚鵡 |
+| [通用鳥鳴](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=bird) | avian01–50 | 滑音、哨音、轉音，不指定鳥種 |
+| [狗狗](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=dog) | dog01–50 | 短吠、低吼、長嚎 |
+| [水豚](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=capy) | capy01–50 | 輕哨、低咕、短吠 |
+| [天竺鼠](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=guinea) | guinea01–50 | 長咻、碎咕、顫叫 |
+| [兔子](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=rabbit) | rabbit01–50 | 短咕、磨牙、鼻息 |
+| [倉鼠](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=hamster) | hamster01–50 | 短吱、連吱、磨齒 |
+| [鴨子](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=duck) | duck01–50 | 雙嘎、短鼻音、幼鴨鳴 |
+| [小雞](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=chick) | chick01–50 | 連續啾、呼喚、低啾 |
+| [刺蝟](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=hedgehog) | hedgehog01–50 | 噴氣、吸鼻、呼嚕 |
+
+## 網頁版 3.0
+
+- 播放時可看角色動作與波形進度。按 ♡ 收藏剛才選取的編號，從收藏選單重播，或按 ▶ 依序播放。收藏至少兩個聲音後可設定間隔與逆序。停止鍵或 Esc 會取消待播項目。收藏儲存在目前瀏覽器，清除網站資料會一併刪除。
+- 首次連線開啟後，等瀏覽器下載完成即可離線使用首頁和合成器。可透過支援安裝的瀏覽器加入主畫面。另可直接下載合成器 HTML 單檔使用。
+- 支援繁中、簡中、英、日、韓、西、法、德、葡、印尼、越南、泰語。初次使用依瀏覽器偏好選擇，也能用網址指定語言，例如 `?lang=ja`。
+- 合成器可在 A 和 B 分別選擇聲音，再勾選混音。滑桿控制兩者的比例，匯出 WAV 會包含混音結果。分享按鈕會複製含設定的連結，收件者開啟時不會自動播放。舊版 JSON 仍可載入。
+- 聲音實驗室使用 2,048 點 Hann 視窗分析峰值附近的音訊。圖上顯示 0–12 kHz 頻帶內的相對幅度、最強頻率和整段 RMS。最強頻率未必是基頻。
+- V3 實驗音色預設關閉。勾選後，C++ 會加入發聲時序微變、呼吸噪音與動態共鳴。可隨時取消勾選還原。新增的五種動物及 V3 尚未做真人盲測。下列歷史比對與原生 CLI 的音庫範圍是原有 350 組。
 
 ## 從試聽接著調音
 
-音庫播放後，按「調整第 37 組」等連結，就能在合成器打開相同動物和編號。合成器的 A、B 可分別儲存兩組調音參數，切換時會更新動物圖示與波形。例如[直接開啟白文鳥第 37 組](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=audit17&animal=java&preset=37)。連結可指定 1 到 50，未指定或超出範圍時貓咪開啟第 05 組，其他動物開啟第 03 組。WAV 與 JSON 檔名含 A/B 版本及調音參數。
+音庫播放後，按「調整第 37 組」等連結，就能在合成器打開相同動物和編號。合成器的 A、B 可分別儲存兩組調音參數，切換時會更新動物圖示與波形。例如[直接開啟白文鳥第 37 組](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=voices30&animal=java&preset=37)。連結可指定 1 到 50，未指定或超出範圍時貓咪開啟第 05 組，其他動物開啟第 03 組。WAV 與 JSON 檔名含 A/B 版本及調音參數。
 
 ## V7 試聽音庫
 
@@ -60,6 +74,13 @@ python3 tools/build_web.py /path/to/wasi-sdk/bin/clang++
 python3 tests/test_no_samples.py /path/to/wasi-sdk/bin/clang++
 python3 tests/test_synth_web.py
 python3 tests/test_web.py
+node tests/test_expansion.js
+# 先在另一個終端執行 python3 -m http.server 8071 --bind 127.0.0.1
+python3 tests/test_install.py
+python3 tests/test_mix.py
+python3 tests/test_lab.py
+python3 tests/test_home_locales.py http://127.0.0.1:8071/ chromium
+python3 tests/test_synth_locales.py http://127.0.0.1:8071/synth.html chromium
 ~~~
 
 `test_no_samples.py` 在空目錄中只複製 C++ 原始碼、網頁模板與建置腳本，重建並逐位元核對 `synth.html` 和 `pets.js`。瀏覽器測試在 Chromium 桌面與 WebKit 觸控模擬中逐張核對音庫播放器 WAV。未測實體手機及喇叭。

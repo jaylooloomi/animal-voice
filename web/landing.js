@@ -55,14 +55,17 @@ function update() {
 level.oninput = $("#match").onchange = update;
 
 function halt(message = "點選試聽", id = "") {
+  clearTimeout(nextClip);
   const prev = current;
   current = null;
   document.querySelectorAll("button.active").forEach((el) => {
+    el.style.removeProperty("--played");
     el.classList.remove("active");
     el.setAttribute("aria-pressed", "false");
   });
   report(message, id);
   if (!prev) return;
+  cancelAnimationFrame(prev.frame);
   clearTimeout(prev.timeout);
   prev.abort.abort();
   if (prev.player) {
@@ -91,6 +94,20 @@ window.addEventListener("pagehide", () => halt());
 function started(clip) {
   if (clip !== current) return;
   clip.started = true;
+  selectedId = clip.id;
+  refreshShelf();
+  const startTime = context?.currentTime;
+  function animate() {
+    if (clip !== current) return;
+    const time = clip.player ? clip.player.currentTime : context.currentTime - startTime;
+    const duration = clip.player ? clip.player.duration : clip.source.buffer.duration;
+    const progress = Math.min(1, time / duration) || 0;
+    document.querySelectorAll("button.active").forEach(el => {
+      el.style.setProperty("--played", progress * 100 + "%");
+    });
+    clip.frame = requestAnimationFrame(animate);
+  }
+  animate();
   const index = petIndex.get(clip.id);
   if (index !== undefined) {
     const animal = Object.keys(categories)[Math.floor(index / 50)];
@@ -111,6 +128,8 @@ function finished(clip) {
   if (clip === current) {
     clip.source = null;
     halt("播放完畢", clip.id);
+    const [next,...rest] = clip.queue || [];
+    if (next) nextClip = setTimeout(() => playSaved(next, rest), Number($("#gap").value));
   }
 }
 function failed(clip) {
@@ -241,7 +260,7 @@ function wave(id) {
   return (
     '<svg class="wave" viewBox="0 0 260 64" preserveAspectRatio="none" aria-hidden="true"><path d="' +
     d +
-    '" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
+    '" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="played" d="' + d + '" stroke="#102552" stroke-width="3" stroke-linecap="round"/></svg>'
   );
 }
 function clip(id, html, style, label) {
@@ -274,12 +293,24 @@ for (const [id, title, portrait] of [
     ),
   );
 }
+for(const [i,id] of Object.keys(categories).entries()){
+  if(i<7)continue;
+  const b=document.createElement("button");
+  b.id=id;
+  b.innerHTML='<i class="toy friend" aria-hidden="true">'+animalArt(i,0)+'</i><b></b><span>10</span>';
+  $(".groups").append(b);
+}
 const query = $("#query"),
   lengthFilter = $("#length"),
   empty = $("#empty");
 const requested = new URLSearchParams(location.search).get("animal");
 if (Object.keys(categories).includes(requested)) group = requested;
 const curated = {
+  rabbit: [3, 8, 13, 18, 23, 28, 33, 38, 43, 48],
+  hamster: [3, 8, 13, 18, 23, 28, 33, 38, 43, 48],
+  duck: [3, 8, 13, 18, 23, 28, 33, 38, 43, 48],
+  chick: [3, 8, 13, 18, 23, 28, 33, 38, 43, 48],
+  hedgehog: [3, 8, 13, 18, 23, 28, 33, 38, 43, 48],
   cat: [5, 10, 15, 18, 24, 29, 32, 40, 45, 49],
   bird: [2, 6, 11, 19, 21, 30, 32, 40, 44, 49],
   dog: [3, 9, 13, 16, 22, 26, 31, 36, 41, 49],
@@ -292,7 +323,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=audit17&lang=" +
+    "synth.html?v=voices30&lang=" +
     locale +
     "&animal=" +
     animal +
@@ -310,7 +341,9 @@ function updateDesignCall() {
 }
 function show(next, translating = false) {
   if (!translating) halt();
+  if (next !== group || !selectedId) selectedId = next + String(lastPlayed.get(next) ?? curated[next][0]).padStart(2,"0");
   group = next;
+  refreshShelf();
   $("#category").textContent = animalName(group);
   updateDesignCall();
   $(".primary").href = $("#designCall").href;
@@ -353,14 +386,16 @@ function show(next, translating = false) {
       "parrot",
       "guinea",
       "bird",
+      "rabbit","hamster","duck","chick","hedgehog",
     ].indexOf(group);
     const face = Math.floor(preset / 5) % 10;
-    const html =
+    const portrait = animal>=7 ? '<i class="toy friend" aria-hidden="true">'+animalArt(animal,face)+'</i>' :
       '<i aria-hidden="true" class="toy" style="background-position:' +
       (face * 100) / 9 +
       "% " +
       (animal * 100) / 6 +
-      '%"></i><span class="label">' +
+      '%"></i>';
+    const html = portrait + '<span class="label">' +
       species +
       '<span class="icon"></span></span>' +
       "<small>" +
@@ -424,83 +459,46 @@ query.oninput = lengthFilter.onchange = () => show(group);
 let locale = "zh-Hant",
   lastMessage = ["", ""];
 const copy = {
-  banner: [
-    "日系可愛設計玩具音效板",
-    "Animal Soundboard",
-    "どうぶつサウンドボード",
-    "동물 사운드보드",
-  ],
-  library: ["試聽音庫", "Library", "音声一覧", "소리 목록"],
-  synth: ["開啟合成器", "Synth", "シンセ", "합성기"],
-  nav: ["主要連結", "Navigation", "ナビゲーション", "탐색"],
-  device: ["裝置音量鍵", "Device volume", "端末の音量", "기기 음량"],
-  picks: ["精選叫聲", "Picks", "おすすめ", "추천"],
-  all: ["全部版本", "All takes", "全種類", "전체"],
-  views: ["音庫顯示", "Library view", "表示方法", "보기 방식"],
-  tools: ["音庫工具", "Tools", "ツール", "도구"],
-  query: [
-    "搜尋編號或音型",
-    "Find ID or call",
-    "番号・声で検索",
-    "번호 또는 소리 검색",
-  ],
-  length: ["全部時長", "Duration", "すべての長さ", "전체 길이"],
-  短叫: ["短叫", "Short", "短い", "짧게"],
-  中段: ["中段", "Medium", "普通", "보통"],
-  長叫: ["長叫", "Long", "長い", "길게"],
-  match: ["音量匹配", "Match volume", "音量を揃える", "음량 맞춤"],
-  tune: ["調整這類聲音", "Tune sound", "音を調整", "소리 조절"],
-  slot: ["調整第 # 組", "Tune #", "番号 # を調整", "#번 조절"],
-  count: ["# 種", "# calls", "# 種", "#종"],
-  takes: ["# 段", "# takes", "# 件", "#개"],
-  popular: ["人氣試聽", "Popular calls", "人気の鳴き声", "인기 소리"],
-  footer: [
-    "70 種叫聲由 C++ 合成，動物溝通效果尚未驗證。請先調低音量，動物若有不安請立即停止。",
-    "70 calls synthesized in C++. Communication with animals is unverified. Start quietly and stop if the animal seems distressed.",
-    "C++ で合成した70種類の鳴き声です。動物との意思疎通は未検証です。音量を下げ、動物が不安そうならすぐに停止してください。",
-    "C++로 합성한 소리 70종입니다. 동물과의 소통 효과는 검증되지 않았습니다. 음량을 낮추고 동물이 불안해하면 즉시 멈추세요.",
-  ],
-  docs: ["專案說明", "Project", "プロジェクト", "프로젝트"],
-  zip: ["下載專案 ZIP", "Download ZIP", "ZIP を保存", "ZIP 다운로드"],
-  top: ["回到頂端", "Back to top", "先頭へ", "맨 위로"],
-  missing: [
-    "找不到符合的聲音。試試 01 到 50 之間的編號。",
-    "No results. Try a number from 01 to 50.",
-    "該当なし。01～50 の番号をお試しください。",
-    "결과가 없습니다. 01~50 사이의 번호를 입력하세요.",
-  ],
-  filtered: [
-    "沒有符合所選時長的聲音。",
-    "No calls match this duration.",
-    "この長さの音はありません。",
-    "선택한 길이의 소리가 없습니다.",
-  ],
-  clear: ["清除搜尋條件", "Clear search", "検索をクリア", "검색 지우기"],
-  resetLength: [
-    "清除時長限制",
-    "Clear duration",
-    "長さをリセット",
-    "길이 초기화",
-  ],
-  openWave: ["直接開啟", "Open", "開く", "열기"],
-  errorAudio: [
-    "播放失敗，請檢查媒體音量。",
-    "Playback failed. Check media volume.",
-    "再生できません。音量をご確認ください。",
-    "재생 실패. 미디어 음량을 확인하세요.",
-  ],
-  播放中: ["播放中", "Playing", "再生中", "재생 중"],
-  靜音: ["靜音", "Muted", "消音", "음소거"],
-  播放完畢: ["播放完畢", "Finished", "再生終了", "재생 완료"],
-  無法播放: ["無法播放", "Cannot play", "再生エラー", "재생 실패"],
-  請調高音量: [
-    "請調高音量",
-    "Turn up the volume",
-    "音量を上げてください",
-    "음량을 높이세요",
-  ],
-  載入中: ["載入中", "Loading", "読み込み中", "불러오는 중"],
-  已暫停: ["已暫停", "Paused", "一時停止", "일시정지"],
+  "favorite": ["收藏", "Save", "お気に入り", "즐겨찾기", "收藏", "Guardar", "Favori", "Merken", "Salvar", "Simpan", "Lưu", "บันทึก"],
+  "list": ["我的收藏", "Favorites", "お気に入り", "즐겨찾기", "我的收藏", "Favoritos", "Favoris", "Favoriten", "Favoritos", "Favorit", "Đã lưu", "รายการโปรด"],
+  "sequence": ["依序播放收藏", "Play favorites", "順番に再生", "순서대로 재생", "依序播放收藏", "Oír favoritos", "Lire les favoris", "Favoriten abspielen", "Ouvir favoritos", "Putar favorit", "Phát mục đã lưu", "เล่นรายการโปรด"],
+  "banner": ["日系可愛設計玩具音效板", "Animal Soundboard", "どうぶつサウンドボード", "동물 사운드보드", "动物音效板", "Voces animales", "Voix animales", "Tierstimmen", "Vozes animais", "Suara hewan", "Tiếng động vật", "เสียงสัตว์"],
+  "library": ["試聽音庫", "Library", "音声一覧", "소리 목록", "试听音库", "Sonidos", "Sons", "Klänge", "Sons", "Koleksi", "Thư viện", "คลังเสียง"],
+  "synth": ["開啟合成器", "Synth", "シンセ", "합성기", "开启合成器", "Sinte", "Synthé", "Synth", "Sinte", "Sintesis", "Chỉnh âm", "ปรับเสียง"],
+  "nav": ["主要連結", "Navigation", "ナビゲーション", "탐색", "主要连结", "Navegación", "Navigation", "Navigation", "Navegação", "Navigasi", "Điều hướng", "เมนู"],
+  "device": ["裝置音量鍵", "Device volume", "端末の音量", "기기 음량", "装置音量键", "Volumen móvil", "Volume mobile", "Gerätepegel", "Volume local", "Volume HP", "Âm thiết bị", "เสียงเครื่อง"],
+  "picks": ["精選叫聲", "Picks", "おすすめ", "추천", "精选叫声", "Selección", "Choix", "Auswahl", "Seleção", "Pilihan", "Chọn lọc", "แนะนำ"],
+  "all": ["全部版本", "All takes", "全種類", "전체", "全部版本", "Todas", "Tous", "Alle", "Todos", "Semua", "Tất cả", "ทั้งหมด"],
+  "views": ["音庫顯示", "Library view", "表示方法", "보기 방식", "音库显示", "Vista", "Vue", "Ansicht", "Vista", "Tampilan", "Hiển thị", "มุมมอง"],
+  "tools": ["音庫工具", "Tools", "ツール", "도구", "音库工具", "Filtros", "Filtres", "Filter", "Filtros", "Filter", "Bộ lọc", "ตัวกรอง"],
+  "query": ["搜尋編號或音型", "Find ID or call", "番号・声で検索", "번호 또는 소리 검색", "搜寻编号或音型", "ID o sonido", "ID ou son", "ID oder Ruf", "ID ou som", "ID atau suara", "ID hoặc âm", "รหัสหรือเสียง"],
+  "length": ["全部時長", "Duration", "すべての長さ", "전체 길이", "全部时长", "Duración", "Durée", "Dauer", "Duração", "Durasi", "Độ dài", "เวลา"],
+  "短叫": ["短叫", "Short", "短い", "짧게", "短叫", "Corto", "Bref", "Kurz", "Curto", "Singkat", "Ngắn", "สั้น"],
+  "中段": ["中段", "Medium", "普通", "보통", "中段", "Medio", "Moyen", "Mittel", "Médio", "Sedang", "Vừa", "กลาง"],
+  "長叫": ["長叫", "Long", "長い", "길게", "长叫", "Largo", "Long", "Lang", "Longo", "Panjang", "Dài", "ยาว"],
+  "match": ["音量匹配", "Match volume", "音量を揃える", "음량 맞춤", "音量匹配", "Igualar", "Égaliser", "Anpassen", "Igualar", "Samakan", "Cân âm", "ปรับระดับ"],
+  "tune": ["調整這類聲音", "Tune sound", "音を調整", "소리 조절", "调整这类声音", "Ajustar", "Régler", "Ändern", "Ajustar", "Atur", "Chỉnh", "ปรับเสียง"],
+  "slot": ["調整第 # 組", "Tune #", "番号 # を調整", "#번 조절", "调整第 # 组", "Ajustar #", "Régler #", "Ändern #", "Ajustar #", "Atur #", "Chỉnh #", "ปรับ #"],
+  "count": ["# 種", "# calls", "# 種", "#종", "# 种", "# tipos", "# sons", "# Rufe", "# sons", "# jenis", "# loại", "# ชนิด"],
+  "takes": ["# 段", "# takes", "# 件", "#개", "# 段", "# tomas", "# essais", "# Varianten", "# versões", "# versi", "# bản", "# แบบ"],
+  "popular": ["人氣試聽", "Popular calls", "人気の鳴き声", "인기 소리", "人气试听", "Populares", "Les plus écoutés", "Beliebt", "Populares", "Populer", "Phổ biến", "ยอดนิยม"],
+  "footer": ["120 種叫聲由 C++ 合成，動物溝通效果尚未驗證。請先調低音量，動物若有不安請立即停止。", "120 calls synthesized in C++. Communication with animals is unverified. Start quietly and stop if the animal seems distressed.", "C++ で合成した120種類の鳴き声です。動物との意思疎通は未検証です。音量を下げ、動物が不安そうならすぐに停止してください。", "C++로 합성한 소리 120종입니다. 동물과의 소통 효과는 검증되지 않았습니다. 음량을 낮추고 동물이 불안해하면 즉시 멈추세요.", "120 种叫声由 C++ 合成，动物沟通效果尚未验证。请先调低音量，动物若有不安请立即停止。", "120 sonidos en C++. No se ha verificado la comunicación. Baja el volumen y para si el animal se inquieta.", "120 sons en C++. Communication non vérifiée. Baissez le volume et arrêtez si l’animal est inquiet.", "120 C++-Klänge. Kommunikation nicht belegt. Leise starten und bei Unruhe stoppen.", "120 sons em C++. Comunicação não verificada. Abaixe o volume e pare se o animal se agitar.", "120 suara C++. Komunikasi belum teruji. Kecilkan volume dan hentikan bila hewan gelisah.", "120 âm C++. Chưa kiểm chứng khả năng giao tiếp. Giảm âm lượng và dừng nếu thú lo lắng.", "120 เสียงจาก C++ ยังไม่ยืนยันผลการสื่อสาร ลดเสียงและหยุดหากสัตว์กังวล"],
+  "docs": ["專案說明", "Project", "プロジェクト", "프로젝트", "专案说明", "Proyecto", "Projet", "Projekt", "Projeto", "Proyek", "Dự án", "โครงการ"],
+  "zip": ["下載專案 ZIP", "Download ZIP", "ZIP を保存", "ZIP 다운로드", "下载专案 ZIP", "Descargar ZIP", "Télécharger ZIP", "ZIP laden", "Baixar ZIP", "Unduh ZIP", "Tải ZIP", "ดาวน์โหลด ZIP"],
+  "top": ["回到頂端", "Back to top", "先頭へ", "맨 위로", "回到顶端", "Arriba", "Haut", "Nach oben", "Topo", "Atas", "Lên đầu", "บนสุด"],
+  "missing": ["找不到符合的聲音。試試 01 到 50 之間的編號。", "No results. Try a number from 01 to 50.", "該当なし。01～50 の番号をお試しください。", "결과가 없습니다. 01~50 사이의 번호를 입력하세요.", "找不到符合的声音。试试 01 到 50 之间的编号。", "Sin resultados. Prueba 01–50.", "Aucun résultat. Essayez 01–50.", "Nichts gefunden. 01–50 versuchen.", "Sem resultados. Tente 01–50.", "Tidak ada hasil. Coba 01–50.", "Không tìm thấy. Thử 01–50.", "ไม่พบ ลอง 01–50"],
+  "filtered": ["沒有符合所選時長的聲音。", "No calls match this duration.", "この長さの音はありません。", "선택한 길이의 소리가 없습니다.", "没有符合所选时长的声音。", "Sin resultados para esta duración.", "Aucune durée correspondante.", "Keine passende Dauer.", "Sem sons com esta duração.", "Durasi tidak cocok.", "Không có độ dài phù hợp.", "ไม่ตรงกับเวลา"],
+  "clear": ["清除搜尋條件", "Clear search", "検索をクリア", "검색 지우기", "清除搜寻条件", "Borrar", "Effacer", "Löschen", "Limpar", "Hapus", "Xóa", "ล้าง"],
+  "resetLength": ["清除時長限制", "Clear duration", "長さをリセット", "길이 초기화", "清除时长限制", "Sin filtro", "Tout afficher", "Alle Längen", "Toda duração", "Semua durasi", "Mọi độ dài", "ทุกเวลา"],
+  "openWave": ["直接開啟", "Open", "開く", "열기", "直接开启", "Abrir", "Ouvrir", "Öffnen", "Abrir", "Buka", "Mở", "เปิด"],
+  "errorAudio": ["播放失敗，請檢查媒體音量。", "Playback failed. Check media volume.", "再生できません。音量をご確認ください。", "재생 실패. 미디어 음량을 확인하세요.", "播放失败，请检查媒体音量。", "Revisa el volumen.", "Vérifiez le volume.", "Lautstärke prüfen.", "Confira o volume.", "Periksa volume.", "Kiểm tra âm lượng.", "ตรวจระดับเสียง"],
+  "播放中": ["播放中", "Playing", "再生中", "재생 중", "播放中", "Sonando", "Lecture", "Wiedergabe", "Tocando", "Diputar", "Đang phát", "กำลังเล่น"],
+  "靜音": ["靜音", "Muted", "消音", "음소거", "静音", "Silencio", "Muet", "Stumm", "Mudo", "Bisu", "Tắt âm", "ปิดเสียง"],
+  "播放完畢": ["播放完畢", "Finished", "再生終了", "재생 완료", "播放完毕", "Fin", "Fin", "Fertig", "Fim", "Selesai", "Xong", "จบ"],
+  "無法播放": ["無法播放", "Cannot play", "再生エラー", "재생 실패", "无法播放", "Error", "Échec", "Fehler", "Erro", "Gagal", "Lỗi", "ผิดพลาด"],
+  "請調高音量": ["請調高音量", "Turn up the volume", "音量を上げてください", "음량을 높이세요", "请调高音量", "Sube el volumen", "Montez le son", "Lauter stellen", "Suba o volume", "Naikkan volume", "Tăng âm lượng", "เพิ่มเสียง"],
+  "載入中": ["載入中", "Loading", "読み込み中", "불러오는 중", "载入中", "Cargando", "Chargement", "Lädt", "Carregando", "Memuat", "Đang tải", "โหลด"],
+  "已暫停": ["已暫停", "Paused", "一時停止", "일시정지", "已暂停", "Pausa", "Pause", "Pause", "Pausa", "Jeda", "Tạm dừng", "หยุดชั่วคราว"],
 };
 const tr = (k) => (copy[k] || translations[k])[languages.indexOf(locale)];
 const animalName = (id, lang = locale) =>
@@ -582,4 +580,55 @@ function localize(lang) {
         el.setAttribute("aria-pressed", "true");
       });
 }
+const favoriteKey = "voice.favorites";
+let selectedId, nextClip;
+function readShelf() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(favoriteKey) || "[]").filter(id => petIndex.has(id)));
+  } catch { return new Set(); }
+}
+let favorites = readShelf();
+function refreshShelf() {
+  const saved = favorites.has(selectedId);
+  const star = $("#star");
+  star.textContent = (saved ? "♥ " : "♡ ") + selectedId;
+  star.setAttribute("aria-pressed",saved);
+  star.setAttribute("aria-label",tr("favorite")+" "+selectedId);
+  const menu = $("#favorites");
+  menu.setAttribute("aria-label",tr("list"));
+  menu.replaceChildren(new Option(tr("list")+" ("+favorites.size+")",""));
+  for (const id of favorites) {
+    const i = petIndex.get(id);
+    menu.add(new Option(animalName(id.slice(0,-2))+" "+id.slice(-2)+" · "+callNames[locale][Math.floor(i/5)],id));
+  }
+  $(".order").hidden=favorites.size<2;
+  $(".order label:first-child span").textContent=tr("reverse");
+  $(".order label:last-child span").textContent=tr("pause");
+  $("#runList").disabled = !favorites.size;
+  $("#runList").title = tr("sequence");
+  $("#runList").setAttribute("aria-label",tr("sequence"));
+}
+$("#star").onclick = () => {
+  if (favorites.has(selectedId)) favorites.delete(selectedId);
+  else favorites.add(selectedId);
+  try {localStorage.setItem(favoriteKey,JSON.stringify([...favorites]));} catch {}
+  refreshShelf();
+};
+addEventListener("storage", e => {
+  if (e.key === favoriteKey) { favorites = readShelf(); refreshShelf(); }
+});
+function playSaved(id, rest=[]) {
+  if (!id) return;
+  query.value = lengthFilter.value = "";
+  if (!allVariants && !curated[id.slice(0,-2)].includes(Number(id.slice(-2)))) $("#variants").click();
+  show(id.slice(0,-2));
+  const button = grid.querySelector('[data-call="'+id+'"]');
+  play(id, button);
+  if (current) current.queue = rest;
+}
+$("#favorites").onchange = e => playSaved(e.target.value);
+$("#runList").onclick = () => {
+  const [id,...rest] = $("#reverse").checked ? [...favorites].reverse() : favorites;
+  playSaved(id, rest);
+};
 bindLanguage(localize);

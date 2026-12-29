@@ -33,7 +33,7 @@ with sync_playwright() as p:
    for(const view of ['picks','variants']){
     document.getElementById(view).click()
     let ref
-    for(const lang of ['zh-Hant','en','ja','ko']){
+    for(const lang of languages){
      pick.value=lang;pick.dispatchEvent(new Event('change'))
      const select=document.getElementById('length'),style=getComputedStyle(select)
      const ctx=document.createElement('canvas').getContext('2d')

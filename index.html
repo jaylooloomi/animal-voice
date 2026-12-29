@@ -1,15 +1,30 @@
 <!doctype html>
 <html lang="zh-Hant">
   <head>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/paw192.png" />
+    <link rel="icon" href="assets/paw192.png" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#8ddbff" />
     <meta
       name="description"
-      content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠與鳥鳴共 350 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。"
+      content="試聽貓咪、狗狗、白文鳥、水豚、鸚鵡、天竺鼠、鳥鳴、兔子、倉鼠、鴨子、小雞與刺蝟共 600 段聲音，或在瀏覽器以 C++ 合成器調整音高、時長和氣息，匯出 WAV。"
     />
+    <link rel="alternate" hreflang="zh-Hant" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=zh-Hant" />
+    <link rel="alternate" hreflang="en" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=en" />
+    <link rel="alternate" hreflang="ja" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=ja" />
+    <link rel="alternate" hreflang="ko" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=ko" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=zh-Hans" />
+    <link rel="alternate" hreflang="es" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=es" />
+    <link rel="alternate" hreflang="fr" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=fr" />
+    <link rel="alternate" hreflang="de" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=de" />
+    <link rel="alternate" hreflang="pt" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=pt" />
+    <link rel="alternate" hreflang="id" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=id" />
+    <link rel="alternate" hreflang="vi" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=vi" />
+    <link rel="alternate" hreflang="th" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=th" />
     <title>動物之聲 · Voice of All Things</title>
-    <link rel="stylesheet" href="web/landing.css?v=audit17" />
+    <link rel="stylesheet" href="web/landing.css?v=studio22" />
   </head>
   <body id="top">
     <header>
@@ -29,7 +44,7 @@
         <a href="#library">試聽音庫</a>
         <a
           class="primary"
-          href="synth.html?v=audit17&amp;animal=cat&amp;preset=5"
+          href="synth.html?v=studio22&amp;animal=cat&amp;preset=5"
           ><svg
             width="24"
             height="24"
@@ -166,6 +181,15 @@
           ></a>
         </p>
       </div>
+      <div class="shelf">
+        <button id="star" aria-pressed="false"></button>
+        <select id="favorites"></select>
+        <button id="runList" disabled>▶</button>
+      </div>
+      <div class="order" hidden>
+        <label><input id="reverse" type="checkbox"><span></span></label>
+        <label><span></span><select id="gap"><option value="0">0 s</option><option value="500">0.5 s</option><option value="1000">1 s</option><option value="3000">3 s</option></select></label>
+      </div>
       <main aria-label="聲音列表"></main>
       <div class="filters" role="search" aria-label="音庫工具">
         <b>音庫工具</b>
@@ -212,8 +236,8 @@
         ><a href="#top">回到頂端 ↑</a>
       </div>
     </footer>
-    <script src="pets.js?v=desk13"></script>
-    <script src="web/languages.js?v=audit17"></script>
-    <script src="web/landing.js?v=audit17"></script>
+    <script src="pets.js?v=studio23"></script>
+    <script src="web/languages.js?v=studio22"></script>
+    <script src="web/landing.js?v=studio22"></script>
   </body>
 </html>

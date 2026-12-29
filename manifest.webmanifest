@@ -1,0 +1,13 @@
+{
+  "name": "動物之聲 · Voice of All Things",
+  "short_name": "Voices",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#8ddbff",
+  "theme_color": "#8ddbff",
+  "icons": [
+    {"src":"assets/paw192.png","sizes":"192x192","type":"image/png"},
+    {"src":"assets/paw512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

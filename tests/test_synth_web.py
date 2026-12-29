@@ -11,7 +11,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server, sy
     Thread(target=server.serve_forever,daemon=True).start()
     browser=p.chromium.launch(executable_path=shutil.which('chromium'))
     for width in [375,1200]:
-        page=browser.new_page(viewport={'width':width,'height':900})
+        page=browser.new_page(locale='zh-TW',viewport={'width':width,'height':900})
         page.set_default_timeout(5000)
         page.on('pageerror',lambda e: print(e))
         base=f'http://127.0.0.1:{server.server_port}/synth.html'
@@ -66,7 +66,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler) as server, sy
         print(width,'OK')
         if width==1200:
             assert page.evaluate('''()=>{
-            for(let i=0;i<350;i++){
+            for(let i=0;i<600;i++){
               select(i)
               const data=render()
               if(data.length<1000||!data.every(Number.isFinite)||!data.some(x=>x>.001))return false

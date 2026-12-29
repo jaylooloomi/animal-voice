@@ -15,7 +15,7 @@ snapshot = """async () => {
   ctx.font=style.font
   const space=select.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
   if(callNames[document.documentElement.lang].some(text=>ctx.measureText(text).width>space+1))errors.push('call name clipped')
-  let controls=[...document.querySelectorAll("header a, #lang, button, input[type=range], #call, #buttons, #animals, nav, figure, canvas, main, aside, article, #knobs, .files")]
+  let controls=[...document.querySelectorAll("header a, #lang, button, input[type=range], #call, #buttons, #animals, nav, figure, canvas, main, aside, article, #knobs, .files, .blend, #lab, #labName, #meter")]
   controls.forEach((el,i)=>{
     let name=el.id||el.className||el.tagName+i
     let b=el.getBoundingClientRect()
@@ -49,7 +49,7 @@ with sync_playwright() as p:
     original = page.evaluate(snapshot)["state"]
     for width in (320, 375, 560, 768, 801, 881, 1024, 1440):
         page.set_viewport_size({"width": width, "height": 850})
-        for lang in ("zh-Hant", "en", "ja", "ko"):
+        for lang in page.evaluate("languages"):
             page.select_option("#lang", value=lang)
             page.evaluate("window.scrollTo(0,0)")
             r = page.evaluate(snapshot)

@@ -218,6 +218,46 @@ aside .tools button{white-space:nowrap;padding-inline:0;font-size:14px}
  #kind{position:absolute;clip-path:inset(50%)}
  #call{font-size:16px}
 }
+@media(prefers-reduced-motion:no-preference){
+ .sounding #portrait{animation:nod .32s ease-in-out infinite alternate}
+ @keyframes nod{to{translate:0 -5%;rotate:-5deg}}
+}
+.sounding canvas{background:linear-gradient(to right,#ffffff26 var(--played,0%),transparent 0)}
+#animals button{width:16.66%}
+@media(max-width:800px){#animals button{width:25%}}
+.face svg{width:100%;height:100%}
+.blend{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:8px;margin:24px auto 0;max-width:530px;background:#fff7e5;padding:8px;border-radius:28px;box-shadow:0 4px #dda96d}
+.blend label{display:flex;align-items:center;justify-content:center;min-height:44px;gap:3px;font-size:14px}
+#balance{width:100%;min-width:0}
+#mix{width:18px;height:18px;accent-color:#164870}
+#share{background:var(--gold);padding:0 3px;font-size:14px}
+@media(max-width:560px){.blend{grid-template-columns:1fr 1fr}.blend label:nth-child(2){grid-row:2;grid-column:1/-1}}
+html:is(:lang(fr),:lang(vi),:lang(pt),:lang(id),:lang(es),:lang(de)) #lang {
+  padding-inline: 4px 25px;
+  font-size: 13px;
+  background: var(--arrow) right 4px center/20px no-repeat,var(--cream);
+}
+#lab{background:linear-gradient(145deg,#19365e,#102048);color:#fff;padding:14px 20px;border-radius:26px;margin:24px auto 0;max-width:770px;box-shadow:0 5px #4683ac}
+#lab>div{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+#lab h2{font-size:18px;color:#ffdf60}
+#lab label{min-height:44px;display:flex;gap:5px;align-items:center;cursor:pointer}
+#v3{width:18px;height:18px;accent-color:#ffcc00}
+#lab canvas{width:100%;height:135px;display:block;margin:8px auto}
+#meter{font:600 13px monospace}
+@media(max-width:560px){
+ #lab{padding:12px}
+ #lab>div,#meter{font-size:11px}
+ #lab h2{font-size:14px}
+ #lab canvas{height:98px}
+}
+#lab h2{width:45%;margin:0;line-height:1.3}
+#lab label{width:55%;justify-content:flex-end}
+#meter{font-family:Arial,sans-serif;flex:none;width:220px;line-height:20px;text-align:right;white-space:nowrap}
+#chartName{line-height:20px}
+@media(max-width:560px){
+  #meter{width:171px}
+  #lab label{font-size:12px}
+}
 </style>
 <header><div class="brand"><svg width="38" height="36" viewBox="0 0 42 36" aria-hidden="true">
           <path
@@ -231,7 +271,7 @@ aside .tools button{white-space:nowrap;padding-inline:0;font-size:14px}
         <b>動物之聲</b><small>VOICE OF<br />ALL THINGS</small>
       </div>
 <select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
-<a class="home" href="./?v=audit17"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
+<a class="home" href="./?v=voices30"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
 <h1>動物合成器</h1>
 <div id="animals" role="group" aria-label="選擇動物"></div>
 <nav><button id="play" disabled>▶︎ 試聽</button><button id="stop">■ 停止</button>
@@ -250,13 +290,24 @@ aside .tools button{white-space:nowrap;padding-inline:0;font-size:14px}
 <div class="line"><h2>調整聲音</h2><div class="tools"><button id="undo">↶ 復原</button><button id="reset">重設參數</button></div></div>
 <div id="knobs"></div>
 </aside></main>
+<div class="blend">
+<label><input type="checkbox" id="mix"><span id="mixLabel"></span> A+B</label>
+<label>A <input type="range" id="balance" value="50" disabled> B</label>
+<button id="share"></button>
+</div>
+<section id="lab">
+ <div><h2 id="labName"></h2><label><input type="checkbox" id="v3">V3 · <span id="expName"></span></label></div>
+ <div><span id="chartName"></span><b id="meter"></b></div>
+ <canvas id="spectrum" width="1024" height="240"></canvas>
+ <div aria-hidden="true"><span>0</span><span>3</span><span>6</span><span>9</span><span>12 kHz</span></div>
+</section>
 <div class="files"><strong>設定檔</strong><button id="save">儲存設定</button><button id="open">載入設定</button><input hidden type="file" accept=".json" id="file"></div>
 <p id="notice" role="status">正在載入合成器…</p>
 <p>請先調低音量，動物若有不安請立即停止。試聽音量不影響 WAV 匯出。</p>
 <script>
 const $=id=>document.getElementById(id)
 const names=['拱形喵聲','上揚喵聲','下滑喵聲','兩聲短喵','低聲呢喃','顫音','高音短叫','長音','呼嚕','沙啞低鳴','上滑音','下滑音','哨音','連續短鈴','轉音','咕咕聲','碎鳴','回勾音','振翅顫音','粗鳴']
-const groups=['cat','bird','dog','java','capy','parrot','guinea']
+const groups=['cat','bird','dog','java','capy','parrot','guinea','rabbit','hamster','duck','chick','hedgehog']
 
 names.push(...PET_NAMES)
 const specs=[['音高',.65,1.5,.01,1],['時長',.5,2,.01,1],['音色包絡',.7,1.4,.01,1],['氣息',0,1,.01,.17],['音高微動',0,1,.01,.1],['隨機種子',1,99999,1,42]]
@@ -267,15 +318,30 @@ const requested=Number(query.get('preset'))
 const defaultSlot=i=>i===0?4:2
 const initialSlot=initialGroup>=0 && Number.isInteger(requested) && requested>=1 && requested<=50 ? requested-1 : defaultSlot(Math.max(0,initialGroup))
 let params=[Math.max(0,initialGroup)*50+initialSlot,...defaults()],other=params.slice(),side='A',historyStack=[],otherHistory=[],context,playing,token=0,engine,audio,redraw
-const displayOrder=[0,2,3,4,5,6,1]
+const displayOrder=[0,2,3,4,5,6,1,7,8,9,10,11]
 function showFace(el,group,call){
+ if(group>=7){el.style.background='none';el.innerHTML=animalArt(group,call);return}
+ el.replaceChildren()
+ el.style.removeProperty('background')
  el.style.backgroundPosition=(call*100/9)+'% '+(displayOrder.indexOf(group)*100/6)+'%'
 }
 $('volume').addEventListener('input',()=>{$('percent').textContent=$('volume').value+'%'})
 /* SHARED_LANGUAGES */
 let locale='zh-Hant',statusKey='idle',noticeKey='loading'
 function tr(key){return translations[key][languages.indexOf(locale)]}
-function setStatus(key){statusKey=key;$('status').textContent=tr(key)}
+let playFrame
+function showProgress(){
+ const canvas=document.querySelector('canvas')
+ if(!playing || !audio)return
+ const time=playing.player ? playing.player.currentTime : context.currentTime-playing.start
+ canvas.style.setProperty('--played',Math.max(0,100*time*48000/audio.length)+'%')
+ playFrame=requestAnimationFrame(showProgress)
+}
+function setStatus(key){
+ cancelAnimationFrame(playFrame)
+ document.querySelector('figure').classList.toggle('sounding',key==='active')
+ if(key==='active')showProgress()
+ statusKey=key;$('status').textContent=tr(key)}
 function setNotice(key){noticeKey=key;$('notice').textContent=key?tr(key):''}
 function updateCall(){
  const which=Math.floor(params[0]/5),group=Math.floor(which/10)
@@ -288,6 +354,13 @@ function updateCall(){
 function translate(lang){
  locale=languages.includes(lang)?lang:'zh-Hant'
  document.documentElement.lang=locale
+ $('expName').textContent=tr('experiment')
+ $('labName').textContent=tr('lab')
+ $('chartName').textContent=tr('spectrum')
+ $('spectrum').setAttribute('aria-label',tr('spectrum'))
+ $('mixLabel').textContent=tr('mix')
+ $('balance').setAttribute('aria-label',tr('balance'))
+ $('share').textContent=tr('share')
  document.title=tr('heading')+' · '+tr('brand')
  $('lang').value=locale
  for(const id of ['play','stop','volLabel','export','kind','variant','undo','reset','save','open'])$(id).textContent=tr(id)
@@ -300,6 +373,39 @@ function translate(lang){
  tr('species').split(',').forEach((n,i)=>$(groups[i]).querySelector('.species').textContent=n)
  tr('knobs').split(',').forEach((n,i)=>$('o'+i).parentElement.firstChild.nodeValue=n)
  setStatus(statusKey);setNotice(noticeKey);updateCall()
+}
+function valid(p){
+ return Array.isArray(p)&&p.length===7&&Number.isInteger(p[0])&&p[0]>=0&&p[0]<names.length*5&&Number.isInteger(p[6])&&specs.every((s,i)=>Number.isFinite(p[i+1])&&p[i+1]>=s[1]&&p[i+1]<=s[2])
+}
+function snapshot(){
+ return {format:'AnimalSynth1',params,other,side,v3:$('v3').checked,mix:$('mix').checked,balance:$('balance').valueAsNumber}
+}
+function restore(data){
+ if(data?.format!=='AnimalSynth1'||!valid(data.params))throw Error()
+ if('other' in data){
+  if(!valid(data.other)||!['A','B'].includes(data.side)||typeof data.mix!=='boolean'||!Number.isInteger(data.balance)||data.balance<0||data.balance>100)throw Error()
+  other=data.other;side=data.side;otherHistory=[]
+  $('mix').checked=data.mix
+  $('balance').value=data.balance
+ }else $('mix').checked=false
+ $('v3').checked=data.v3===true
+ $('balance').disabled=!$('mix').checked
+ params=data.params
+}
+$('mix').onchange=()=>{$('balance').disabled=!$('mix').checked;refresh()}
+$('balance').oninput=refresh
+$('share').onclick=async()=>{
+ const url=new URL(location.protocol==='file:'?'https://jaylooloomi.github.io/voice-of-all-things/synth.html':location.href)
+ url.search='?lang='+locale
+ url.hash='preset='+encodeURIComponent(JSON.stringify(snapshot()))
+ try{
+  await navigator.clipboard.writeText(url.href)
+  $('share').textContent=tr('copied')
+  setTimeout(()=>$('share').textContent=tr('share'),1800)
+ }catch{prompt(tr('share'),url.href)}
+}
+if(location.hash.startsWith('#preset=') && location.hash.length<=4096){
+ try{restore(JSON.parse(decodeURIComponent(location.hash.slice(8))))}catch{statusKey='invalid'}
 }
 function remember(){historyStack.push(params.slice());if(historyStack.length>50)historyStack.shift()}
 function stop(){
@@ -334,11 +440,67 @@ function refresh(){
  cancelAnimationFrame(redraw)
  if(engine)redraw=requestAnimationFrame(render)
 }
+// Hann-window spectrum at the strongest sample, 2048 bins at 48 kHz.
+// Display magnitudes relative to the strongest bin in the plotted band.
+function spectrum(data){
+ const n=2048, real=new Float64Array(n), imag=new Float64Array(n)
+ let peak=0,energy=0
+ data.forEach((x,i)=>{energy+=x*x;if(Math.abs(x)>Math.abs(data[peak]))peak=i})
+ const start=Math.max(0,Math.min(data.length-n,peak-n/2))
+ for(let i=0,j=0;i<n;i++){
+  real[j]=(data[start+i]||0)*(.5-.5*Math.cos(2*Math.PI*i/(n-1)))
+  let mask=n>>1
+  while(j&mask){j^=mask;mask>>=1}
+  j^=mask
+ }
+ for(let size=2;size<=n;size*=2){
+  const half=size/2
+  for(let k=0;k<half;k++){
+   const phase=-2*Math.PI*k/size,c=Math.cos(phase),s=Math.sin(phase)
+   for(let i=k;i<n;i+=size){
+    const j=i+half,a=c*real[j]-s*imag[j],b=s*real[j]+c*imag[j]
+    real[j]=real[i]-a;imag[j]=imag[i]-b
+    real[i]+=a;imag[i]+=b
+   }
+  }
+ }
+ const bins=real.slice(0,n/4+1).map((x,i)=>Math.hypot(x,imag[i]))
+ const max=Math.max(...bins)
+ const hz=Math.round(bins.indexOf(max)*48000/n)
+ const rms=(10*Math.log10(Math.max(1e-12,energy/data.length))).toFixed(1)
+ $('meter').textContent=hz+' Hz  ·  '+rms+' dBFS RMS'
+ const g=$('spectrum').getContext('2d')
+ g.clearRect(0,0,1024,240)
+ g.fillStyle='#33587f'
+ for(let x=0;x<=1024;x+=256)g.fillRect(x,0,2,240)
+ for(let y=0;y<240;y+=60)g.fillRect(0,y,1024,1)
+ const fill=g.createLinearGradient(0,0,0,240)
+ fill.addColorStop(0,'#ffdc4b');fill.addColorStop(1,'#48dcd0')
+ g.fillStyle=fill
+ bins.forEach((x,i)=>{
+  const db=20*Math.log10(Math.max(1e-4,x/(max||1)))
+  g.fillRect(i*2,240,2,-(80+db)*3)
+ })
+ return hz
+}
+$('v3').onchange=refresh
+function generate(settings){
+ const size=($('v3').checked?engine.generateV3:engine.generate)(...settings)
+ if(!size)throw Error('Invalid settings')
+ return new Float32Array(engine.memory.buffer,engine.buffer(),size).slice()
+}
 function render(){
  if(audio)return audio
- const size=engine.generate(...params)
- if(!size)throw Error('Invalid settings')
- audio=new Float32Array(engine.memory.buffer,engine.buffer(),size).slice()
+ audio=generate(params)
+ if($('mix').checked){
+  const second=generate(other)
+  const b=$('balance').valueAsNumber/100, ratio=side==='A'?b:1-b
+  const sum=new Float32Array(Math.max(audio.length,second.length))
+  for(let i=0;i<sum.length;i++)sum[i]=(audio[i]||0)*(1-ratio)+(second[i]||0)*ratio
+  audio=sum
+ }
+ spectrum(audio)
+ const size=audio.length
  $('duration').textContent=(size/48000).toFixed(3)+' s'
  const g=document.querySelector('canvas').getContext('2d')
  g.clearRect(0,0,1000,320)
@@ -437,7 +599,7 @@ $('play').onclick=async()=>{
   source.connect(node).connect(context.destination)
   source.onended=()=>{if(token===ticket){playing=null;setStatus('idle')}}
   source.start(context.currentTime+.009)
-  playing={source,node}
+  playing={source,node,start:context.currentTime+.009}
   setStatus('active')
  }catch{if(!playing)nativePlay(ticket)}
 }
@@ -447,16 +609,16 @@ function download(blob,ext){
  a.download=[$('code').textContent,side,...params.slice(1)].join('-')+ext
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-$('save').onclick=()=>download(new Blob([JSON.stringify({format:'AnimalSynth1',params})],{type:'application/json'}),'.json')
+$('save').onclick=()=>download(new Blob([JSON.stringify(snapshot())],{type:'application/json'}),'.json')
 $('open').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  const f=e.target.files[0];e.target.value=''
  if(!f)return
  try{
   if(f.size>4096)throw Error()
-  const data=JSON.parse(await f.text()),p=data.params
-  if(data.format!=='AnimalSynth1'||!Array.isArray(p)||p.length!==7||!Number.isInteger(p[0])||p[0]<0||p[0]>=names.length*5||!Number.isInteger(p[6])||!specs.every((s,i)=>Number.isFinite(p[i+1])&&p[i+1]>=s[1]&&p[i+1]<=s[2]))throw Error()
-  remember();params=p;refresh()
+  const previous=params.slice()
+  restore(JSON.parse(await f.text()))
+  historyStack=[previous];refresh()
  }catch{setStatus('invalid')}
 }
 function wav(x,width){
@@ -472,7 +634,7 @@ function wav(x,width){
 $('export').onclick=()=>download(wav(render(),3),'.wav')
 bindLanguage(lang=>{
  translate(lang)
- document.querySelector('.home').href='./?v=audit17&lang='+lang
+ document.querySelector('.home').href='./?v=voices30&lang='+lang
 })
 refresh()
 const noFile=()=>8

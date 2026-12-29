@@ -13,7 +13,7 @@ class Handler(SimpleHTTPRequestHandler):
 with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright() as p:
     Thread(target=server.serve_forever, daemon=True).start()
     browser = p.chromium.launch(executable_path=shutil.which('chromium'))
-    page = browser.new_page(viewport=dict(width=375,height=800))
+    page = browser.new_page(locale='zh-TW',viewport=dict(width=375,height=800))
     page.set_default_timeout(5000)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -118,8 +118,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     assert page.get_attribute('#direct','href').startswith('blob:')
     assert page.evaluate('!current && !document.querySelector("button.active")')
     assert not [url for url in requests if '/sounds/' in url or 'field.js' in url]
-    assert page.evaluate('petIndex.size===350 && calls.length===350')
+    assert page.evaluate('petIndex.size===600 && calls.length===600')
     assert not errors, errors
     browser.close()
     server.shutdown()
-    print('PASS: mobile, search, seven groups, Escape and delayed audio cancellation')
+    print('PASS: mobile, search, twelve groups, Escape and delayed audio cancellation')
