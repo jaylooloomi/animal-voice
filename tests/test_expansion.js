@@ -4,6 +4,7 @@ const {petSamples, wav} = new Function(fs.readFileSync('pets.js','utf8')+';retur
 
 async function verify(){
   const hashes = new Set();
+  const stage51 = crypto.createHash('sha256');
   const legacy = crypto.createHash('sha256');
   for(let i=0;i<600;i++){
     const x = petSamples(i);
@@ -12,11 +13,15 @@ async function verify(){
     const digest=crypto.createHash('sha256').update(x).digest('hex');
     assert(!hashes.has(digest),'identical output at '+i);
     hashes.add(digest);
-    if(i<350) legacy.update(Buffer.from(await wav(x,3).arrayBuffer()));
+    const bytes = Buffer.from(await wav(x,3).arrayBuffer());
+    stage51.update(bytes);
+    if(i<350) legacy.update(bytes);
     else assert(x[0]===0 && x.at(-1)===0,'nonzero boundary at '+i);
   }
   // Concatenated 24-bit WAVs in preset order at 5598043.
   assert.equal(legacy.digest('hex'),'f32c8dcebbf2643f03306098546e33a8ef024511e173c3536be8542e7c616273');
-  console.log(hashes.size+' distinct non-silent renders; 350 original WAVs unchanged');
+  // All 600 concatenated 24-bit WAVs rendered from 8f90eaf.
+  assert.equal(stage51.digest('hex'),'69e89f0582a47925a2f658caab5107abff9c7962dccd889421066679e5dad1d4');
+  console.log(hashes.size+' distinct non-silent renders; 600 WAVs unchanged');
 }
 verify().catch(error=>{ console.error(error);process.exitCode=1; });

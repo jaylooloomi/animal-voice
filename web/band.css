@@ -1,0 +1,53 @@
+html:has(#band[open]) { overflow:hidden }
+#band {
+  margin:auto; padding:clamp(9px,3vw,22px); max-height:95dvh; overflow:auto;
+  width:min(96vw,620px); max-width:96vw; overscroll-behavior:contain;
+  color:var(--ink); background:linear-gradient(#caf2ff,#73d0ff);
+  border:3px solid white; border-radius:28px; box-shadow:0 6px #438fc4,0 22px 42px #11385270;
+}
+#band::backdrop { background:#06204d99; backdrop-filter:blur(5px) }
+#band button, #band select {
+  min-width:0; min-height:44px; color:var(--ink); font:700 clamp(12px,3vw,16px)/1.2 system-ui;
+  padding:2px; border:1px solid white; border-radius:20px; overflow-wrap:anywhere;
+  background:var(--cream); box-shadow:0 3px #dbaa73;
+}
+#band :focus-visible { outline:3px solid #162751; outline-offset:2px }
+#band .bandHead, #band .bandRate { display:flex; align-items:center; justify-content:space-between; gap:10px }
+#bandTitle { margin:0; font:bold 22px/1.2 system-ui }
+#band #bandClose { width:44px; font-size:24px }
+#band .bandTools { display:grid; grid-template-columns:1fr 1.2fr 1fr; gap:6px; margin-top:12px }
+#band #bandPlay { background:linear-gradient(#fff68c,#ffcf1c); box-shadow:0 3px #e58f20 }
+#band #bandRecord { color:#9f1638 }
+#band #bandRecord[aria-pressed=true] { background:#b51844; color:white; box-shadow:0 3px #81112b }
+#band .bandRate { margin:10px 5px 0; font:700 14px system-ui }
+#bandTempo { min-width:0; flex:1; height:44px; accent-color:#103677 }
+#bandHint { font:600 14px/1.3 system-ui; text-align:center; min-height:2.6em; display:grid; align-content:center }
+#bandPads { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:8px 0 15px }
+#bandPads div, #bandGrid div { --track:#ff97a6 }
+#bandPads div:nth-child(2), #bandGrid div:nth-child(2) { --track:#60dfbd }
+#bandPads div:nth-child(3), #bandGrid div:nth-child(3) { --track:#c6afff }
+#bandPads div:nth-child(4), #bandGrid div:nth-child(4) { --track:#ffcd5c }
+#bandPads button, #bandPads select { width:100%; display:block }
+#bandPads button { border-bottom:5px solid var(--track); box-shadow:0 3px #17376b33 }
+#bandPads button.lit, #bandPads button:active { background:var(--track); transform:translateY(2px) }
+#bandPads i { display:block; width:min(100%,12vh); aspect-ratio:1; margin:auto }
+#bandPads svg { display:block; width:100%; height:100% }
+#band #bandPads select {
+  margin-top:7px; border-radius:14px; text-align:center; appearance:none; font:700 16px system-ui;
+  background:#fff5e4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffdc40'/%3E%3Cpath d='m8 10 4 4 4-4' fill='none' stroke='%23152a50' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6'/%3E%3C/svg%3E") right 4px center/20px no-repeat;
+  padding:0 22px 0 4px;
+}
+#bandGrid { background:#12305b; border-radius:18px; display:grid; gap:6px; padding:8px 6px 10px }
+#bandGrid div { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:clamp(3px,1vw,8px) }
+#band #bandGrid button { background:#294976; box-shadow:0 2px #061934; border:1px solid #40618a; color:white; border-radius:10px }
+#band #bandGrid button[aria-pressed=true] { background:var(--track); color:#132746; border-color:white }
+#band #bandGrid button.lit { outline:2px solid white; outline-offset:0 }
+#band #bandGrid :focus-visible { box-shadow:inset 0 0 0 3px #049ccd }
+#bandPads label { display:block; position:relative }
+#bandPads label span { position:absolute; z-index:1; color:var(--ink); inset:0 22px 0 4px; display:grid; place-items:center; pointer-events:none; font:700 16px system-ui }
+#band #bandPads select { color:transparent }
+#bandPads option, #bandPads optgroup { color:var(--ink) }
+/* WebKit includes the full localized option text in the menu's scroll extent. */
+#bandPads label { overflow:hidden; border-radius:14px; box-shadow:0 3px #dbaa73; margin-top:7px }
+#band #bandPads select { margin:0; display:block }
+#bandPads label:focus-within { outline:3px solid #162751; outline-offset:2px }

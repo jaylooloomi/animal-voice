@@ -1870,3 +1870,38 @@ html:has(#studio[open]){overflow:hidden}
 #quickTune {background:linear-gradient(#fff89e,#ffce16);color:#101c41}
 main:not(.featured) {padding-bottom:84px}
 .call {scroll-margin-bottom:84px}
+
+/* Two rows of destinations. Keep labels readable across languages. */
+.activities{width:min(100%,840px);grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 9px}
+.activities button{min-height:58px;text-wrap:balance}
+#collectionOpen{color:#98214b;background:linear-gradient(#fffaf4,#ffd7dc)}
+#bandOpen{background:linear-gradient(#f0fff6,#bcf3de)}
+#guideOpen{background:linear-gradient(#fff,#d7e9ff)}
+#dailyOpen{background:linear-gradient(#fffbd7,#ffe394)}
+#difficulty[hidden]{display:none}
+#dailyBest{margin:12px 0;padding:8px;background:#ffffff80;border-radius:14px;font:bold 15px system-ui}
+#kids{margin:auto;width:min(94vw,780px);max-height:94dvh;overflow:auto;overscroll-behavior:contain;
+  background:linear-gradient(#c3efff,#77d4ff);border:3px solid white;border-radius:28px;
+  padding:14px;color:var(--ink);box-shadow:0 7px #408db8}
+#kids::backdrop{background:#06204d99;backdrop-filter:blur(5px)}
+html:has(dialog[open]){overflow:hidden}
+#kidsTitle{font-size:22px;margin:0}
+#kids button{min-width:44px;min-height:46px;background:var(--cream);border-radius:20px;
+  border:2px solid white;box-shadow:0 4px #e1ad73,0 8px 10px #12496a26;
+  font:bold 16px/1.2 system-ui;color:inherit;overflow-wrap:anywhere}
+#kids button:focus-visible{outline:3px solid #173982;outline-offset:2px}
+#kids #kidsClose{font-size:24px}
+#kidTools{position:sticky;top:-14px;background:#bbedff;display:flex;gap:12px;
+  padding:12px 0 16px;z-index:2}
+#kidTools button{flex:1}
+#kidTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 10px;padding-bottom:8px}
+#kidTiles button{padding:4px 4px 12px;scroll-margin-top:80px}
+#kidTiles .toy{display:block;width:min(100%,15dvh,128px);aspect-ratio:160/140;margin:auto}
+#kidTiles .active,#kids #kidsNext{background:linear-gradient(#fff8bd,#ffdb35)}
+@media(max-width:660px){
+  .activities{gap:10px 6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .activities button{font-size:14px;min-height:46px}
+  #kidTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #kidTiles button{font-size:13px}
+}
+@media(max-width:380px){#kidTiles{grid-template-columns:repeat(2,minmax(0,1fr))}}

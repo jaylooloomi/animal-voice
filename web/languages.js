@@ -492,7 +492,7 @@ function animalArt(group, variant=0) {
     '<g transform="rotate('+tilt+' 80 75)"><g filter="'+fill("pile")+'">'+
     (group===11?ears:pair('<g class="ear">'+ears+'</g>'))+
     shape("M15 94C15 24 145 20 145 94C145 143 15 143 15 94",fur)+markings+bib+muzzle+
-    pair(ellipse(36,97,10,6,pink,'opacity=".46"'))+'</g>'+
+    pair('<g class="cheek">'+ellipse(36,97,10,6,pink)+'</g>')+'</g>'+
     pair('<g class="lid">'+eyes+'</g>')+
     '<g class="jaw" style="--rest:'+(variant%3===0?.69:.12)+'">'+mouth+'</g><g class="snout">'+lip+'</g>'+'</g></svg>';
 }
@@ -500,6 +500,9 @@ function animalArt(group, variant=0) {
 const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
 const puppetStyle=document.createElement("style");
 puppetStyle.textContent=`
+.cheek{opacity:.46;transform-origin:36px 97px}
+.performing .cheek{opacity:var(--blush);transform:scale(var(--puff))}
+.performing .lid{translate:0 var(--gaze)}
 .jaw{transform-origin:80px 97px;transform:scaleY(var(--rest))}
 .performing{background-image:none!important}
 .performing svg{display:block;width:100%;height:100%}
@@ -528,6 +531,10 @@ function perform(el,index,energy){
   const tau=target>prev.value ? (bird?10:20) : (bird?37:74);
   const v=target+(prev.value-target)*Math.exp((prev.time-now)/tau);
   el.motion={time:now,value:v};
+  // Cheeks swell on mammal calls, birds lift their eyes on sharp attacks.
+  el.style.setProperty("--puff",1+v*(bird?.16:.39));
+  el.style.setProperty("--blush",.46+v*.45);
+  el.style.setProperty("--gaze",(-v*(bird?3:1.8))+"px");
   el.style.setProperty("--jaw",.08+v);
   el.style.setProperty("--width",1.02-v*.2);
   el.style.setProperty("--angle",(v*12-4)+"deg");
@@ -537,7 +544,7 @@ function restPuppets(){
   document.querySelectorAll(".performing").forEach(el=>{
     el.classList.remove("performing");
     delete el.motion;
-    for(const key of ["jaw","width","angle","lift","blink"])el.style.removeProperty("--"+key);
+    for(const key of ["jaw","width","angle","lift","blink","puff","blush","gaze"])el.style.removeProperty("--"+key);
     if(el.dataset.temporary){el.replaceChildren();delete el.dataset.temporary}
   });
 }

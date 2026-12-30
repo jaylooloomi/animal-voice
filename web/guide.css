@@ -1,0 +1,67 @@
+html:has(#guide[open]) {overflow:hidden}
+#guide {
+  width:min(94vw,620px);
+  max-width:none;
+  max-height:90dvh;
+  overscroll-behavior:contain;
+  padding:0 16px 14px;
+  color:var(--ink);
+  border:3px solid white;
+  border-radius:28px;
+  background:#c1edff;
+  box-shadow:0 7px #70b6db,0 16px 36px #10325e66;
+}
+#guide::backdrop {background:#092c5499;backdrop-filter:blur(5px)}
+#guide .guideHead {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#c1edff;
+  padding-block:10px;
+}
+#guide h2 {font-size:clamp(18px,5vw,24px);margin:0}
+#guideClose, #guide select {
+  background:var(--sun);
+  border:2px solid white;
+  box-shadow:0 3px #efa422;
+}
+#guideClose {font-size:24px;flex:0 0 44px}
+#guide .guideIntro {display:grid;grid-template-columns:23% minmax(0,1fr);align-items:center;gap:12px}
+#guide select {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffdc40'/%3E%3Cpath d='m7.8 10.3 4.2 4.1 4.2-4.1' fill='none' stroke='%23152a50' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6'/%3E%3C/svg%3E");
+  width:100%;
+  padding:4px 32px 4px 8px;
+  appearance:none;
+  -webkit-appearance:none;
+  font-size:16px;
+  background:var(--arrow) right 5px center/23px no-repeat, white;
+}
+#guideNote {margin:12px 0;font:600 15px/1.45 system-ui;text-align:start}
+#guideSounds {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#guide .guideCall {
+  display:flex;
+  align-items:center;
+  text-align:start;
+  gap:8px;
+  padding:8px;
+  border-radius:18px;
+  background:var(--cream);
+  box-shadow:0 4px #edc294;
+  font:700 15px/1.3 system-ui;
+  overflow-wrap:anywhere;
+  scroll-margin-top:74px;
+}
+#guide .guideCall span {display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:var(--sun)}
+#guide .guideCall span::before {content:"";border:6px solid transparent;border-left:10px solid currentColor;border-right:0;margin-left:3px}
+#guide .guideCall.active {background:var(--sun)}
+#guide .guideCall.active span {background:white}
+#guide .guideCall.active span::before {margin:0;border:0;width:10px;height:10px;background:currentColor}
+#guide output {display:block;min-height:22px;margin-top:12px;text-align:center;font-size:14px}
+@media(max-width:470px) {
+  #guide {padding-inline:10px}
+  #guide .guideCall {font-size:13px;gap:5px;padding:7px}
+  #guideSounds {gap:10px}
+}
