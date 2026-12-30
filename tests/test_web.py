@@ -56,6 +56,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     page.locator("#samples button").last.click()
     assert page.evaluate("!current")
     page.click('a[href="#library"] >> nth=0')
+    # Playing a featured sample now synchronizes the active library category.
+    assert page.get_attribute("#bird","aria-pressed")=="true"
+    page.click("#cat")
     page.click('#variants')
     page.fill('#query','37')
     page.select_option('#length','短叫')

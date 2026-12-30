@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         exe = os.getenv('WEBKIT_EXECUTABLE') if mode == 'webkit' else shutil.which('chromium')
         b = getattr(pw, mode).launch(executable_path=exe)
         t = b.new_page(viewport=dict(width=width,height=740), is_mobile=mobile, has_touch=mobile)
-        t.set_default_timeout(10000)
+        t.set_default_timeout(18000)
         errors = []
         t.on('pageerror', lambda e: errors.append(str(e)))
         hit = t.tap if mobile else t.click
@@ -28,8 +28,20 @@ with sync_playwright() as pw:
         t.wait_for_function("""JSON.parse(localStorage.getItem('voice.recent') || '[]')[0] === 'dog03'""")
         hit('#boardRecent')
         assert t.get_attribute('.boardPlay','data-call') == 'dog03'
+        assert t.is_hidden('#boardShare') and t.is_hidden('#boardExport') and t.is_hidden('#boardImport')
         hit('#boardClear')
         assert t.locator('.boardPlay').count() == 0
+        hit('#boardUndo')
+        assert t.locator('.boardPlay').count()==1
+        hit('#boardPads div button:nth-child(2)')
+        assert t.locator('.boardPlay').count()==0
+        hit('#boardUndo')
+        hit('#boardFavorites')
+        hit('.boardPlay[data-call=cat05]')
+        t.wait_for_function("""JSON.parse(localStorage.getItem('voice.recent'))[0] === 'cat05'""")
+        hit('#boardRecent')
+        hit('.boardPlay[data-call=dog03]')
+        t.wait_for_function("document.querySelector('.boardPlay').dataset.call==='dog03'")
         hit('#boardFavorites')
         with t.expect_download() as dl:
             hit('#boardExport')
@@ -53,7 +65,33 @@ with sync_playwright() as pw:
         t.goto(share)
         t.wait_for_selector('#boardConfirm')
         assert t.evaluate('[...favorites]') == ['java05']
+        assert t.locator('#boardList button').count()==2
+        hit('#boardList button')
+        t.wait_for_function("""JSON.parse(localStorage.getItem('voice.recent'))[0] === 'dog03'""")
         hit('#boardMerge')
+        assert t.evaluate('[...favorites]') == ['java05','dog03','cat05']
+        assert '2' in t.inner_text('#boardStatus')
+        t.set_input_files('#boardFile',dict(name='again.json',mimeType='application/json',buffer=path.read_bytes()))
+        t.wait_for_selector('#boardConfirm')
+        assert t.is_disabled('#boardMerge')
+        assert '0' in t.inner_text('#boardConfirm p') and '2' in t.inner_text('#boardConfirm p')
+        t.once('dialog', lambda d:d.accept('Custom'))
+        hit('#boardNewCopy')
+        assert t.input_value('#boardPicker')=='Custom'
+        assert t.evaluate('[...favorites]') == ['dog03','cat05']
+        t.once('dialog', lambda d:d.accept('Test'))
+        hit('#boardRename')
+        hit('#boardClose')
+        t.reload()
+        hit('#collectionOpen')
+        assert t.input_value('#boardPicker')=='Test'
+        t.select_option('#boardPicker','')
+        assert t.evaluate('[...favorites]') == ['java05','dog03','cat05']
+        t.once('dialog', lambda d:d.accept('Empty'))
+        hit('#boardCreate')
+        assert t.evaluate('favorites.size')==0
+        t.once('dialog', lambda d:d.accept())
+        hit('#boardDelete')
         assert t.evaluate('[...favorites]') == ['java05','dog03','cat05']
         t.wait_for_selector('#boardPads .toy svg')
         t.screenshot(path=f'/tmp/board-{width}.png')

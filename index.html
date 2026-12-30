@@ -24,11 +24,13 @@
     <link rel="alternate" hreflang="vi" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=vi" />
     <link rel="alternate" hreflang="th" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=th" />
     <title>動物之聲 · Voice of All Things</title>
-    <link rel="stylesheet" href="web/landing.css?v=stage52" />
-    <link rel="stylesheet" href="web/collection.css?v=stage52">
-    <link rel="stylesheet" href="web/guide.css?v=stage52">
-    <link rel="stylesheet" href="web/band.css?v=stage52">
-  </head>
+    <link rel="stylesheet" href="web/landing.css?v=stage53" />
+    <link rel="stylesheet" href="web/collection.css?v=stage53">
+    <link rel="stylesheet" href="web/guide.css?v=stage53">
+    <link rel="stylesheet" href="web/band.css?v=stage53">
+  <link rel="stylesheet" href="web/tones.css?v=stage53">
+<link rel="stylesheet" href="web/park.css?v=stage53">
+</head>
   <body id="top">
     <header>
       <a href="#top" class="brand" aria-label="動物之聲首頁">
@@ -47,7 +49,7 @@
         <a href="#library">試聽音庫</a>
         <a
           class="primary"
-          href="synth.html?v=stage52&amp;animal=cat&amp;preset=5"
+          href="synth.html?v=stage53&amp;animal=cat&amp;preset=5"
           ><svg
             width="24"
             height="24"
@@ -184,16 +186,6 @@
           ></a>
         </p>
       </div>
-      <div class="activities">
-        <button id="collectionOpen" aria-haspopup="dialog"></button>
-        <button id="guideOpen" aria-haspopup="dialog"></button>
-        <button id="bandOpen" aria-haspopup="dialog"></button>
-        <button id="kidsOpen" aria-haspopup="dialog"></button>
-        <button id="pianoOpen" aria-haspopup="dialog"></button>
-        <button id="sceneOpen" aria-haspopup="dialog"></button>
-        <button id="dailyOpen" aria-haspopup="dialog"></button>
-        <button id="quizOpen" aria-haspopup="dialog"></button>
-      </div>
       <div class="shelf">
         <button id="star" aria-pressed="false"></button>
         <select id="favorites"></select>
@@ -235,6 +227,12 @@
         <button class="secondary"></button>
       </div>
     </section>
+<div class="activities">
+<section id="hub-explore"><h2></h2><button id="guideOpen" aria-haspopup="dialog"></button><button id="kidsOpen" aria-haspopup="dialog"></button><button id="parkOpen" aria-haspopup="dialog"></button><button id="passportOpen" aria-haspopup="dialog"></button></section>
+<section id="hub-create"><h2></h2><button id="pianoOpen" aria-haspopup="dialog"></button><button id="sceneOpen" aria-haspopup="dialog"></button><button id="bandOpen" aria-haspopup="dialog"></button></section>
+<section id="hub-games"><h2></h2><button id="quizOpen" aria-haspopup="dialog"></button><button id="dailyOpen" aria-haspopup="dialog"></button><button id="rhythmOpen" aria-haspopup="dialog"></button><button id="memoryOpen" aria-haspopup="dialog"></button></section>
+<section id="hub-mine"><h2></h2><button id="collectionOpen" aria-haspopup="dialog"></button></section>
+</div><div id="dock" role="navigation"><button data-hub="library"><span aria-hidden="true">♫</span><b></b></button><button data-hub="explore"><span aria-hidden="true">☀</span><b></b></button><button data-hub="create"><span aria-hidden="true">♬</span><b></b></button><button data-hub="games"><span aria-hidden="true">⚑</span><b></b></button><button data-hub="mine"><span aria-hidden="true">♥</span><b></b></button></div>
     <section class="feature">
       <h2>人氣試聽</h2>
       <div id="samples" aria-label="精選試聽"></div>
@@ -270,7 +268,7 @@
       <div id="answers"></div>
       <div id="result" role="status"></div>
       <button id="advance" disabled></button>
-      <div id="badges"></div>
+      <div id="mistakes"></div><div id="badges"></div>
     </dialog>
     <footer>
       <p>
@@ -286,11 +284,13 @@
         ><a href="#top">回到頂端 ↑</a>
       </div>
     </footer>
-    <script src="pets.js?v=stage52"></script>
-    <script src="web/languages.js?v=stage52"></script>
-    <script src="web/landing.js?v=stage52"></script>
-    <script src="web/collection.js?v=stage52"></script>
-    <script src="web/guide.js?v=stage52"></script>
-    <script src="web/band.js?v=stage52"></script>
-  </body>
+    <script src="pets.js?v=stage53"></script>
+    <script src="web/languages.js?v=stage53"></script>
+    <script src="web/landing.js?v=stage53"></script>
+    <script src="web/collection.js?v=stage53"></script>
+    <script src="web/guide.js?v=stage53"></script>
+    <script src="web/band.js?v=stage53"></script>
+  <script src="web/tones.js?v=stage53"></script>
+<script src="web/park.js?v=stage53"></script>
+</body>
 </html>

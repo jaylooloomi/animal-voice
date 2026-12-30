@@ -105,7 +105,14 @@ function started(clip) {
     game.heard=true;
     $("#answers").querySelectorAll("button").forEach(b=>b.disabled=!!game.pick);
   }else{
+    const animal=clip.id.slice(0,-2);
+    lastPlayed.set(animal,Number(clip.id.slice(-2)));
     selectedId = clip.id;
+    if(animal!==group || !grid.querySelector('[data-call="'+clip.id+'"]')){
+      query.value=lengthFilter.value="";
+      if(!allVariants && !curated[animal].includes(Number(clip.id.slice(-2))))query.value=clip.id;
+      show(animal,true);
+    }
     document.dispatchEvent(new CustomEvent("voiceplayed",{detail:clip.id}));
     refreshShelf();
   }
@@ -226,7 +233,7 @@ function play(id, button) {
     return;
   }
   const url = petURL;
-  const clip = { id, url, quiz:button.id==="listen", abort: new AbortController() };
+  const clip = { id, url, quiz:button.id==="listen" || !!button.closest("#mistakes"), abort: new AbortController() };
   current = clip;
   if(!clip.quiz) document.querySelectorAll('[data-call="' + id + '"]').forEach((el) => {
     el.classList.add("active");
@@ -342,7 +349,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=stage52&lang=" +
+    "synth.html?v=stage53&lang=" +
     locale +
     "&animal=" +
     animal +
@@ -351,7 +358,7 @@ function synthLink(animal, slot) {
   );
 }
 function updateDesignCall() {
-  const slot = lastPlayed.get(group);
+  const slot = Number(selectedId.slice(-2));
   const link = $("#designCall");
   link.href = synthLink(group, slot ?? curated[group][0]);
   link.textContent = slot
@@ -369,6 +376,11 @@ function show(next, translating = false) {
   grid.replaceChildren();
   for (const id of Object.keys(categories))
     $("#" + id).setAttribute("aria-pressed", id === group);
+  const rail=$(".groups"), chip=$("#"+group);
+  if(rail.scrollWidth>rail.clientWidth){
+    const r=rail.getBoundingClientRect(), c=chip.getBoundingClientRect();
+    if(c.left<r.left || c.right>r.right)rail.scrollLeft+=c.left-r.left-(r.width-c.width)/2;
+  }
   const key = query.value.trim().toLowerCase().replace(/\s/g, "");
   const numbered = /[0-9]/.test(key);
   const expanded = allVariants || numbered;
@@ -425,6 +437,12 @@ function show(next, translating = false) {
     );
   }
   const total = grid.children.length;
+  if(total===1){
+    selectedId=grid.firstElementChild.dataset.call;
+    refreshShelf();
+    updateDesignCall();
+    $(".primary").href=$("#designCall").href;
+  }
   $("#count").textContent =
     locale === "en" && total === 1
       ? (expanded ? "1 take" : "1 call")
@@ -443,7 +461,7 @@ function show(next, translating = false) {
 }
 for (const id of Object.keys(categories))
   $("#" + id).onclick = () => {
-    if (group !== id) {
+    if (group !== id || query.value) {
       query.value = "";
       lengthFilter.value = "";
     }
@@ -463,7 +481,15 @@ for (const mode of ["picks", "variants"]) {
 query.oninput = () => {
   const key = query.value.toLowerCase().replace(/\s/g, "");
   const id = key.replace(/^feline/, "cat").replace(/^avian/, "bird");
-  show(petIndex.has(id) ? id.slice(0,-2) : group);
+  const normalize=s=>s.toLowerCase().replace(/\s/g,"");
+  const keys=Object.keys(categories);
+  const name=key.replace(/\d+$/,"");
+  const exact=name && keys.find(k=>languages.some(l=>normalize(animalName(k,l))===name));
+  const byCall=key && [group,...keys].find(k=>curated[k].some(slot=>{
+    const i=Math.floor(petIndex.get(k+String(slot).padStart(2,"0"))/5);
+    return languages.some(l=>normalize(callNames[l][i]).includes(key));
+  }));
+  show(petIndex.has(id)?id.slice(0,-2):exact||byCall||group);
 };
 lengthFilter.onchange = () => show(group);
 // Enter jumps to the results
@@ -589,10 +615,9 @@ function localize(lang) {
     b.querySelector("span").textContent = title;
     b.setAttribute("aria-label", title);
   });
-  const target = new URL($(".primary").href).searchParams;
+
   show(group, true);
-  if (localized && target.has("animal"))
-    $(".primary").href = synthLink(target.get("animal"), target.get("preset"));
+
   localized = true;
   report(...lastMessage);
   if (current && !current.quiz)
@@ -749,7 +774,7 @@ function shuffle(list,random=Math.random){
 function beginQuiz(){
   const day=daily?calendarDay():null;
   const random=daily?dailyRandom(day):Math.random;
-  game={day,random,deck:shuffle(Object.keys(categories),random).slice(0,5),score:0,round:0};
+  game={day,random,misses:[],deck:shuffle(Object.keys(categories),random).slice(0,5),score:0,round:0};
   if(day)game.best=dailyScore();
   nextQuestion();
 }
@@ -794,6 +819,24 @@ function drawQuiz(){
     (game.pick===game.animal?"✓ ":"✗ → ")+animalName(game.animal)+(game.round===5?"  ·  ★ "+game.score+"/5":""):"";
   $("#advance").textContent=gameText(game.round===5?"again":"next");
   $("#advance").disabled=!game.pick;
+  const review=$("#mistakes");
+  review.replaceChildren();
+  if(game.pick && game.round===5)for(const [id,pick] of game.misses){
+    const row=document.createElement("div");
+    const correct=id.slice(0,-2);
+    for(const [key,mark] of [[correct,"✓"],[pick,"✗"]]){
+      const button=document.createElement("button");
+      button.textContent=mark+" ▶ "+animalName(key);
+      button.onclick=()=>play(key===correct?id:key+String(curated[key][0]).padStart(2,"0"),button);
+      row.append(button);
+    }
+    const link=document.createElement("button");
+    link.textContent="📖";
+    link.setAttribute("aria-label",activityLabel("guide")+" "+animalName(correct));
+    link.onclick=()=>{quiz.close();$("#guideOpen").click();const el=$("#guideAnimal");el.value=correct;el.dispatchEvent(new Event("change"))};
+    row.append(link);
+    review.append(row);
+  }
   $("#answers").replaceChildren(...game.options.map(key=>{
     const b=document.createElement("button");
     const icon=document.createElement("i");
@@ -808,6 +851,7 @@ function drawQuiz(){
       halt();
       game.pick=key;
       if(key===game.animal)game.score++;
+      else game.misses.push([game.id,key]);
       recordAnswer(key===game.animal);
       saveDaily();
       drawQuiz();
@@ -905,7 +949,7 @@ function fillInstrument(id){
   instrument.value=id;
   showInstrument();
 }
-instrument.onchange=()=>{silence();showInstrument()};
+instrument.onchange=()=>{silence();showInstrument();storeStudio("piano",instrument.value)};
 function studioError(){
   silence();
   $("#soundMessage").textContent=tr("無法播放");
@@ -943,7 +987,13 @@ const places={
   forest:[["bird",65],["java",47],["hedgehog",28],["rabbit",32]],
   farm:[["duck",56],["chick",52],["dog",32],["cat",36]]
 };
-let place="forest", running=false;
+function readStudio(key){
+  try{return localStorage.getItem("studio."+key)}catch{return null}
+}
+function storeStudio(key,val){
+  try{localStorage.setItem("studio."+key,val)}catch{}
+}
+let place=readStudio("place")==="farm"?"farm":"forest", running=false;
 const tracks=[], timers=new Set();
 function stopScene(){
   timers.forEach(clearTimeout);
@@ -954,16 +1004,18 @@ function stopScene(){
 }
 function choosePlace(name){
   silence();
-  place=name;
+  place=name;storeStudio("place",name);
   for(const k of Object.keys(places))$("#"+k).setAttribute("aria-pressed",k===name);
   tracks.length=0;
   $("#channels").replaceChildren(...places[name].map(([key,volume])=>{
+    const saved=readStudio(name+"."+key);
+    if(saved!==null && /^([0-9]{1,2}|100)$/.test(saved))volume=Number(saved);
     const row=document.createElement("label"),track={key,volume};
     tracks.push(track);
     row.innerHTML='<i>'+animalArt(Object.keys(categories).indexOf(key))+'</i><span></span><input type="range" min="0" max="100" value="'+volume+'"><output>'+volume+'%</output>';
     row.querySelector("span").textContent=animalName(key);
     row.querySelector("input").oninput=e=>{
-      track.volume=e.target.valueAsNumber;
+      track.volume=e.target.valueAsNumber;storeStudio(name+"."+key,track.volume);
       row.querySelector("output").textContent=track.volume+"%";
       if(track.gain)track.gain.gain.setTargetAtTime(track.volume/100,context.currentTime,.02);
     };
@@ -1021,7 +1073,10 @@ function openStudio(scene){
   $("#piano").hidden=scene;
   $("#scenes").hidden=!scene;
   if(scene)choosePlace(place);
-  else fillInstrument(selectedId);
+  else {
+    const saved=readStudio("piano");
+    fillInstrument(petIndex.has(saved)?saved:selectedId);
+  }
   translateStudio();
   studio.showModal();
 }
@@ -1094,7 +1149,7 @@ if (query.value && !location.hash)
 const activityLinks={
   "#quiz":"quizOpen", "#piano":"pianoOpen", "#scenes":"sceneOpen",
   "#collection":"collectionOpen", "#guide":"guideOpen", "#band":"bandOpen",
-  "#daily":"dailyOpen", "#kids":"kidsOpen"
+  "#rhythm":"rhythmOpen","#park":"parkOpen","#passport":"passportOpen","#memory":"memoryOpen","#daily":"dailyOpen", "#kids":"kidsOpen"
 };
 function openActivityLink(){
   const entry=activityLinks[location.hash];
@@ -1102,3 +1157,52 @@ function openActivityLink(){
 }
 document.addEventListener("DOMContentLoaded",openActivityLink,{once:true});
 addEventListener("hashchange",openActivityLink);
+
+// Activity hub labels follow the shared language selector, including storage events.
+const hubLabels={
+  library:"音庫|Library|音ライブラリ|소리|音库|Sonidos|Sons|Klänge|Sons|Suara|Thư viện|คลังเสียง",
+  explore:"探索|Explore|探す|탐색|探索|Explorar|Explorer|Entdecken|Explorar|Jelajah|Khám phá|สำรวจ",
+  create:"創作|Create|作る|창작|创作|Crear|Créer|Kreativ|Criar|Kreasi|Sáng tạo|สร้าง",
+  games:"遊戲|Games|ゲーム|게임|游戏|Juegos|Jeux|Spiele|Jogos|Gim|Trò chơi|เกม",
+  mine:"我的|Mine|自分|내 보드|我的|Mi zona|Moi|Meine|Meu|Saya|Cá nhân|ของฉัน",
+  rhythm:"節奏挑戰|Rhythm challenge|リズムゲーム|리듬 도전|节奏挑战|Reto rítmico|Défi rythmique|Rhythmusspiel|Desafio rítmico|Tantangan irama|Thử thách nhịp|ท้าจังหวะ",
+  park:"森林遊樂場|Forest playground|森の広場|숲 놀이터|森林游乐场|Parque del bosque|Parc forestier|Waldspielplatz|Parque da floresta|Taman hutan|Sân chơi rừng|สนามเล่นในป่า",
+  passport:"探索護照|Passport|探検パスポート|탐험 여권|探索护照|Pasaporte|Passeport|Entdeckerpass|Passaporte|Paspor|Hộ chiếu|สมุดสำรวจ",
+  memory:"聲音翻牌|Sound pairs|音合わせ|소리 짝맞추기|声音翻牌|Parejas sonoras|Paires sonores|Klangpaare|Pares sonoros|Pasangan suara|Ghép âm|จับคู่เสียง"
+};
+const hubName=key=>hubLabels[key].split("|")[languages.indexOf(locale)];
+function hubLanguage(){
+  for(const btn of document.querySelectorAll("#dock button")){
+    const name=hubName(btn.dataset.hub);
+    btn.lastElementChild.textContent=name;
+    const title=$("#hub-"+btn.dataset.hub+" h2");
+    if(title)title.textContent=name;
+  }
+  for(const [key,icon] of Object.entries({rhythm:"🥁",park:"🌳",passport:"🏅",memory:"🃏"}))
+    $("#"+key+"Open").textContent=icon+" "+hubName(key);
+  $("#dock").setAttribute("aria-label",tr("nav"));
+}
+hubLanguage();
+new MutationObserver(hubLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+for(const btn of document.querySelectorAll("#dock button")){
+  btn.onclick=()=>{
+    const key=btn.dataset.hub;
+    if(key==="mine")return $("#collectionOpen").click();
+    const target=key==="library"?$(".groups"):$("#hub-"+key);
+    target.scrollIntoView({block:key==="library"?"start":"center"});
+    if(key!=="library")target.querySelector("button").focus({preventScroll:true});
+  };
+}
+// Offer a modest volume explicitly. Never unmute on entry or start playback.
+new MutationObserver(changes=>{
+  for(const {target:d} of changes){
+    if(d.tagName!=="DIALOG" || !d.open)continue;
+    d.querySelector(".resumeSound")?.remove();
+    if(level.valueAsNumber || deviceVolume || d===studio)continue;
+    const resume=document.createElement("button");
+    resume.className="resumeSound";
+    resume.textContent="🔈 "+tr("請調高音量")+" · 25%";
+    resume.onclick=()=>{level.value=25;update();resume.remove()};
+    d.prepend(resume);
+  }
+}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
