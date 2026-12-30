@@ -1905,3 +1905,53 @@ html:has(dialog[open]){overflow:hidden}
   #kidTiles button{font-size:13px}
 }
 @media(max-width:380px){#kidTiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Library first. Four compact destination groups share the same five-way dock. */
+.activities{width:min(100%,1060px);grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:32px auto}
+.activities section{background:#ebfaff9c;border:2px solid #fff9;border-radius:26px;padding:12px;display:flex;flex-direction:column;gap:12px;align-items:stretch;scroll-margin-block:100px}
+.activities h2{font:bold 19px/1.3 system-ui;margin:0 0 2px;color:var(--ink);text-align:center}
+.activities button{min-width:0;min-height:48px}
+#dock{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:max(7px,env(safe-area-inset-bottom));z-index:7;width:min(97%,540px);background:#fffaef;border-radius:25px;border:2px solid white;padding:3px;box-shadow:0 4px #e6b679,0 7px 20px #13456e55}
+#dock button{flex:1;min-width:0;border-radius:22px;display:grid;align-content:center;justify-items:center;min-height:49px;color:var(--ink);padding:1px}
+#dock button:is(:hover,:focus-visible){background:#ffdf46}
+#dock span{font-size:19px;line-height:1.1}
+#dock b{font:750 clamp(10px,2.9vw,13px)/1.15 system-ui;overflow-wrap:anywhere}
+#quick:not([hidden]){bottom:calc(78px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+html{scroll-padding-bottom:90px}
+main:not(.featured){padding-bottom:145px}
+#mistakes>div{display:grid;grid-template-columns:1fr 1fr 46px;gap:6px;margin-top:10px}
+#mistakes button{overflow-wrap:anywhere}
+dialog button.resumeSound,#quiz button.resumeSound,#kids button.resumeSound{display:block;background:#fff0bd;color:#692a0a;font:bold 15px system-ui;width:100%;min-height:44px;border-radius:18px;margin-bottom:12px}
+@media(max-width:800px){
+  .activities{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .activities section{padding:10px 6px 15px}
+  .activities h2{font-size:16px}
+  #library .groups{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x proximity;padding:5px 2px 16px;gap:4px;scrollbar-width:thin}
+  #library .groups button{flex:0 0 22%;scroll-snap-align:start}
+  .shelf,.filters{margin-block:10px}
+}
+@media(max-height:480px){
+  #dock span{display:none}
+  #dock button{min-height:36px}
+}
+.activities section button{min-height:58px}
+@media(min-width:1050px){
+  #library .groups{width:96%;flex-wrap:nowrap}
+  #library .groups button{width:8.333%;min-width:0}
+  #library .groups b{font-size:clamp(12px,1vw,17px);overflow-wrap:anywhere}
+  #library .groups .toy{width:min(86%,100px)}
+  #library .groups:before,#library .groups:after{display:none}
+}
+@media(max-width:800px){
+  #library .groups{width:100%}
+  #library .groups:before,#library .groups:after{display:none}
+}
+@media(max-width:740px){
+  .filters{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px;padding:8px}
+  .filters #query{grid-column:1;padding-inline:7px;font-size:14px}
+  .filters #count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .filters #length{grid-column:2}
+  .filters #designCall{width:100%;min-height:46px;display:grid;place-items:center;line-height:1.12;padding-block:3px}
+}
+@media(max-width:360px){.filters{grid-template-columns:minmax(0,1fr) 148px}.filters #length{padding-left:8px}}

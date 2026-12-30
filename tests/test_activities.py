@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         errors=[]
         t.on('pageerror',lambda e: errors.append(str(e)))
         hit=t.tap if mobile else t.click
-        t.goto(url+"?lang=zh-Hant&v=stage52")
+        t.goto(url+"?lang=zh-Hant&v=stage53")
         t.wait_for_selector('#pianoOpen')
         t.evaluate("""()=>{
           window.played=[]

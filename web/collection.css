@@ -90,3 +90,24 @@ html:has(#collection[open]) {overflow:hidden}
   #boardPads {gap:10px 4px}
   #collection .boardTools button {font-size:12px}
 }
+
+/* Keep hidden controls out of the recent-play view, even on a flex toolbar. */
+#collection .boardTools[hidden], #collection #boardBar[hidden] {display:none}
+#boardBar {display:flex;align-items:center;gap:5px;margin-bottom:10px}
+#boardPicker {
+  min-width:0;flex:1;width:0;height:44px;padding:0 26px 0 12px;appearance:none;
+  border-radius:22px;border:1px solid #fff;box-shadow:0 3px #e3bb89;
+  background:#fff4dc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffdc40'/%3E%3Cpath d='m8 10 4 4 4-4' fill='none' stroke='%23152a50' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6'/%3E%3C/svg%3E") right 4px center/20px no-repeat;
+  color:var(--ink);font:700 16px system-ui;text-overflow:ellipsis
+}
+#collection #boardBar button {font-size:20px}
+#collection #boardDelete {color:#a92142}
+#boardHistory {display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#boardPads > div:has(button:nth-child(3):last-child){grid-template-columns:1fr 1fr}
+#boardConfirm {overflow-wrap:anywhere}
+#boardList {display:grid;gap:5px;overflow:auto;max-height:22dvh;margin-bottom:8px;padding:3px 3px 6px}
+#collection #boardList button {text-align:left}
+#collection #boardList button.active {background:var(--sun)}
+#collection #boardConfirm > button {margin-bottom:5px;max-width:100%}
+#collection #boardClear[hidden], #collection #boardHistory[hidden], #collection #boardTones[hidden] {display:none}
+#collection:has(#boardConfirm:not([hidden])) :is(#boardPads,#boardTones,.boardTools,#boardBar) {display:none}

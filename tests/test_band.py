@@ -30,12 +30,19 @@ with sync_playwright() as pw:
               const d=document.querySelector('#band')
               return d.open && d.scrollWidth<=d.clientWidth+1 &&
                   [...d.querySelectorAll('button,#bandTitle,#bandHint')].every(e=>e.scrollWidth<=e.clientWidth+1) &&
-                  d.querySelectorAll('select option').length===480 &&
+                  d.querySelectorAll("#bandPads select option").length>=480 &&
                   d.querySelector('#bandTitle').textContent===document.querySelector('#bandOpen').textContent
             }"""),lang
             if lang == 'en':
                 p.screenshot(path='/tmp/band-'+str(mobile)+'.png')
             hit("#bandClose")
+            hit("#rhythmOpen")
+            assert p.evaluate("""()=>{
+              const d=document.querySelector("#rhythm")
+              return d.open && d.scrollWidth<=d.clientWidth+1 &&
+                  [...d.querySelectorAll("button,#rhythmHint,#rhythmTitle")].every(e=>e.scrollWidth<=e.clientWidth+1)
+            }"""),lang
+            hit("#rhythmClose")
         hit("#bandOpen")
         p.select_option("#bandPads select >> nth=0", "hedgehog48")
         p.wait_for_function("starts.length>0")
@@ -57,6 +64,43 @@ with sync_playwright() as pw:
         p.wait_for_selector("#bandGrid .lit")
         hit("#bandClose")
         p.wait_for_function("!document.querySelector('#bandGrid .lit')")
+        hit("#bandOpen")
+        p.fill("#bandName","One")
+        hit("#bandSave")
+        p.fill("#bandName","Two")
+        hit("#bandSave")
+        assert p.locator("#bandWorks option").count()==3
+        p.select_option("#bandWorks",label="One")
+        hit("#bandLoad")
+        assert p.input_value("#bandName")=="One"
+        with p.expect_download() as export:
+            hit("#bandWav")
+        data=export.value.path().read_bytes()
+        assert data[:4]==b'RIFF' and len(data)==44+3*72000 and any(data[44:])
+        hit("#bandShare")
+        link=p.input_value("#bandLink")
+        hit("#bandClose")
+        p.goto(link)
+        p.wait_for_selector("#band[open]")
+        assert p.input_value("#bandWorks")=="shared"
+        hit("#bandLoad")
+        assert p.input_value("#bandName")=="One"
+        hit("#bandClose")
+        hit("#rhythmOpen")
+        p.select_option("#rhythmRate","120")
+        hit("#rhythmPlay")
+        p.wait_for_selector("#rhythmPads .cue")
+        p.evaluate("""()=>{
+          const id=setInterval(()=>{
+            const node=document.querySelector('#rhythmPads .cue:not(.hit)')
+            if(node)node.click()
+            if(!document.querySelector("#rhythmRate").disabled)clearInterval(id)
+          },15)
+        }""")
+        p.wait_for_selector("#rhythmRate:enabled", timeout=25000)
+        assert p.locator("#rhythmTrack .hit").count()>=10
+        p.screenshot(path=f"/tmp/rhythm53-{mobile}.png")
+        hit("#rhythmClose")
         assert not errors,errors
         print("mobile" if mobile else "desktop","band OK",flush=True)
         browser.close()

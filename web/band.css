@@ -51,3 +51,35 @@ html:has(#band[open]) { overflow:hidden }
 #bandPads label { overflow:hidden; border-radius:14px; box-shadow:0 3px #dbaa73; margin-top:7px }
 #band #bandPads select { margin:0; display:block }
 #bandPads label:focus-within { outline:3px solid #162751; outline-offset:2px }
+#band .bandWorks {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:9px 6px;margin:12px 0}
+#band .bandWorks label{display:block;overflow:hidden;border-radius:16px;background:white}
+#band .bandWorks label:focus-within{outline:3px solid #162751}
+#band .bandWorks select,#bandName,#bandLink{border:0;width:100%;border-radius:16px;min-width:0;padding:4px 8px;font:600 16px system-ui;min-height:44px;background:white;color:var(--ink);appearance:auto}
+#band #bandSave,#band #bandLoad {background:linear-gradient(#ffffbc,#ffd350)}
+#band button:disabled{opacity:.58}
+#bandFoot{display:flex;align-items:center;gap:6px}
+#bandStatus{flex:1;min-width:0;overflow-wrap:anywhere;font:600 14px system-ui}
+#band #bandWav{padding:6px 18px}
+#bandLink{margin-top:8px}
+#rhythm {margin:auto;width:min(94vw,540px);max-width:94vw;max-height:94dvh;padding:clamp(9px,3vw,18px);
+  border-radius:28px;border:3px solid white;color:var(--ink);background:linear-gradient(#caf2ff,#70d2ff);box-shadow:0 6px #438fc4,0 22px 42px #11385270}
+#rhythm::backdrop{background:#06204d99;backdrop-filter:blur(5px)}
+#rhythm .bandHead,#rhythmTools {display:flex;align-items:center;gap:12px;justify-content:space-between}
+#rhythmTitle{margin:0;font:bold 22px/1.2 system-ui;overflow-wrap:anywhere}
+#rhythm button,#rhythm select {background:var(--cream);min-height:44px;min-width:44px;box-shadow:0 3px #dbaa73;color:var(--ink);border-radius:18px;border:2px solid white;font:700 16px system-ui}
+#rhythm #rhythmClose {font-size:25px}
+#rhythmHint {font:600 15px/1.3 system-ui;text-align:center}
+#rhythmTrack{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:10px 0 15px}
+#rhythmTrack span{background:#2366a3;height:10px;border-radius:6px}
+#rhythmPads{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#rhythmPads button{display:grid;justify-items:center;padding:4px;font-size:15px;overflow-wrap:anywhere;touch-action:manipulation}
+#rhythmPads i{display:block;width:min(100%,18dvh,145px);aspect-ratio:160/140}
+#rhythmPads svg{width:100%;height:100%}
+#rhythmPads button:disabled{opacity:.87}
+#rhythmTrack span.cue,#rhythmPads button.cue,#rhythm #rhythmPlay{background:#ffe054}
+#rhythmPads button.cue{outline:4px solid #ef8a00;transform:translateY(-2px)}
+#rhythmTrack span.hit,#rhythmPads button.hit{background:#53efbd}
+#rhythmTrack span.miss,#rhythmPads button.miss{background:#ff7d91}
+#rhythmScore{font:800 20px system-ui;text-align:center;margin:14px auto}
+#rhythmTools button{flex:1}
+#rhythmTools select{padding:5px 26px 5px 9px}

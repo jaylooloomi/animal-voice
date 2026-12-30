@@ -2,6 +2,13 @@
 // Shared links are compact catalog indices. Never auto-save or play a link.
 (() => {
   const labels = {
+    create: '新增音板|New board|新規ボード|새 보드|新建音板|Nuevo panel|Nouveau tableau|Neues Board|Novo painel|Papan baru|Bảng mới|บอร์ดใหม่',
+    rename: '重新命名|Rename|名前を変更|이름 변경|重命名|Renombrar|Renommer|Umbenennen|Renomear|Ubah nama|Đổi tên|เปลี่ยนชื่อ',
+    remove: '刪除|Delete|削除|삭제|删除|Eliminar|Supprimer|Löschen|Excluir|Hapus|Xóa|ลบ',
+    taken: '音板名稱已存在|Board name in use|同じ名前があります|이미 사용한 이름|音板名称已存在|Nombre en uso|Nom déjà pris|Name vergeben|Nome em uso|Nama sudah ada|Tên đã dùng|มีชื่อนี้แล้ว',
+    added: '新增|New|新規|신규|新增|Nuevos|Nouveaux|Neu|Novos|Baru|Mới|ใหม่',
+    duplicate: '重複|Duplicates|重複|중복|重复|Duplicados|Doublons|Duplikate|Repetidos|Duplikat|Trùng|ซ้ำ',
+
     recent: '最近播放|Recent|最近再生|최근 재생|最近播放|Recientes|Récents|Verlauf|Recentes|Terbaru|Gần đây|ล่าสุด',
     clear: '清除紀錄|Clear history|履歴を消去|기록 삭제|清除记录|Borrar historial|Effacer l’historique|Verlauf löschen|Limpar histórico|Hapus riwayat|Xóa lịch sử|ล้างประวัติ',
     fileIn: '匯入|Import|読込|가져오기|导入|Importar|Importer|Importieren|Importar|Impor|Nhập|นำเข้า',
@@ -23,16 +30,22 @@
   dialog.innerHTML = `
     <div class="boardHead"><h2 id="boardTitle"></h2><button id="boardClose">×</button></div>
     <div class="boardTabs"><button id="boardFavorites"></button><button id="boardRecent"></button></div>
+    <div id="boardBar">
+      <select id="boardPicker"></select>
+      <button id="boardCreate">＋</button><button id="boardRename">✎</button><button id="boardDelete">✕</button>
+    </div>
     <div class="boardTools">
       <button id="boardImport"></button><input hidden type="file" accept=".json,application/json" id="boardFile">
       <button id="boardExport"></button><button id="boardShare"></button>
     </div>
-    <button id="boardClear"></button>
+    <div id="boardHistory"><button id="boardClear"></button><button id="boardUndo"></button></div>
     <input id="boardLink" type="text" readonly hidden>
     <div id="boardConfirm" hidden>
-      <p></p><button id="boardMerge"></button><button id="boardCancel"></button>
+      <p></p><div id="boardList"></div>
+      <button id="boardMerge"></button><button id="boardNewCopy"></button><button id="boardCancel"></button>
     </div>
     <div role="status" id="boardStatus"></div>
+    <div id="boardTones"></div>
     <div id="boardPads"></div>`;
   document.body.append(dialog);
   const key = 'voice.recent';
@@ -41,7 +54,66 @@
   const preview = $('#boardConfirm');
   const link = $('#boardLink');
   const file = $('#boardFile');
-  let historyView = false, pending = [];
+  let historyView = false, pending = [], undoHistory = null;
+  // Keep the active board in the existing favorites key so homepage shortcuts,
+  // playlist and old installations share the same ordered data.
+  const boardKey = 'voice.boards.v1';
+  const picker = $('#boardPicker');
+  function readBoards(){
+    try {
+      const data = JSON.parse(localStorage.getItem(boardKey));
+      if(typeof data?.active === 'string' && Array.isArray(data.others) &&
+          data.others.every(([name,ids])=>typeof name==='string' &&
+            Array.isArray(ids) && ids.every(id=>petIndex.has(id))))
+        return {active:data.active, others:new Map(data.others)};
+    } catch {}
+    return {active:'', others:new Map()};
+  }
+  let boards = readBoards();
+  function saveBoards(){
+    save(boardKey,{active:boards.active,others:[...boards.others]});
+  }
+  function switchBoard(name,ids,remove=false){
+    halt();
+    reset();
+    if(!remove) boards.others.set(boards.active,[...favorites]);
+    boards.others.delete(name);
+    boards.active=name;
+    saveBoards();
+    write(ids);
+    pads.scrollTop=0;
+  }
+  function nameBoard(action){
+    const name=prompt(word(action),action==='rename'?boards.active:'')?.trim().slice(0,40);
+    if(!name || name===boards.active && action==='rename')return;
+    if(name===tr('list') || name===boards.active || boards.others.has(name)){
+      status.textContent=word('taken');
+      return;
+    }
+    return name;
+  }
+  picker.onchange=()=>{
+    if(boards.others.has(picker.value))switchBoard(picker.value, boards.others.get(picker.value));
+  };
+  $('#boardCreate').onclick=()=>{
+    const name=nameBoard('create');
+    if(name)switchBoard(name,[]);
+  };
+  $('#boardNewCopy').onclick=()=>{
+    const name=nameBoard('create');
+    if(name)switchBoard(name,pending);
+  };
+  $('#boardRename').onclick=()=>{
+    const name=nameBoard('rename');
+    if(!name || !boards.active)return;
+    boards.active=name;
+    saveBoards();
+    render();
+  };
+  $('#boardDelete').onclick=()=>{
+    if(boards.active && confirm(word('remove')+' «'+boards.active+'»?'))
+      switchBoard('',boards.others.get('')||[],true);
+  };
   function readHistory(){
     try {
       const ids = JSON.parse(localStorage.getItem(key));
@@ -58,6 +130,12 @@
     if (!petIndex.has(e.detail)) return;
     recent = [e.detail,...recent.filter(id=>id!==e.detail)].slice(0,24);
     save(key,recent);
+    if(dialog.open && historyView && !preview.contains(document.activeElement)){
+      const focused=pads.contains(document.activeElement);
+      render();
+      pads.scrollTop=0;
+      if(focused)pads.querySelector('button')?.focus({preventScroll:true});
+    }
   });
   const title = id => animalName(id.slice(0,-2))+' '+id.slice(-2);
   function write(ids){
@@ -90,7 +168,14 @@
     $('#boardRecent').setAttribute('aria-pressed',historyView);
     $('#boardFavorites').textContent = tr('list')+' · '+favorites.size;
     $('#boardRecent').textContent = word('recent');
-    $('#boardClear').hidden = !historyView || !ids.length;
+    $('#boardBar').hidden = $('#boardTones').hidden = historyView;
+    $('#boardHistory').hidden=!historyView;
+    $('#boardClear').hidden=!ids.length;
+    $('#boardUndo').hidden=!undoHistory;
+    const names=[boards.active,...boards.others.keys()].sort();
+    picker.replaceChildren(...names.map(name=>new Option(name||tr('list'),name)));
+    picker.value=boards.active;
+    $('#boardDelete').disabled=$('#boardRename').disabled=!boards.active;
     dialog.querySelector('.boardTools').hidden = historyView;
     $('#boardExport').disabled = $('#boardShare').disabled = !favorites.size;
     link.hidden = true;
@@ -127,6 +212,12 @@
           tile.append(btn);
         }
       }
+      if(historyView){
+        const del=makeButton(word('remove')+' '+name,'✕',()=>{
+          changeHistory(recent.filter(item=>item!==id));
+        });
+        tile.append(del);
+      }
       const saved = favorites.has(id);
       const heart = makeButton(tr('favorite')+' '+name,saved?'♥':'♡',()=>{
         const next = new Set(favorites);
@@ -144,6 +235,7 @@
   function reset(){
     pending = [];
     preview.hidden = link.hidden = true;
+    $('#boardList').replaceChildren();
     status.textContent = '';
   }
   function view(history){
@@ -158,6 +250,14 @@
     $('#boardImport').textContent = word('fileIn');
     $('#boardExport').textContent = word('fileOut');
     $('#boardShare').textContent = tr('share');
+    picker.setAttribute('aria-label',activityLabel('collection'));
+    for(const [id,action] of [['boardCreate','create'],['boardRename','rename'],['boardDelete','remove']]){
+      const b=$('#'+id);
+      b.title=word(action);
+      b.setAttribute('aria-label',word(action));
+    }
+    $('#boardUndo').textContent = tr('undo');
+    $('#boardNewCopy').textContent = word('create');
     $('#boardClear').textContent = word('clear');
     $('#boardMerge').textContent = word('merge');
     $('#boardCancel').textContent = word('cancel');
@@ -178,10 +278,28 @@
   dialog.onclose = ()=>{if(!dialog.open){halt(); reset(); portraits.disconnect(); pads.replaceChildren();}};
   $('#boardFavorites').onclick = ()=>view(false);
   $('#boardRecent').onclick = ()=>view(true);
-  $('#boardClear').onclick = ()=>{ recent=[]; save(key,recent); render(); };
+  function changeHistory(ids){
+    undoHistory=recent;
+    recent=ids;
+    save(key,recent);
+    render();
+  }
+  $('#boardClear').onclick=()=>changeHistory([]);
+  $('#boardUndo').onclick=()=>{
+    if(!undoHistory)return;
+    const added=recent.filter(id=>!undoHistory.includes(id));
+    recent=[...added,...undoHistory].slice(0,24);
+    undoHistory=null;
+    save(key,recent);
+    render();
+  };
   addEventListener('storage',e=>{
-    if (e.key===key) recent=readHistory();
-    if(dialog.open && [favoriteKey,key].includes(e.key)) render();
+    if(e.key===key){recent=readHistory();undoHistory=null;}
+    if(e.key===boardKey){boards=readBoards();reset();}
+    if(dialog.open && [favoriteKey,key,boardKey].includes(e.key)){
+      if(pending.length)showPreview(pending);
+      render();
+    }
   });
   new MutationObserver(()=>{if(dialog.open) translateBoard();})
     .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
@@ -193,14 +311,24 @@
       return;
     }
     pending = [...new Set(ids)];
-    preview.querySelector('p').textContent = pending.length+' · '+pending.slice(0,3).map(title).join(', ')+(pending.length>3?'…':'');
+    const fresh=pending.filter(id=>!favorites.has(id)).length;
+    preview.querySelector('p').textContent = (boards.active||tr('list'))+' · '+word('added')+' '+fresh+' · '+word('duplicate')+' '+(ids.length-fresh);
+    $('#boardMerge').disabled=!fresh;
+    $('#boardList').replaceChildren(...pending.map(id=>{
+      const name=title(id)+' · '+callNames[locale][Math.floor(petIndex.get(id)/5)];
+      const button=clip(id,'','boardSample',tr('play')+' '+name);
+      button.textContent='▶ '+name+(favorites.has(id)?' ✓':'');
+      return button;
+    }));
     preview.hidden = false;
   }
   $('#boardCancel').onclick = reset;
   $('#boardMerge').onclick = ()=>{
-    write([...favorites,...pending]);
-    pending=[];
-    preview.hidden=true;
+    const before=favorites.size;
+    const incoming=pending;
+    reset();
+    write([...favorites,...incoming]);
+    if(!status.textContent)status.textContent='✓ '+word('added')+' '+(favorites.size-before);
     pads.scrollTop=0;
   };
   $('#boardExport').onclick = ()=>{

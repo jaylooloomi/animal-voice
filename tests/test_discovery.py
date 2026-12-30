@@ -13,7 +13,7 @@ with sync_playwright() as pw:
         p.on("pageerror",lambda e:errors.append(str(e)))
         p.set_default_timeout(18000)
         hit = p.tap if mobile else p.click
-        p.goto(url+'?lang=zh-Hant&v=stage52')
+        p.goto(url+'?lang=zh-Hant&v=stage53')
         p.wait_for_selector("main button")
         hit("#kidsOpen")
         assert p.locator(".kidTile").count()==12
