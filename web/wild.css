@@ -1,0 +1,31 @@
+#wildSpecies,#wildCalls,#wildVariant{display:grid;gap:10px 7px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#wildSpecies{margin:14px auto 18px;grid-template-columns:repeat(6,minmax(0,1fr))}
+#wildBank button{touch-action:manipulation}
+#wildSpecies button span{display:block;font-size:clamp(23px,5vw,33px);margin-bottom:2px}
+#wildBank button[aria-pressed=true]{background:linear-gradient(#fff8b4,#ffd01b);box-shadow:0 4px #f39d13}
+#wildBank #wildCalls button.calling{background:#baf5db;box-shadow:0 4px #30b181}
+#wildCalls{padding:4px 0 10px}
+#wildTools{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#wildVariant{flex:1;max-width:340px;min-width:220px}
+#wildTools b{font-size:15px}
+#wildSave{padding-inline:14px}
+@media(max-width:710px){
+  #wildSpecies{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #wildCalls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #wildBank button:not(#wildClose){font-size:14px}
+}
+@media(max-width:500px){
+  #wildSpecies{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #wildSpecies button{padding:3px}
+  #wildVariant{order:1;flex-basis:100%}
+}
+#wildStats{background:#ffffffbc;border-radius:20px;margin-top:10px;padding:12px;font:14px/1.4 system-ui;color:#102248}
+#wildStats h3{margin:0;font-size:16px}
+#wildStats dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 10px;overflow-wrap:anywhere}
+#wildStats dd{margin:0;text-align:end;font-weight:bold}
+#wildStats a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+svg.portrait63{display:block;max-width:100%;height:auto;margin:auto;filter:drop-shadow(0 3px 2px #613d333d)}
+#wildSpecies svg.portrait63{width:44px}
+#wildCalls svg.portrait63{width:34px}
+#grove .wildIcon svg.portrait63{width:1.2em}
+#guide .guideEmoji svg.portrait63{width:100%}

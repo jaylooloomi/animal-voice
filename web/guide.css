@@ -65,3 +65,20 @@ html:has(#guide[open]) {overflow:hidden}
   #guide .guideCall {font-size:13px;gap:5px;padding:7px}
   #guideSounds {gap:10px}
 }
+
+#guideTabs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin:3px 0 14px}
+#guideTabs button{min-width:0;min-height:44px;font-size:14px;overflow-wrap:anywhere;padding:5px;background:#effaff;border-radius:16px}
+#guideTabs button[aria-pressed=true]{background:var(--sun);box-shadow:0 3px #ecaa40}
+#guideFacts{display:flex;flex-wrap:wrap;align-items:center;background:#ffffffad;gap:12px;border-radius:20px;font:600 14px/1.45 system-ui;margin:0 0 14px;padding:12px;overflow-wrap:anywhere}
+#guideFacts strong,#guideFacts a,#guideFacts meter{display:block;width:100%}
+#guideFacts a{color:#15468a;text-decoration:underline;padding:5px 0}
+#guideFacts>div{flex:1 1 160px;min-width:0}
+#guideFacts p{margin:3px 0}
+#guideFacts>p{flex-basis:100%}
+#guideFacts svg{width:100%;display:block;background:#a8dcfa;border-radius:14px}
+#guide .guideEmoji{font:normal clamp(36px,11vw,76px)/1.5 system-ui;width:auto;display:grid;place-items:center}
+@media(max-width:510px){
+  #guideTabs{grid-template-columns:1fr 1fr}
+  #guideFacts{gap:4px}
+  #guideFacts svg{max-height:96px}
+}

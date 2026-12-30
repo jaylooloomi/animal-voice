@@ -300,7 +300,7 @@ html:is(:lang(fr),:lang(vi),:lang(pt),:lang(id),:lang(es),:lang(de)) #lang {
         <b>動物之聲</b><small>VOICE OF<br />ALL THINGS</small>
       </div>
 <select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
-<a class="home" href="./?v=stage53"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
+<a class="home" href="./?v=stage63"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
 <h1>動物合成器</h1>
 <div id="animals" role="group" aria-label="選擇動物"></div>
 <nav><button id="play" disabled>▶︎ 試聽</button><button id="stop">■ 停止</button>
@@ -325,7 +325,7 @@ html:is(:lang(fr),:lang(vi),:lang(pt),:lang(id),:lang(es),:lang(de)) #lang {
 <button id="share"></button>
 </div>
 <section id="designer">
- <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=stage53#collection"></a></div>
+ <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=stage63#collection"></a></div>
  <div id="designControls">
   <input type="text" maxlength="40" id="toneName">
   <button id="pinTone" disabled></button>
@@ -481,7 +481,7 @@ function localizeDesigner(){
  $('pinTone').textContent='♥ '+designText('pinTone')
  $('makeBatch').textContent=designText('makeBatch')
  $('myTones').textContent=tr('home')+' ↗'
- $('myTones').href='./?v=stage53&lang='+locale+'#collection'
+ $('myTones').href='./?v=stage63&lang='+locale+'#collection'
  $('toneName').placeholder=designText('toneName')
  $('toneName').setAttribute('aria-label',designText('toneName'))
  $('rights').textContent=designText('rights')
@@ -635,7 +635,7 @@ function stop(){
 }
 function updateHomeLink(){
  const id=params[0]
- document.querySelector('.home').href='./?v=stage53&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
+ document.querySelector('.home').href='./?v=stage63&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
 }
 function refresh(){
  if(engine && !openingSynth){
@@ -869,4 +869,243 @@ WebAssembly.instantiate(Uint8Array.from(atob('WASM_BASE64'),c=>c.charCodeAt(0)),
  $('play').disabled=$('export').disabled=false
  setNotice('')
 }).catch(()=>{setNotice('error')})
+</script><!-- life --><style>/* Night sky retains the golden selection controls in both workspaces. */
+#nightMode{
+  flex:0 0 44px;display:grid;place-items:center;
+  width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;
+  background:#ffffff88;border:1px solid #ffffffbf;
+  color:#112550;box-shadow:0 2px 4px #10336529
+}
+#nightMode:is(:hover,[aria-pressed=true]){background:#ffdf4c;border-color:#ffef92}
+#reduceMotion{cursor:pointer;overflow-wrap:anywhere}
+#reduceMotion::before{content:"○ ";font-weight:900}
+#reduceMotion[aria-pressed=true]::before{content:"✓ "}
+body>#reduceMotion{display:block;margin:14px auto}
+#hub-mine #reduceMotion[aria-pressed=true]{background:linear-gradient(#fff799,#ffdb32)}
+@media(max-width:800px){
+  header .brand :is(span,small){display:none}
+  header #nightMode,header .github{width:40px;flex-basis:40px}
+  header #nightMode svg{width:20px}
+}
+@media(max-width:450px){
+  header .brand b{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+  header .brand svg{display:block;width:clamp(24px,7vw,31px);height:auto}
+  header .brand{padding:0;gap:0}
+  header,.brand,header nav{gap:2px}
+}
+@media(max-width:355px){
+  header #nightMode,header .github{width:38px;flex-basis:38px}
+  header .github svg{width:24px}
+}
+:root.nightSky{
+  --moon:#f3f7ff;--dusk:#1c365a;--edge:#405c7c;--shade:#07182a;
+  background:
+    radial-gradient(circle at 10% 12%,#fbefac97 1px,transparent 1.8px) 0 0 / 137px 171px,
+    radial-gradient(circle at 55% 37%,#cce7ff8a 1px,transparent 1.6px) 0 0 / 89px 69px,
+    radial-gradient(ellipse at 67% 0,#284e7f,transparent 72vh),#101f39
+}
+.nightSky body::before,.nightSky body::after{opacity:.34}
+.nightSky header :is(.brand,.github,nav a:not(.primary)),.nightSky h1,
+.nightSky :is(.groups,#animals) button:not([aria-pressed=true]),
+.nightSky :is(footer,.order label,.activities h2,#empty p,#notice,#notice+p,#statusText){color:var(--moon);text-shadow:none}
+.nightSky .translated{fill:var(--moon)}
+.nightSky h1 img{filter:url(#lettering) brightness(0) invert(1)}
+.nightSky :is(.groups,#animals) button:not([aria-pressed=true]):hover::before,
+.nightSky header .github:hover{background-color:#718cbb44}
+.nightSky :is(.activities section,.filters,.feature,.tray,.files,article,aside,body>nav,#dock,.call:not(.active)){
+  background:linear-gradient(135deg,#233e62,#172c4a);color:var(--moon);
+  border-color:var(--edge);box-shadow:0 4px 0 var(--shade),0 8px 16px #07182a99
+}
+.nightSky .call:not(.active){box-shadow:0 4px var(--rim,#456389),0 10px 14px #06132177}
+.nightSky .call:not(.active) :is(.label,.meta,small),.nightSky .feature h2,
+.nightSky .filters :is(b,.volume),.nightSky .tray .volume,
+.nightSky .line button,.nightSky .files button,.nightSky #dock button{color:var(--moon)}
+.nightSky :is(.tray button,.filters a,.filters input,.filters select,.icon,
+  body>nav button,#buttons button,.blend button,article select,.line button:not(:disabled):hover,
+  .files button:hover,#dock button:is(:focus-visible,:hover),.sample.active){color:var(--ink)}
+.nightSky .filters input::placeholder{color:#4d5772}
+.nightSky :is(.call:not(.active),.sample:not(.active)) .wave{filter:brightness(1.35)}
+.nightSky .sample:not(.active) .played{stroke:#fff}
+.nightSky .github:focus-visible,.nightSky :focus-visible{
+  outline:3px solid #ffdf51!important;outline-offset:2px;box-shadow:0 0 0 2px #102348!important
+}
+:is(.groups,#animals) button:focus-visible{outline-offset:-3px;border-radius:14px}
+:is(.groups,#animals) .lid{transform-origin:52px 80px}
+:is(.groups,#animals) .ear{transform-origin:49px 62px}
+.voiceWing{transform-origin:125px 105px}
+.voiceTail{transform-origin:119px 114px}
+@keyframes voiceWiggle{30%{rotate:-9deg}70%{rotate:11deg}}
+@keyframes voiceBlink{9%,24%{scale:1 1}16%{scale:1 .06}}
+@keyframes voiceHop{40%{translate:0 -7%;rotate:6deg}75%{translate:0 2%;rotate:-2deg}}
+@keyframes voiceBreathe{50%{scale:1.015 1.04}}
+@keyframes voiceTap{40%{scale:.94 .91}78%{scale:1.03 1.06}}
+@keyframes voiceFlap{50%{rotate:-22deg}}
+@media(prefers-reduced-motion:no-preference){
+  :is(.groups,#animals) .lid{translate:var(--lookX,0) var(--lookY,0);transition:translate .14s}
+  :is(.groups,#animals) g[transform^=translate]>.lid{
+    translate:calc(-1 * var(--lookX,0px)) var(--lookY,0px)
+  }
+  :is(.groups,#animals) button[aria-pressed=true] :is(.toy,.face){
+    animation:voiceBreathe 3.6s ease-in-out infinite;transform-origin:center bottom
+  }
+  :is(.groups,#animals) button:is(.peeking,:hover,:focus-visible) .lid{animation:voiceBlink 1.2s}
+  :is(.groups,#animals) button:is(.peeking,:hover,:focus-visible) .ear{animation:voiceWiggle .56s ease-in-out}
+  :is(.groups,#animals) button:is(.peeking,:hover,:focus-visible) .voiceWing{animation:voiceFlap .26s 3}
+  :is(.groups,#animals) button:is(.peeking,:hover,:focus-visible) .voiceTail{animation:voiceWiggle .23s 4}
+  :is(.groups,#animals) button:is(.peeking,:focus-visible) svg{animation:voiceHop .72s ease-out}
+  :is(.groups,#animals) button:is(.dozing:not(:hover),.cuddled) .lid{scale:1 .1}
+  :is(.groups,#animals) button.dozing:not(:hover) svg{rotate:-9deg;translate:0 3%;transition:.7s}
+  :is(.groups,#animals) button.cuddled .jaw{scale:1.2 1.4}
+  :is(.groups,#animals) button.cuddled .cheek{opacity:.9}
+  :is(.groups,#animals) button.cuddled svg{animation:voiceWiggle .78s infinite}
+  .call:active .toy svg,.sample:active .toy svg{animation:voiceTap .26s}
+  .call:not(.active) .toy[data-pose="1"] .jaw{--rest:.48!important}
+  .call:not(.active) .toy[data-pose="3"] .jaw{scale:.65 1.3;transform-origin:80px 97px}
+  .call:not(.active) .toy[data-pose="5"] .lid{scale:1.12 1.13;transform-origin:52px 80px}
+  .call:not(.active) .toy[data-pose="6"] .cheek{opacity:.85;scale:1.23}
+  .call:not(.active) .toy[data-pose="7"] .lid{scale:1 .55;transform-origin:52px 80px}
+  .call:not(.active) .toy[data-pose="8"] .jaw{--rest:.82!important}
+  .call:not(.active) .toy[data-pose="9"] .jaw{scale:1.28 1.25;transform-origin:80px 97px}
+}
+html.stillToys *,html.stillToys *::after,html.stillToys *::before{
+  transition:none!important;animation:none!important;scroll-behavior:auto!important
+}
+.stillToys :is(.lid,.performing .ear,.performing .snout,.performing .cheek){translate:none!important;transform:none!important}
+.stillToys .performing .jaw{transform:scaleY(var(--rest))!important}
+.stillToys .performing .cheek{opacity:.46!important}
+body>#reduceMotion{width:min(92%,320px);min-height:52px}
+</style><script>// Shared by the board and the standalone synthesizer. No audio connections.
+;(() => {
+  const root = document.documentElement;
+  const night = document.createElement("button");
+  const calm = document.createElement("button");
+  const system = matchMedia("(prefers-reduced-motion: reduce)");
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const lightColor = theme?.content;
+  const lowPower = (navigator.deviceMemory || 8) <= 2 ||
+    (navigator.hardwareConcurrency || 8) <= 2 || navigator.connection?.saveData;
+  const names = [
+    ["夜間模式","Night mode","夜間モード","야간 모드","夜间模式","Modo nocturno","Mode nuit","Nachtmodus","Modo noturno","Mode malam","Chế độ đêm","โหมดกลางคืน"],
+    ["減少動畫","Reduce motion","動きを減らす","동작 줄이기","减少动画","Reducir movimiento","Réduire les animations","Bewegung reduzieren","Reduzir movimento","Kurangi gerakan","Giảm chuyển động","ลดการเคลื่อนไหว"]
+  ];
+  const read = key => { try { return localStorage.getItem("voice-" + key) } catch { return null } };
+  const write = (key,value) => { try { localStorage.setItem("voice-" + key, String(value)) } catch {} };
+  night.type = calm.type = "button";
+  night.id = "nightMode";
+  calm.id = "reduceMotion";
+  night.innerHTML = '<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/><path d="M17 3v6m-3-3h6"/></svg>';
+  document.querySelector("header .github").before(night);
+  if(document.getElementById("hub-mine"))document.getElementById("hub-mine").append(calm);else document.getElementById("notice").before(calm);
+  const label = () => {
+    const i = typeof languages === "undefined" ? 1 : languages.indexOf(root.lang);
+    night.setAttribute("aria-label", night.title = names[0][i] || names[0][1]);
+    calm.textContent = names[1][i] || names[1][1];
+  };
+  new MutationObserver(label).observe(root,{attributeFilter:["lang"]});
+  label();
+  function apply(isDark = read("night") ?? String(dark.matches), quiet = read("calm") ?? String(lowPower)) {
+    night.setAttribute("aria-pressed", isDark);
+    root.classList.toggle("nightSky", isDark === "true");
+    if (theme) theme.content = isDark === "true" ? "#102544" : lightColor;
+    const reduced = system.matches || quiet === "true";
+    root.classList.toggle("stillToys", reduced);
+    calm.setAttribute("aria-pressed", String(reduced));
+    calm.disabled = system.matches;
+  }
+  night.onclick = () => {
+    const state = String(!root.classList.contains("nightSky"));
+    write("night",state);
+    apply(state,calm.getAttribute("aria-pressed"));
+  };
+  calm.onclick = () => {
+    const state = String(!root.classList.contains("stillToys"));
+    write("calm",state);
+    apply(night.getAttribute("aria-pressed"), state);
+  };
+  for (const pref of [system,dark]) pref.addEventListener("change",() => apply());
+  window.addEventListener("storage", e => {
+    if (!e.key || ["voice-night","voice-calm"].includes(e.key)) apply();
+  });
+  apply();
+
+  const row = document.querySelector(".groups, #animals");
+  if (!row) return;
+  const birds = ["java","bird","parrot","chick","duck"];
+  const svg = "http://www.w3.org/2000/svg";
+  // Rebuild only the new SVGs after switching the synth preset.
+  function appendLimbs(){
+    for (const b of row.children) {
+      const g = b.querySelector("svg>g");
+      if (!g || g.querySelector(".voiceLimb")) continue;
+      const wing = birds.includes(b.id);
+      if (!wing && b.id !== "dog") continue;
+      const limb = document.createElementNS(svg,"path");
+      limb.classList.add("voiceLimb",wing?"voiceWing":"voiceTail");
+      limb.setAttribute("d",wing ? "M121 98Q147 97 156 77Q157 108 126 112Z" : "M110 110Q140 112 144 70Q157 77 151 95Q144 121 110 121Z");
+      const coat = b.querySelector("radialGradient");
+      if (coat) limb.setAttribute("fill","url(#"+coat.id+")");
+      g.prepend(limb);
+      if (wing) {
+        const mirror = document.createElementNS(svg,"g");
+        mirror.setAttribute("transform","translate(160 0) scale(-1 1)");
+        mirror.append(limb.cloneNode());
+        g.prepend(mirror);
+      }
+    }
+  }
+  appendLimbs();
+  new MutationObserver(appendLimbs).observe(row,{childList:true,subtree:true});
+  let timer, held, friend, frame;
+  const moving = () => !root.classList.contains("stillToys");
+  const pet = e => e.target.closest(".groups button,#animals button");
+  function release(){
+    clearTimeout(timer);
+    held?.classList.remove("cuddled");
+    held = null;
+  }
+  row.addEventListener("pointerdown", e => {
+    release();
+    if (!moving()) return;
+    held = pet(e);
+    if (held) timer = setTimeout(() => held.classList.add("cuddled"),450);
+  });
+  for (const type of ["pointerup","pointercancel","pointerleave"]) row.addEventListener(type, release);
+  function reset(){
+    cancelAnimationFrame(frame);
+    if (friend) for (const item of friend.children) {
+      item.style.removeProperty("--lookX");
+      item.style.removeProperty("--lookY");
+    }
+    friend = null;
+  }
+  row.addEventListener("pointerleave",reset);
+  row.addEventListener("pointermove", e => {
+    if (!moving() || e.pointerType === "touch") return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      friend = row;
+      const clamp = n => Math.max(-1,Math.min(n,1));
+      const coords = Array.from(row.children, el => [el,el.getBoundingClientRect()]);
+      for (const [el,r] of coords) {
+        el.style.setProperty("--lookX", 3*clamp((e.clientX-r.left-r.width/2)/r.width)+"px");
+        el.style.setProperty("--lookY", 2*clamp((e.clientY-r.top-r.height/2)/r.height)+"px");
+      }
+    });
+  });
+  // Jittered idle actions are staggered. No continuous animation loop.
+  function idle(){
+    if (document.hidden || !moving() || document.querySelector("dialog[open]")) return;
+    const toys = Array.from(row.children).filter(b => {
+      const r = b.getBoundingClientRect();
+      return r.top >= 0 && r.top < innerHeight && r.left >= 0 && r.left < innerWidth;
+    });
+    if (!toys.length) return;
+    const toy = toys[Math.floor(Math.random()*toys.length)];
+    const act = Math.random()<.16 ? "dozing" : "peeking";
+    toy.classList.add(act);
+    setTimeout(() => toy.classList.remove(act),act === "dozing"?2800:1250);
+  }
+  setInterval(idle,2400);
+})();
 </script></html>

@@ -1,8 +1,8 @@
 # 動物之聲 · Voice of All Things
 
-[開啟首頁](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53) · [調音與 WAV 匯出](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53) · [原有 350 組播放紀錄](reports/library-v7.csv)
+[開啟首頁](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63) · [調音與 WAV 匯出](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63) · [原有 350 組播放紀錄](reports/library-v7.csv)
 
-**網頁版提供 12 類動物、120 種音型、600 組純合成預設。** 首頁、離線網頁合成器與預設 C++ 建置不讀取動物錄音、錄音切片或錄音重建模型。首頁每種音型只列一個代表音。切換「全部版本」可聽每種音型的 5 個版本，也能直接搜尋原編號。先調低裝置音量，讓動物能自由離開。尚未驗證動物語意或溝通效果。
+**第 63 版共有 24 類動物、240 種音型、1,200 組純合成預設。** 主音庫與[野外音庫](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#wild)各 600 組。原有調音器、音板與多軌編曲使用主音庫。野外音庫使用獨立 C++ 模組，支援切換變體、播放、頻譜資訊與 WAV 下載。兩套音庫共用圖鑑、日誌和場景。 首頁、離線網頁合成器與預設 C++ 建置不讀取動物錄音、錄音切片或錄音重建模型。首頁每種音型只列一個代表音。切換「全部版本」可聽每種音型的 5 個版本，也能直接搜尋原編號。先調低裝置音量，讓動物能自由離開。尚未驗證動物語意或溝通效果。
 
 搜尋欄可直接輸入其他動物的完整編號，例如 `dog50`、`feline09`、`avian06`。按 Enter 會移到第一筆結果，再按一次才播放。捲到「全部版本」清單下方時，可直接收藏目前編號或進入調音。從合成器返回音庫會保留動物與編號，清空搜尋即可繼續瀏覽。
 
@@ -10,44 +10,63 @@
 
 | 直接調音 | 編號 | 音型舉例 |
 |---|---|---|
-| [貓咪](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=cat) | feline01–50 | 上揚喵聲、尾音鼻腔共鳴、呼嚕 |
-| [白文鳥](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=java) | java01–50 | 雙啾、跳音、快速碎鳴 |
-| [鸚鵡](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=parrot) | parrot01–50 | 01–25 虎皮鸚鵡、26–50 玄鳳鸚鵡 |
-| [通用鳥鳴](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=bird) | avian01–50 | 滑音、哨音、轉音，不指定鳥種 |
-| [狗狗](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=dog) | dog01–50 | 短吠、低吼、長嚎 |
-| [水豚](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=capy) | capy01–50 | 輕哨、低咕、短吠 |
-| [天竺鼠](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=guinea) | guinea01–50 | 長咻、碎咕、顫叫 |
-| [兔子](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=rabbit) | rabbit01–50 | 短咕、磨牙、鼻息 |
-| [倉鼠](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=hamster) | hamster01–50 | 短吱、連吱、磨齒 |
-| [鴨子](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=duck) | duck01–50 | 雙嘎、短鼻音、幼鴨鳴 |
-| [小雞](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=chick) | chick01–50 | 連續啾、呼喚、低啾 |
-| [刺蝟](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=hedgehog) | hedgehog01–50 | 噴氣、吸鼻、呼嚕 |
+| [貓咪](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=cat) | feline01–50 | 上揚喵聲、尾音鼻腔共鳴、呼嚕 |
+| [白文鳥](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=java) | java01–50 | 雙啾、跳音、快速碎鳴 |
+| [鸚鵡](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=parrot) | parrot01–50 | 01–25 虎皮鸚鵡、26–50 玄鳳鸚鵡 |
+| [通用鳥鳴](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=bird) | avian01–50 | 滑音、哨音、轉音，不指定鳥種 |
+| [狗狗](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=dog) | dog01–50 | 短吠、低吼、長嚎 |
+| [水豚](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=capy) | capy01–50 | 輕哨、低咕、短吠 |
+| [天竺鼠](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=guinea) | guinea01–50 | 長咻、碎咕、顫叫 |
+| [兔子](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=rabbit) | rabbit01–50 | 短咕、磨牙、鼻息 |
+| [倉鼠](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=hamster) | hamster01–50 | 短吱、連吱、磨齒 |
+| [鴨子](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=duck) | duck01–50 | 雙嘎、短鼻音、幼鴨鳴 |
+| [小雞](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=chick) | chick01–50 | 連續啾、呼喚、低啾 |
+| [刺蝟](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=hedgehog) | hedgehog01–50 | 噴氣、吸鼻、呼嚕 |
+
+## 第 54 至 63 階段
+
+- 右上角切換日夜色彩。「我的」可減少動態效果。動物按鈕支援長按、指標追視與隨機表情。
+- [聲音實驗室](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#lab)顯示頻譜、相近預設與個人星等。可自選本機參考音檔做 A/B 盲聽。檔案只在目前頁面解碼，不上傳也不參與合成。
+- 野外音庫收錄貓頭鷹、鵝、公雞、青蛙、綿羊、乳牛、馬、豬、狐狸、猴子、大象和獅子。每類有 10 種音型，各有 5 個版本。例子可從[獅子 50](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#wild=lion50)開始。
+- [動物世界](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#park)提供八個場景與自訂棲地，可選六位成員、天氣、漫遊時間與環境音量。
+- [多軌編曲](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#timeline)點選四軌中的格子建立節奏，可拖曳換位、選音、調整音量與左右聲道。支援 16、32、64 步、復原、複製整軌、立體聲 24-bit WAV、MIDI 音符與 JSON 專案。分享連結可編輯，請下載 JSON 留存分享版本。外接 MIDI 需瀏覽器支援並授權。
+- [遊戲中心](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#arcade)新增尋聲、接龍、混音辨識、排序、找不同、拼圖與雙人對戰。原有猜聲、翻牌、節奏挑戰保留獨立入口。
+- [圖鑑](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#guide)有簡易與進階檢視，地圖定位是代表地點，完整分布與數據請查各頁來源。
+- [探索日誌](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#journal)提供四個本機檔案、頭像、收聽任務、里程碑與最近七天遊戲紀錄。備份 JSON 只含目前檔案，匯入需空白位置。切換使用者前請先關閉其他正在編輯本站的分頁。舊護照仍按原音庫 600 組計算。
+
+### 音質驗證與建置
+
+- 執行 `node tests/test_expansion.js` 比對原始 600 組 WAV，`node tests/test_wild.js` 驗證新增 600 組。用 WASI SDK 25 的 clang++ 依 [C++ 檔頭](src/wild.cpp)指令重建擴充模組。
+- `python3 tools/spectral_audit.py` 需 Node、NumPy 與 SciPy。產生[主音庫報告](reports/spectral.json)與[野外音庫報告](reports/wild-spectral.json)。F₀ 由峰值幀自相關估計，缺乏週期時留空。P10 為短時能量包絡第十百分位相對峰值，並非底噪的直接量測。相似率是庫內頻譜與包絡的餘弦相似度，無法代表逼真度。
+- 主音庫的參考重心來自歷史報告，前 350 組按編號，其餘 250 組按動物類別。計算方法不同，僅作參考。新音庫尚無可靠實錄基準，欄位為 null。
+- 本機靜態伺服器啟動後，執行 `python3 tests/test_release63.py http://127.0.0.1:8363/` 與 `python3 tests/test_wild_web.py http://127.0.0.1:8363/`。需 Playwright、Chromium 與 WebKit。網頁版離線快取包含兩套合成引擎與報告，不含外部參考網站。
+- 第三方聲音來源見 [CREDITS](CREDITS)。本版未替程式、圖片或匯出檔新增商用授權。正式發布前須分別確認權利。
 
 ## 探索與創作
 
 - 手機底部可直接切換音庫、探索、創作、遊戲和我的音板。搜尋只剩一筆時，收藏與調音會同步選取該筆。
-- [森林遊樂場](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#park)可點選移動中的動物，位置會影響聲音遠近與左右。可切換日夜與雨景，雨景只有視覺效果。
-- [探索護照](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#passport)記錄聽過的不同編號。也可以玩[聲音翻牌](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#memory)、[節奏挑戰](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#rhythm)，或在猜聲後重聽錯題。
+- [森林遊樂場](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#park)可點選移動中的動物，位置會影響聲音遠近與左右。可切換日夜與雨景，漫遊時可調整程式合成環境音的音量。
+- [探索護照](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#passport)記錄聽過的不同編號。也可以玩[聲音翻牌](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#memory)、[節奏挑戰](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#rhythm)，或在猜聲後重聽錯題。
 - 樂團作品可命名、另存、分享與匯出 WAV。音板可分開管理，分享前可先試聽。最近播放可單筆刪除或清空復原。
 - 合成器可保存音色、比較波形並批次匯出三個版本。預設音板分享連結不含自訂音色。草稿、音色、作品與進度保存在目前瀏覽器，清除網站資料前請先匯出需要的作品。
 
 
-- [我的音板](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#collection) 可排列、試聽收藏。用 JSON 備份或複製分享連結，收件者確認後才合併，保留原有收藏並去重。最近播放單獨保留本機最近 24 個不同編號，可隨時清除，不隨收藏分享。
-- [聲音圖鑑](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#guide) 提供 12 類動物的聆聽情境，每類可試聽 10 種代表音。描述供辨識聲音特徵，無法判定動物意圖。
-- [動物樂團](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#band) 有四條音軌，每條可選 120 種代表音。點格子編排八步循環，或按錄製後敲動物圖案疊加節拍。速度 60–160 BPM，節奏和音色存在本機，不錄麥克風。播放一分鐘後自動停止。
-- [每日挑戰](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#daily) 依裝置當地日期產生五題。當天可重玩，語言切換不改題，最高分保存在本機。
-- [兒童探索](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#kids) 用大圖點播，按「換一組」探索下一組動物聲音。臉頰、眼神和嘴型隨播放強度變化，可使用裝置的減少動態效果設定。
+- [我的音板](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#collection) 可排列、試聽收藏。用 JSON 備份或複製分享連結，收件者確認後才合併，保留原有收藏並去重。最近播放單獨保留本機最近 24 個不同編號，可隨時清除，不隨收藏分享。
+- [聲音圖鑑](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#guide) 提供 12 類動物的聆聽情境，每類可試聽 10 種代表音。描述供辨識聲音特徵，無法判定動物意圖。
+- [動物樂團](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#band) 有四條音軌，每條可選 120 種代表音。點格子編排八步循環，或按錄製後敲動物圖案疊加節拍。速度 60–160 BPM，節奏和音色存在本機，不錄麥克風。播放一分鐘後自動停止。
+- [每日挑戰](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#daily) 依裝置當地日期產生五題。當天可重玩，語言切換不改題，最高分保存在本機。
+- [兒童探索](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#kids) 用大圖點播，按「換一組」探索下一組動物聲音。臉頰、眼神和嘴型隨播放強度變化，可使用裝置的減少動態效果設定。
 
 ## 動物鋼琴、環境混音與猜聲遊戲
 
-[動物鋼琴](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#piano) · [環境混音](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#scenes) · [五種動物的頻譜比較](docs/SPECTRUM.md)
+[動物鋼琴](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#piano) · [環境混音](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#scenes) · [五種動物的頻譜比較](docs/SPECTRUM.md)
 
 - 鋼琴使用選取的合成音色，提供一個自然大調八度的相對音程。可觸控或按 A S D F G H J K，切換音色後原有音符會停止。動物叫聲會滑音，琴鍵代表移調比例，沒有固定的絕對音高。
 - 森林和農場各有四種動物。可分別調整音量，按播放後以不規則間隔鳴叫，45 秒自動停止，關閉或切換分頁也會停止。
 - 十二類共用分層絨毛角色。依聲音強度驅動嘴型與耳朵，鳥喙和哺乳類的開合速度不同。
 
 
-[直接玩猜猜我是誰](https://jaylooloomi.github.io/voice-of-all-things/?v=stage53#quiz)
+[直接玩猜猜我是誰](https://jaylooloomi.github.io/voice-of-all-things/?v=stage63#quiz)
 
 - 每局五種動物。入門、一般、困難分別有 2、4、6 個選項，困難會從所有版本出題。切換難度會重新開始。連續答對累計連勝，答錯歸零。首次答對、三連勝、滿分和困難滿分會解鎖四枚本機成就。按「聽叫聲」後才可作答，可重聽。綠色標出正解，答對得一分。播完不會自動跳題。遊戲不會改寫你的收藏或合成器選擇。
 - 首頁卡片與合成器播放時，嘴部會根據聲音強度開合。開啟裝置的「減少動態效果」即可停用角色動畫。手機橫向且畫面較矮時，控制列會隨頁面捲動。
@@ -65,7 +84,7 @@
 
 ## 從試聽接著調音
 
-音庫播放後，按「調整第 37 組」等連結，就能在合成器打開相同動物和編號。合成器的 A、B 可分別儲存兩組調音參數，切換時會更新動物圖示與波形。例如[直接開啟白文鳥第 37 組](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage53&animal=java&preset=37)。連結可指定 1 到 50，未指定或超出範圍時貓咪開啟第 05 組，其他動物開啟第 03 組。WAV 與 JSON 檔名含 A/B 版本及調音參數。
+音庫播放後，按「調整第 37 組」等連結，就能在合成器打開相同動物和編號。合成器的 A、B 可分別儲存兩組調音參數，切換時會更新動物圖示與波形。例如[直接開啟白文鳥第 37 組](https://jaylooloomi.github.io/voice-of-all-things/synth.html?v=stage63&animal=java&preset=37)。連結可指定 1 到 50，未指定或超出範圍時貓咪開啟第 05 組，其他動物開啟第 03 組。WAV 與 JSON 檔名含 A/B 版本及調音參數。
 
 ## V7 試聽音庫
 
