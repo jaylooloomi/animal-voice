@@ -341,7 +341,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=stage50&lang=" +
+    "synth.html?v=stage51&lang=" +
     locale +
     "&animal=" +
     animal +
@@ -386,6 +386,7 @@ function show(next, translating = false) {
     if (
       key &&
       !id.includes(key) &&
+      id !== key.replace(/^feline/, "cat").replace(/^avian/, "bird") &&
       !languages.some((lang) => {
         const text =
           animalName(group, lang) + id.slice(-2) + callNames[lang][index];
@@ -450,8 +451,6 @@ for (const id of Object.keys(categories))
 for (const mode of ["picks", "variants"]) {
   $("#" + mode).onclick = () => {
     allVariants = mode === "variants";
-    if (allVariants) grid.before($(".filters"));
-    else grid.after($(".filters"));
     $("#picks").setAttribute("aria-pressed", !allVariants);
     $("#variants").setAttribute("aria-pressed", allVariants);
     query.value = "";
@@ -459,7 +458,23 @@ for (const mode of ["picks", "variants"]) {
     show(group);
   };
 }
-query.oninput = lengthFilter.onchange = () => show(group);
+// A full library ID can come from another animal or a synth export.
+query.oninput = () => {
+  const key = query.value.toLowerCase().replace(/\s/g, "");
+  const id = key.replace(/^feline/, "cat").replace(/^avian/, "bird");
+  show(petIndex.has(id) ? id.slice(0,-2) : group);
+};
+lengthFilter.onchange = () => show(group);
+// Enter jumps to the results
+// without starting playback or interrupting East Asian IME composition.
+query.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.isComposing || e.keyCode === 229 ||
+      e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const target = grid.querySelector("button") || empty.querySelector("button");
+  e.preventDefault();
+  target.focus({preventScroll: true});
+  target.scrollIntoView({block: "center"});
+});
 let locale = "zh-Hant",
   lastMessage = ["", ""];
 const copy = {
@@ -600,6 +615,12 @@ function refreshShelf() {
   star.textContent = (saved ? "♥ " : "♡ ") + selectedId;
   star.setAttribute("aria-pressed",saved);
   star.setAttribute("aria-label",tr("favorite")+" "+selectedId);
+  const shortcut = $("#quickStar");
+  shortcut.textContent = star.textContent;
+  shortcut.setAttribute("aria-label",star.getAttribute("aria-label"));
+  shortcut.setAttribute("aria-pressed",saved);
+  $("#quickTune").textContent = tr("tune")+" ↗";
+  $("#quickTune").href = synthLink(selectedId.slice(0,-2), Number(selectedId.slice(-2)));
   const menu = $("#favorites");
   menu.setAttribute("aria-label",tr("list"));
   menu.replaceChildren(new Option(tr("list")+" ("+favorites.size+")",""));
@@ -960,6 +981,22 @@ $("#studioClose").onclick=()=>studio.close();
 studio.onclose=silence;
 document.addEventListener("visibilitychange",()=>{if(document.hidden)silence()});
 addEventListener("pagehide",silence);
+// Keep the current take within reach deep in the 50-take list.
+$("#quickStar").onclick = () => $("#star").click();
+function updateQuickActions() {
+  const bounds = grid.getBoundingClientRect();
+  $("#quick").hidden = !allVariants || bounds.top > 0 || bounds.bottom < 100;
+}
+addEventListener("scroll", updateQuickActions, {passive:true});
+new ResizeObserver(updateQuickActions).observe(grid);
+
+const incoming = Number(new URLSearchParams(location.search).get("preset"));
+if (group === requested && Number.isInteger(incoming) && incoming >= 1 && incoming <= 50) {
+  lastPlayed.set(group,incoming);
+  query.value = group + String(incoming).padStart(2,"0");
+}
 bindLanguage(localize);
+if (query.value && !location.hash)
+  grid.querySelector("button")?.scrollIntoView({block:"center"});
 const entry={"#quiz":"quizOpen","#piano":"pianoOpen","#scenes":"sceneOpen"}[location.hash];
 if(entry)$("#"+entry).click();

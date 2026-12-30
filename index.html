@@ -24,7 +24,7 @@
     <link rel="alternate" hreflang="vi" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=vi" />
     <link rel="alternate" hreflang="th" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=th" />
     <title>動物之聲 · Voice of All Things</title>
-    <link rel="stylesheet" href="web/landing.css?v=stage50" />
+    <link rel="stylesheet" href="web/landing.css?v=stage51" />
   </head>
   <body id="top">
     <header>
@@ -44,7 +44,7 @@
         <a href="#library">試聽音庫</a>
         <a
           class="primary"
-          href="synth.html?v=stage50&amp;animal=cat&amp;preset=5"
+          href="synth.html?v=stage51&amp;animal=cat&amp;preset=5"
           ><svg
             width="24"
             height="24"
@@ -195,7 +195,6 @@
         <label><input id="reverse" type="checkbox"><span></span></label>
         <label><span></span><select id="gap"><option value="0">0 s</option><option value="500">0.5 s</option><option value="1000">1 s</option><option value="3000">3 s</option></select></label>
       </div>
-      <main aria-label="聲音列表"></main>
       <div class="filters" role="search" aria-label="音庫工具">
         <b>音庫工具</b>
         <input
@@ -217,6 +216,11 @@
 
         <a id="designCall">調整這類聲音 ↗</a>
         <strong hidden id="category"></strong>
+      </div>
+      <main aria-label="聲音列表"></main>
+      <div id="quick" hidden>
+        <button id="quickStar" type="button"></button>
+        <a id="quickTune"></a>
       </div>
       <div id="empty" hidden>
         <p></p>
@@ -268,8 +272,8 @@
         ><a href="#top">回到頂端 ↑</a>
       </div>
     </footer>
-    <script src="pets.js?v=stage50"></script>
-    <script src="web/languages.js?v=stage50"></script>
-    <script src="web/landing.js?v=stage50"></script>
+    <script src="pets.js?v=stage51"></script>
+    <script src="web/languages.js?v=stage51"></script>
+    <script src="web/landing.js?v=stage51"></script>
   </body>
 </html>
