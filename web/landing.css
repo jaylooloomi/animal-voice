@@ -1840,3 +1840,33 @@ html:has(#studio[open]){overflow:hidden}
   #quiz .quizStats{font-size:14px}
   #instrument{font-size:14px}
 }
+
+/* Current take actions for long lists, above the device safe area. */
+#quick:not([hidden]) {
+  display:flex;
+  position:fixed;
+  bottom:calc(10px + env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  z-index:4;
+  background:var(--cream);
+  border:2px solid white;
+  border-radius:28px;
+  box-shadow:0 4px 0 #e8be89,0 8px 18px #12396042;
+  padding:3px;
+  width:min(92vw,340px);
+}
+#quick > * {
+  flex:1;
+  display:grid;
+  place-items:center;
+  min-height:44px;
+  border-radius:24px;
+  font:700 14px system-ui,sans-serif;
+  text-decoration:none;
+  text-align:center;
+}
+#quickStar[aria-pressed=true] {color:#a21945;background:#ffe2e6}
+#quickTune {background:linear-gradient(#fff89e,#ffce16);color:#101c41}
+main:not(.featured) {padding-bottom:84px}
+.call {scroll-margin-bottom:84px}
