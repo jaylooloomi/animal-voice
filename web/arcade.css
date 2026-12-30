@@ -1,0 +1,31 @@
+#arcade{width:min(94vw,650px)}
+#arcade .arcModes{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+#arcade select,#park select{width:100%;min-width:0;min-height:46px;padding-inline:11px 28px;font:600 16px system-ui;color:var(--ink);border:2px solid white;border-radius:18px;background-color:#fff9ea;box-shadow:0 3px #deb780}
+#arcade #arcTip{min-height:3em}
+#arcade button:disabled{opacity:.65;cursor:default}
+#arcade #arcPlay{background:linear-gradient(#fff8a0,#ffc71d)}
+#arcade #arcPlay[hidden]{display:none}
+#arcBoard>div,#arcBoard.puzzle{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));margin:12px 0;gap:6px}
+#arcBoard>div button{font-size:26px;padding:8px 1px}
+#arcBoard button small{display:block;font-size:clamp(11px,2.8vw,16px);padding:0 2px}
+#arcBoard .arcYes{background:#adf1ce}
+#arcBoard .arcNo{background:#ffaca8}
+#arcBoard .up{background:#ffe056}
+#arcBoard [data-team="0"] button{border-color:#1566dc}
+#arcBoard [data-team="1"] button{border-color:#dd3755}
+#arcBoard.puzzle{gap:3px;max-width:min(380px,48dvh);margin:auto}
+#arcBoard.puzzle button{position:relative;aspect-ratio:8/7;padding:0;overflow:hidden;border-radius:8px;border-width:1px;box-shadow:none;min-height:0}
+#arcBoard.puzzle svg{position:absolute;max-width:none;height:auto}
+#arcBoard.puzzle [aria-pressed=true]{outline:3px solid #e45c0d;z-index:1}
+#arcResult{min-height:1.5em}
+@media(max-width:520px){
+  #arcade .arcModes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #arcType{grid-column:1/-1}
+  #arcBoard>div button{border-radius:14px}
+  #arcBoard.sort>div,#arcBoard.echo>div,#arcBoard.mix>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#arcade select,#park select{appearance:none;-webkit-appearance:none;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffdc40'/%3E%3Cpath d='m7.8 10.3 4.2 4.1 4.2-4.1' fill='none' stroke='%23152a50' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6'/%3E%3C/svg%3E");
+  background:var(--arrow) right 6px center/22px 22px no-repeat,var(--cream)}
+#arcBoard.puzzle button::after{content:attr(data-piece);position:absolute;top:0;left:0;font-size:11px;padding:2px 4px;background:#fff9;border-radius:0 0 7px 0}
+@media(max-width:360px){#park #animalPicks select{font-size:14px;padding-left:4px}}

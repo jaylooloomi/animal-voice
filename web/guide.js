@@ -172,15 +172,128 @@
     ]
   };
 
+  // A reference animal for each voice family. Approximate adult masses (kg)
+  // and example locations follow ADW, rather than implying the preset
+  // represents a recording at that location. Blank fields indicate no data.
+  const profiles = {
+    cat:['Felis catus','4.1–5.4',5.4,'🏡 🌙','45–64000'],
+    dog:['Canis lupus familiaris','<1–70',70,'🏡 🐾','67–45000'],
+    bird:['Aves','','','🌳 🪺'],
+    java:['Padda oryzivora','','','🌾 🌱','',110,-7],
+    capy:['Hydrochoerus hydrochaeris','35–66',66,'🌊 🌿','',-56,-17],
+    parrot:['Melopsittacus undulatus','0.03',.03,'🌾 🌱','200–8500',135,-25],
+    guinea:['Cavia porcellus','0.7–1.1',1.1,'🏡 🌿','54–50000'],
+    rabbit:['Oryctolagus cuniculus','1.5–2.5',2.5,'🌾 🌿','360–42000',-5,40],
+    hamster:['Mesocricetus auratus','0.10–0.125',.125,'🌾 🌙','',37,36],
+    duck:['Anas platyrhynchos','1.082',1.082,'💧 🦆','',-93,48],
+    chick:['Gallus gallus','2.58',2.58,'🌳 🌱','125–2000',101,15],
+    hedgehog:['Erinaceus europaeus','0.8–1.2',1.2,'🌳 🌙','250–45000',5,50],
+    owl:['Bubo virginianus','1.3–1.7',1.7,'🌳 🌙','200–12000',-101,40],
+    goose:['Anser anser','2.16–4.56',4.56,'💧 🌿','',15,55],
+    rooster:['Gallus gallus','2.58',2.58,'🌳 🌅','125–2000',101,15],
+    frog:['Lithobates catesbeianus','≤0.5',.5,'💧 🪲','100–3000',-85,36],
+    sheep:['Ovis aries','20–200',200,'🌾 🌿','100–30000'],
+    cow:['Bos taurus','147–1363',1363,'🌾 🌿','23–35000'],
+    horse:['Equus caballus','227–900',900,'🌾 🌿','55–33500'],
+    pig:['Sus scrofa','66–272',272,'🌳 🍄','',14,49],
+    fox:['Vulpes vulpes','3–14',14,'🌳 🐁','',-102,52],
+    monkey:['Macaca mulatta','4–12',12,'🌳 🍎','',80,24],
+    elephant:['Elephas maximus','2000–6000',6000,'🌳 🌿','16–12000',77,12],
+    lion:['Panthera leo','126–272',272,'🌾 🥩','',35,-3]
+  };
+  const vocabulary=[
+    '兒童|進階|成體體重參考|分布例點|聽覺範圍約|人類|喉頭|鳴管|比較前兩聲，哪一聲比較長？|參考物種|聲帶振動|氣流振動薄膜',
+    'Kids|Explore|Adult mass|Example locality|Approx. hearing|Human|Larynx|Syrinx|Which of the first two calls lasts longer?|Example taxon|Vocal folds vibrate|Air vibrates membranes',
+    'こども|くわしく|成体の体重|分布例|可聴域の目安|人間|喉頭|鳴管|最初の二つの声、どちらが長い？|参考分類群|声帯が振動|空気で膜が振動',
+    '어린이|자세히|성체 무게|분포 예시|가청 범위 약|사람|후두|명관|첫 두 소리 중 어느 쪽이 더 긴가요?|참고 분류군|성대의 진동|공기에 의한 막의 진동',
+    '儿童|进阶|成体体重参考|分布示例|听觉范围约|人类|喉头|鸣管|比较前两声，哪一声更长？|参考物种|声带振动|气流振动薄膜',
+    'Infantil|Explorar|Masa adulta|Ejemplo de ubicación|Audición aprox.|Humano|Laringe|Siringe|¿Cuál de los dos primeros sonidos dura más?|Taxón ilustrativo|Vibran las cuerdas vocales|El aire hace vibrar membranas',
+    'Enfants|Explorer|Masse adulte|Exemple de lieu|Audition approx.|Humain|Larynx|Syrinx|Lequel des deux premiers sons dure le plus longtemps ?|Exemple de taxon|Les cordes vocales vibrent|L’air fait vibrer les membranes',
+    'Kinder|Entdecken|Adultgewicht|Beispielort|Hörbereich ca.|Mensch|Kehlkopf|Syrinx|Welcher der ersten zwei Rufe dauert länger?|Beispieltaxon|Stimmlippen schwingen|Luft bewegt Membranen',
+    'Crianças|Explorar|Massa adulta|Exemplo de local|Audição aprox.|Humano|Laringe|Siringe|Qual dos dois primeiros sons dura mais?|Táxon de exemplo|Pregas vocais vibram|O ar faz vibrar membranas',
+    'Anak|Jelajah|Massa dewasa|Contoh lokasi|Perkiraan pendengaran|Manusia|Laring|Siring|Dari dua suara pertama, mana yang lebih lama?|Contoh takson|Pita suara bergetar|Udara menggetarkan membran',
+    'Trẻ em|Khám phá|Khối lượng trưởng thành|Ví dụ phân bố|Khoảng nghe gần đúng|Người|Thanh quản|Minh quản|Trong hai âm đầu, âm nào dài hơn?|Ví dụ phân loại|Dây thanh rung|Không khí làm rung màng',
+    'เด็ก|สำรวจ|น้ำหนักตัวเต็มวัย|ตัวอย่างพื้นที่|ช่วงการได้ยินโดยประมาณ|มนุษย์|กล่องเสียง|ไซรินซ์|เสียงใดยาวกว่ากันในสองเสียงแรก|ตัวอย่างชนิด|สายเสียงสั่น|อากาศทำให้เยื่อสั่น'
+  ].map(line=>line.split('|'));
+  const text=i=>vocabulary[languages.indexOf(locale)][i];
+  const keys=()=>wildMode ? window.voiceWild.keys : Object.keys(categories);
+  const label=id=>wildMode ? window.voiceWild.name(id) : animalName(id);
+  let wildMode=false, detail=false, pending=0, source;
+  function reset(){
+    pending++;
+    if(source){source.stop(); source=null}
+    halt();
+    status.textContent='';
+  }
+  async function hear(id,button){
+    const again=button.classList.contains('active');
+    reset();
+    if(again)return;
+    if(!deviceVolume&&!level.valueAsNumber){status.textContent=tr("請調高音量");return}
+    const ticket=pending;
+    try{
+      if(!context||context.state==="closed"){
+        context=new (window.AudioContext||window.webkitAudioContext)();
+        buffers.clear();
+      }
+      const [data]=await Promise.all([window.voiceWild.samples(picker.value,+id.slice(-2)),context.resume()]);
+      if(ticket!==pending || !guide.open || document.hidden)return;
+      const audio=context.createBuffer(1,data.length,48000);
+      audio.copyToChannel(data,0);
+      const node=context.createGain();
+      node.gain.value=deviceVolume?.35:level.valueAsNumber/100;
+      source=context.createBufferSource();
+      source.buffer=audio;
+      source.connect(node).connect(context.destination);
+      source.onended=()=>{
+        node.disconnect();
+        if(ticket!==pending)return;
+        source=null;
+        button.classList.remove('active');
+        button.setAttribute('aria-pressed','false');
+      };
+      source.start();
+      button.classList.add('active');
+      button.setAttribute('aria-pressed','true');
+      status.textContent=id+' · '+Math.round(data.length/48)+' ms';
+      document.dispatchEvent(new CustomEvent('wildplayed',{detail:id}));
+    }catch{if(ticket===pending)status.textContent=tr('無法播放')}
+  }
+  document.addEventListener('visibilitychange',()=>{if(guide.open && document.hidden)reset()});
+  function facts(key){
+    const [species,kg,high,icons,range,lon,lat]=profiles[key];
+    const path=key==='java'?'https://ebird.org/species/javspa1':
+      'https://animaldiversity.org/accounts/'+species.replaceAll(' ','_')+'/';
+    const bird=['bird','java','parrot','duck','chick','rooster','owl','goose'].includes(key);
+    const names=[...new Set(languages.map((l,i)=>wildMode?window.voiceWild.name(key,i):animalName(key,l)))];
+    const ruler=(val,max)=>'<meter aria-hidden="true" min="0" max="'+max+'" value="'+val+'"></meter>';
+    $('#guideFacts').innerHTML=`
+      <div><strong>${text(9)} · ${icons}</strong>
+      <a href="${path}" target="_blank" rel="noopener"><i>${species}</i></a>
+      ${detail?'<p>'+text(bird?7:6)+' · '+text(bird?11:10)+'</p>':''}
+      ${kg?'<p>'+text(2)+' ≈ '+kg+' kg</p>'+ruler(Math.log10(high*1000),7):''}
+      ${detail&&range?'<a href="https://www.lsu.edu/vetmed/deafness/hearingrange.php" target="_blank" rel="noopener">'+text(4)+'</a><p>'+range+' Hz</p>'+ruler(+range.split('–')[1],64000)+'<p>'+text(5)+' 64–23000 Hz</p>'+ruler(23000,64000):''}
+      </div>
+      ${lon===undefined?'':`<div><strong>${text(3)}</strong>
+      <svg viewBox="0 0 360 160" aria-hidden="true">
+        <path fill="#46a789" d="M14 24L61 14L113 28L116 45L87 65L81 79L67 72L51 49L26 45ZM100 14L147 9L122 31ZM99 76L117 73L148 97L117 146L109 116L96 98ZM167 59L189 50L213 63L224 87L236 90L206 126L193 105L191 87L162 83ZM171 45L199 26L240 17L342 23L302 59L283 73L290 92L265 77L257 84L237 63L226 78L206 51L189 48L180 54ZM293 113L322 102L334 124L325 132L292 124ZM277 95L309 98L303 101L282 99Z"/>
+        <circle cx="${180+lon}" cy="${90-lat}" r="7" stroke="white" stroke-width="3" fill="#df3d38"/>
+      </svg><a href="https://www.openstreetmap.org/#map=4/${lat}/${lon}" target="_blank" rel="noopener">${Math.abs(lat)}°${lat>0?'N':'S'} · ${Math.abs(lon)}°${lon>0?'E':'W'}</a></div>`}
+      ${detail?'<p>🌐 '+names.join(' · ')+'</p>':''}`;
+  }
+
   const guide = document.createElement('dialog');
   guide.id = 'guide';
   guide.setAttribute('aria-labelledby','guideTitle');
   guide.innerHTML = `<div class="guideHead">
     <h2 id="guideTitle"></h2><button id="guideClose" autofocus>×</button>
-    </div><div class="guideIntro">
+    </div>
+    <div id="guideTabs"><button id="guidePets"></button><button id="guideWild"></button>
+    <button id="guideKids"></button><button id="guideMore"></button></div>
+    <div class="guideIntro">
     <i class="toy friend" aria-hidden="true"></i>
     <div><select id="guideAnimal"></select><p id="guideNote"></p></div></div>
-    <div id="guideSounds"></div><output aria-live="polite"></output>`;
+    <div id="guideFacts"></div><div id="guideSounds"></div><output aria-live="polite"></output>`;
   document.body.append(guide);
   const picker = $('#guideAnimal');
   const sounds = $('#guideSounds');
@@ -190,7 +303,26 @@
   function draw() {
     const key = picker.value;
     const index = Object.keys(categories).indexOf(key);
-    guide.querySelector('.toy').innerHTML = animalArt(index, 0);
+    for(const [id,active] of [['guidePets',!wildMode],['guideWild',wildMode],['guideKids',!detail],['guideMore',detail]]){
+      document.getElementById(id).setAttribute('aria-pressed',active);
+    }
+    facts(key);
+    const avatar=guide.querySelector('.toy');
+    avatar.classList.toggle('guideEmoji',wildMode);
+    if(wildMode){
+      avatar.innerHTML=wildPortrait(key);
+      $('#guideNote').textContent=text(8);
+      sounds.replaceChildren();
+      for(let i=0;i<10;i++){
+        const id=key+String(5*i+1).padStart(2,'0');
+        const b=clip(id,'<span aria-hidden="true"></span><b></b>','guideCall',tr('play')+' '+id);
+        b.querySelector('b').textContent=label(key)+' '+id.slice(-2);
+        b.onclick=()=>hear(id,b);
+        sounds.append(b);
+      }
+      return;
+    }
+    avatar.innerHTML=animalArt(index,0);
     $('#guideNote').textContent = notes[key][languages.indexOf(locale)];
     sounds.replaceChildren();
     for (const slot of curated[key]) {
@@ -206,23 +338,38 @@
     $('#guideTitle').textContent = opener.textContent;
     $('#guideClose').setAttribute('aria-label',gameText('close'));
     picker.setAttribute('aria-label',tr('animals'));
-    picker.replaceChildren(...Object.keys(categories).map(id => new Option(animalName(id), id)));
+    $('#guidePets').textContent='🐾 '+tr('home');
+    $('#guideWild').textContent=$('#wildOpen')?.textContent || '🦉';
+    $('#guideWild').disabled=!window.voiceWild;
+    $('#guideKids').textContent=text(0);
+    $('#guideMore').textContent=text(1);
+    picker.replaceChildren(...keys().map(id => new Option(label(id), id)));
     picker.value = key;
     draw();
   }
   opener.onclick = () => {
     halt();
+    wildMode=false;
     translate(group);
     guide.showModal();
     guide.scrollTop = 0;
   };
-  picker.onchange = () => { halt(); draw(); };
+  for(const [id,value] of [['guidePets',false],['guideWild',true]]){
+    document.getElementById(id).onclick=()=>{
+      if(wildMode===value)return;
+      reset();wildMode=value;translate(value?'owl':group);
+    };
+  }
+  for(const [id,value] of [['guideKids',false],['guideMore',true]]){
+    document.getElementById(id).onclick=()=>{reset();detail=value;draw()};
+  }
+  picker.onchange = () => { reset(); draw(); };
   $('#guideClose').onclick = () => guide.close();
-  guide.onclose = () => { halt(); sounds.replaceChildren(); };
+  guide.onclose = () => { reset(); sounds.replaceChildren(); };
   new MutationObserver(() => {
-    if (guide.open) status.textContent = info.textContent;
+    if (guide.open && !wildMode) status.textContent = info.textContent;
   }).observe(info,{childList:true});
   new MutationObserver(() => {
-    if (guide.open) { halt(); translate(picker.value); }
+    if (guide.open) { reset(); translate(picker.value); }
   }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

@@ -40,3 +40,26 @@ dialog.wild{margin:auto;width:min(94vw,780px);max-width:96vw;max-height:94dvh;ov
   #tiles i{max-width:62px}
 }
 @media(prefers-reduced-motion:reduce){#grove.rain:after,#residents .calling i{animation:none}#residents button{transition:none}}
+.parkOptions,#animalPicks:not([hidden]){display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin:10px 0}
+.parkOptions label{display:flex;align-items:center;min-width:0;gap:4px}
+.parkOptions label input{width:100%;min-width:0;accent-color:#007a63}
+#grove #timeLeft:not(:empty){position:absolute;top:10px;right:12px;padding:4px 10px;background:#fff9e7;color:#112a52;border-radius:10px}
+#grove #parkTreasure{position:absolute;top:0;left:2%;min-width:44px;background:transparent;border:none;font-size:28px;box-shadow:none}
+#grove .wildIcon{font:normal clamp(42px,12vw,95px)/1.2 system-ui}
+#grove[data-scene=farm]:before{background:repeating-linear-gradient(105deg,#c2d85a 0 20px,#b9d558 22px 43px)}
+#grove[data-scene=farm] .trees:after{content:"🏡";position:absolute;left:38%;bottom:42%;font-size:90px}
+#grove[data-scene=grass]:before{background:linear-gradient(#ffcc63,#d08a45)}
+#grove[data-scene=grass] .trees i{background:#997f4a;clip-path:polygon(4% 12%,33% 0,70% 0,96% 12%,80% 20%,55% 24%,54% 100%,42% 100%,45% 24%,15% 20%)}
+#grove[data-scene=home] .trees{background:repeating-linear-gradient(90deg,#ffcdb5 0 44px,#ffe4c8 45px 85px);z-index:-2}
+#grove[data-scene=home] .trees i{display:none}
+#grove[data-scene=home]:before{background:radial-gradient(ellipse,#fbc7cc 0 36%,#fff2c2 37% 40%,#d69568 41%)}
+#grove[data-scene=pond]:before{background:radial-gradient(ellipse,#8ed9f3 0 52%,#b6dd78 53%,#699d62 60%)}
+#grove[data-scene=jungle] .trees i{clip-path:none;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6fac30,#137050)}
+#grove[data-scene=snow]:before{background:linear-gradient(white,#bcdff9)}
+#grove[data-scene=snow] .trees i{background:linear-gradient(white 0 22%,#548b88 23% 40%,white 41% 49%,#588783 50%)}
+#grove[data-scene=snow].rain:after{background:radial-gradient(circle,#fff 0 3px,transparent 4px) 0 0/33px 42px;animation-duration:1.5s}
+@media(max-width:560px){
+ .parkOptions,#animalPicks:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #biome{grid-column:1/-1}
+ #park .wildBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}

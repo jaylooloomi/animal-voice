@@ -58,8 +58,9 @@ with sync_playwright() as p:
         problems.extend(issues)
     t.select_option("#lang", "en")
     t.fill("#query", "parrot37")
+    t.evaluate("""() => document.addEventListener("voiceplayed", e => window.playedId=e.detail, {once:true})""")
     hit("main button")
-    t.wait_for_function("current?.started")
+    t.wait_for_function("window.playedId==='parrot37'")
     hit(".primary")
     t.wait_for_selector("#play:enabled")
     assert t.input_value("#lang") == "en" and t.inner_text("#code") == "parrot37"

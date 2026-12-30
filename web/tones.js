@@ -71,7 +71,7 @@
       listen.onclick=()=>playCustom(tone,listen)
       const edit=document.createElement("a")
       edit.textContent=tr("edit")
-      edit.href="synth.html?v=stage53&lang="+locale+"#preset="+encodeURIComponent(JSON.stringify(tone.data))
+      edit.href="synth.html?v=stage63&lang="+locale+"#preset="+encodeURIComponent(JSON.stringify(tone.data))
       const remove=document.createElement("button")
       const message=label("刪除|Delete|削除|삭제|删除|Eliminar|Supprimer|Löschen|Excluir|Hapus|Xóa|ลบ")+" "+tone.name
       remove.setAttribute("aria-label",message)

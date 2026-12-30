@@ -28,7 +28,7 @@
     d.onclose=cleanup;
     return d;
   }
-  const park=panel("park",'<div class="wildBar"><button id="sky"></button><button id="rain"></button><button id="wander"></button><button id="swap"></button></div><div id="grove"><i class="sun"></i><i class="mist"></i><div class="trees"></div><div id="residents"></div></div><p id="parkHint" role="status"></p>');
+  const park=panel("park",'<div class="parkOptions"><select id="biome"></select><label>⏱ <select id="roamTime"><option value="1">1:00</option><option value="5">5:00</option><option value="15">15:00</option><option value="30">30:00</option></select></label><label>🍃 <input type="range" id="climate" value="35" min="0" max="100"></label></div><div id="animalPicks" hidden></div><div class="wildBar"><button id="sky"></button><button id="rain"></button><button id="wander"></button><button id="swap"></button></div><div id="grove"><i class="sun"></i><i class="mist"></i><div class="trees"></div><div id="residents"></div><button id="parkTreasure" hidden>🥚</button><strong id="timeLeft"></strong></div><p id="parkHint" role="status"></p>');
   const passport=panel("passport",'<p id="passportHint"></p><output id="scoreStamps"></output><progress max="600"></progress><div id="stamps"></div>');
   const memory=panel("memory",'<p id="memoryHint"></p><div id="tiles"></div><div class="wildBar"><output id="pairs"></output><button id="deal"></button></div>');
   const art=k=>'<i>'+animalArt(names.indexOf(k))+'</i>';
@@ -73,14 +73,29 @@
       }
       if(context.state!=="running")await context.resume();
       if(ticket!==sessionId||document.hidden||!b.closest("dialog")?.open)return false;
+      const volume=.6*distance*(deviceVolume?.5:level.valueAsNumber/100);
+      let raw;
+      if(!petIndex.has(id)){
+        raw=await window.voiceWild.samples(id.slice(0,-2),Number(id.slice(-2)));
+        if(ticket!==sessionId||!park.open||document.hidden)return false;
+      }
       silence();
       const panner=context.createStereoPanner();
       panner.pan.value=pan;
       panner.connect(context.destination);
-      const src=trigger(id,1,panner,.6*distance*(deviceVolume?.5:level.valueAsNumber/100));
+      let src;
+      if(raw){
+        src=context.createBufferSource();
+        src.buffer=context.createBuffer(1,raw.length,window.voiceWild.rate);
+        src.buffer.copyToChannel(raw,0);
+        const gain=context.createGain();
+        gain.gain.value=volume;
+        src.connect(gain).connect(panner);
+        voices.add(src);src.onended=()=>{voices.delete(src);gain.disconnect()};src.start();
+      }else src=trigger(id,1,panner,volume);
       b.classList.add("calling");
       src.addEventListener("ended",()=>{panner.disconnect();b.classList.remove("calling")});
-      stamp(id);
+      if(!raw)stamp(id);
       return true;
     }catch{b.closest("dialog")?.querySelector("p").replaceChildren(tr("無法播放"));return false}
   }
@@ -96,18 +111,117 @@
     tree.style.cssText='left:'+((i*37)%103-4)+'%;height:'+(24+(i*13)%30)+'%;';
     $(".trees").append(tree);
   }
+  const scenes=[
+    ["🌳", "forest", "bird rabbit hedgehog owl fox frog chick java"],
+    ["🌾", "farm", "sheep cow horse rooster pig chick duck goose"],
+    ["🏠", "home", "cat dog guinea rabbit hamster parrot java"],
+    ["🌙", "moon", "owl fox hedgehog rabbit frog bird"],
+    ["💧", "pond", "duck frog goose bird capy rabbit"],
+    ["🌴", "jungle", "parrot monkey capy bird frog java"],
+    ["🌅", "grass", "elephant lion monkey bird frog rabbit"],
+    ["❄️", "snow", "fox owl rabbit dog goose bird"],
+    ["🎨", "custom", ""]
+  ];
+  Object.assign(labels,{
+    home:"寵物之家|Pet house|ペットの家|반려동물 집|宠物之家|Mascotas|Maison|Tierhaus|Casa|Rumah|Thú cưng|บ้านสัตว์",
+    moon:"夜林|Night woods|夜の森|밤 숲|夜林|Bosque nocturno|Bois de nuit|Nachtwald|Mata à noite|Hutan malam|Rừng đêm|ป่ากลางคืน",
+    pond:"雨池|Rain pond|雨の池|연못|雨池|Estanque|Étang|Regenteich|Lagoa|Kolam|Ao mưa|บ่อน้ำ",
+    jungle:"叢林|Jungle|密林|정글|丛林|Selva|Jungle|Dschungel|Selva|Rimba|Rừng rậm|ป่าดงดิบ",
+    grass:"草原|Savanna|草原|초원|草原|Sabana|Savane|Savanne|Savana|Sabana|Đồng cỏ|ทุ่งหญ้า",
+    snow:"雪地|Snow|雪原|설원|雪地|Nieve|Neige|Schnee|Neve|Salju|Tuyết|หิมะ",
+    custom:"自訂|Custom|自由設定|직접 설정|自定义|Personalizar|Sur mesure|Eigene|Personalizar|Kustom|Tùy chọn|กำหนดเอง",
+    timer:"漫遊時間|Roam timer|散歩タイマー|산책 시간|漫游时间|Duración|Durée|Dauer|Duração|Durasi|Thời gian|เวลา",
+    ambience:"環境音量|Ambience|環境音|환경음|环境音量|Ambiente|Ambiance|Umgebung|Ambiente|Suasana|Âm nền|เสียงรอบตัว"
+  });
+  const terrain=$("#biome"),timer=$("#roamTime"),mix=$("#climate"),picks=$("#animalPicks");
+  scenes.forEach(([icon,s])=>terrain.add(new Option(icon,s)));
+  const fullName=k=>names.includes(k)?animalName(k):window.voiceWild.name(k);
+  function pool(){
+    return names.concat(window.voiceWild?.keys||[]);
+  }
+  function animalPicker(){
+    const choices=pool();
+    picks.hidden=terrain.value!=="custom";
+    if(picks.hidden)return;
+    if(!picks.childElementCount){
+      names.slice(0,6).forEach((k,i)=>{
+        const s=document.createElement("select");
+        choices.forEach(n=>s.add(new Option(fullName(n),n)));
+        s.value=k;
+        s.onchange=populate;picks.append(s);
+      });
+    }
+    Array.from(picks.children).forEach((s,i)=>{
+      s.setAttribute("aria-label",word("custom")+" "+(i+1));
+      Array.from(s.options).forEach(o=>o.text=fullName(o.value));
+    });
+  }
+  let finishAt,clock,breeze,air;
+  function updateClock(){
+    const seconds=Math.max(0,Math.ceil((finishAt-Date.now())/1000));
+    $("#timeLeft").textContent=roaming?Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0"):"";
+  }
+  function hush(){
+    if(breeze){breeze.stop();breeze.disconnect();air.disconnect();breeze=air=null}
+  }
+  function atmosphere(){
+    hush();
+    if(!roaming||!context||!mix.valueAsNumber||document.hidden)return;
+    const wet=grove.classList.contains("rain")&&terrain.value!=="snow";
+    const noise=context.createBuffer(1,context.sampleRate*4,context.sampleRate);
+    const a=noise.getChannelData(0);
+    let low=0;
+    for(let j=0;j<a.length;j++){
+      low=low*.983+.07*(Math.random()-.5);
+      a[j]=(wet?(Math.random()-.5)*.22:0)+low*(.69-.31*Math.cos(2*Math.PI*j/a.length));
+    }
+    breeze=context.createBufferSource();air=context.createGain();
+    breeze.buffer=noise;breeze.loop=true;
+    air.gain.value=.3*(deviceVolume?.5:level.valueAsNumber/100)*mix.valueAsNumber/100;
+    breeze.connect(air).connect(context.destination);breeze.start();
+  }
+  mix.oninput=()=>{
+    if(air)air.gain.value=.3*(deviceVolume?.5:level.valueAsNumber/100)*mix.valueAsNumber/100;
+    else atmosphere();
+  };
+  timer.onchange=()=>{if(roaming)countdown()};
+  function countdown(){
+    clearTimeout(limit);clearInterval(clock);
+    const ms=Number(timer.value)*60000;
+    finishAt=Date.now()+ms;clock=setInterval(updateClock,1000);updateClock();
+    limit=setTimeout(cleanup,ms);
+  }
+  terrain.onchange=()=>{
+    grove.dataset.scene=terrain.value;
+    grove.classList.toggle("night",terrain.value==="moon");
+    grove.classList.toggle("rain",["pond","snow"].includes(terrain.value));
+    populate();atmosphere();
+  };
+  const treasure=$("#parkTreasure");
+  treasure.onclick=()=>{
+    treasure.hidden=true;
+    $("#residents").children[Math.floor(Math.random()*6)].click();
+    $("#parkHint").prepend("🥚✨ ");
+  };
+
   function populate(){
-    const order=shuffle(names).slice(0,6);
+    animalPicker();
+    const allowed=scenes[terrain.selectedIndex][2].split(" ").filter(k=>pool().includes(k));
+    const order=terrain.value==="custom"?Array.from(picks.children,s=>s.value):
+      shuffle(allowed).concat(shuffle(names.filter(n=>!allowed.includes(n)))).slice(0,6);
+    treasure.hidden=Math.random()>.25;
+    treasure.setAttribute("aria-label","🥚 "+gameText("hear"));
     $("#residents").replaceChildren(...order.map((k,i)=>{
       const b=document.createElement("button");
-      b.dataset.key=k;b.innerHTML=art(k)+"<small></small>";
+      b.dataset.key=k;
+      b.innerHTML=(names.includes(k)?art(k):'<i class="wildIcon">'+wildPortrait(k)+'</i>')+"<small></small>";
       b.onclick=()=>{
         const rect=b.getBoundingClientRect(),box=grove.getBoundingClientRect();
         const x=(rect.left+rect.width/2-box.left)/box.width;
         const y=(rect.top+rect.height/2-box.top)/box.height;
-        const id=k+String(curated[k][Math.floor(Math.random()*10)]).padStart(2,"0");
+        const id=k+String(curated[k]?.[Math.floor(Math.random()*10)]||1+Math.floor(Math.random()*50)).padStart(2,"0");
         sound(id,b,x*2-1,.26+y*.8);
-        $("#parkHint").textContent="♫ "+animalName(k)+" · "+callNames[locale][Math.floor(petIndex.get(id)/5)];
+        $("#parkHint").textContent="♫ "+fullName(k)+" · "+(petIndex.has(id)?callNames[locale][Math.floor(petIndex.get(id)/5)]:id.slice(-2));
       };
       return b;
     }));
@@ -124,30 +238,35 @@
     });
   }
   function weather(){
+    terrain.setAttribute("aria-label",hubName("park"));
+    mix.setAttribute("aria-label",word("ambience"));timer.setAttribute("aria-label",word("timer"));
+    scenes.forEach(([icon,k],i)=>terrain.options[i].text=icon+" "+(i<2?gameText(k):word(k)));
+    animalPicker();
     $("#sky").textContent=grove.classList.contains("night")?"🌙 "+word("night"):"☀ "+word("day");
-    $("#rain").textContent="🌧 "+word("rain");
+    $("#rain").textContent=terrain.value==="snow"?"❄ "+word("snow"):"🌧 "+word("rain");
     $("#rain").setAttribute("aria-pressed",grove.classList.contains("rain"));
     $("#swap").textContent="↻ "+activityLabel("change");
     $("#wander").textContent=roaming?tr("stop"):"▶ "+word("wander");
     $("#parkHint").textContent=word("listen");
-    for(const b of $("#residents").children)b.lastChild.textContent=animalName(b.dataset.key);
+    for(const b of $("#residents").children)b.lastChild.textContent=fullName(b.dataset.key);
   }
   $("#sky").onclick=()=>{grove.classList.toggle("night");weather()};
-  $("#rain").onclick=()=>{grove.classList.toggle("rain");weather()};
+  $("#rain").onclick=()=>{grove.classList.toggle("rain");weather();atmosphere()};
   $("#swap").onclick=populate;
   function stopRoam(){
-    clearInterval(roaming);clearTimeout(limit);roaming=null;phase=0;
+    clearInterval(roaming);clearTimeout(limit);roaming=null;phase=0;clearInterval(clock);updateClock();hush();
     if(park.open)weather();
   }
   $("#wander").onclick=()=>{
     if(roaming){cleanup();return}
+    if(!deviceVolume&&!level.valueAsNumber)return;
     const visit=()=>{
       if(phase && phase%4===0){grove.classList.toggle("night");populate()}
       else if(phase)move();
       $("#residents").children[Math.floor(Math.random()*6)].click();
       phase++;
     };
-    visit();roaming=setInterval(visit,4200);limit=setTimeout(cleanup,60000);weather();
+    visit();roaming=setInterval(visit,4200);countdown();atmosphere();weather();
   };
 
   let first,matched,turns,locked,hand=0;

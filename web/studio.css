@@ -1,0 +1,158 @@
+html:has(.desk63[open]) {
+  overflow: hidden;
+}
+dialog.desk63 {
+  width: min(94vw, 780px);
+  max-width: none;
+  max-height: 91dvh;
+  overscroll-behavior: contain;
+  background: #d8f4ff;
+  color: #14234a;
+  border: 3px solid white;
+  border-radius: 24px;
+  padding: 0 12px 16px;
+  box-shadow:
+    0 6px #69b2de,
+    0 18px 50px #102a5266;
+  overflow-wrap: anywhere;
+}
+.desk63::backdrop {
+  background: #092c5499;
+  backdrop-filter: blur(4px);
+}
+.desk63 .top63,
+.desk63 .bar63 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.desk63 .top63 {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  flex-wrap: nowrap;
+  background: inherit;
+  justify-content: space-between;
+  margin: 0;
+  padding: 10px 0;
+}
+.desk63 h2 {
+  font-size: clamp(18px, 4vw, 25px);
+  margin: 0;
+}
+.desk63 button,
+.desk63 select,
+.desk63 input:not([type="range"]),
+.desk63 a {
+  border-radius: 16px;
+  background: #fff8e9;
+  color: #132044;
+  border: 2px solid white;
+  box-shadow: 0 3px #dcaf77;
+  padding: 8px 12px;
+  max-width: 100%;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.desk63 select {
+  padding-right: 34px;
+  appearance: none;
+  background: #fff8e9
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M4 7l5 5 5-5' stroke='%2313234a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E")
+    right 10px center no-repeat;
+}
+.desk63 input {
+  max-width: 100%;
+  min-width: 0;
+  accent-color: #008471;
+}
+.desk63 button:is(:hover, [aria-pressed="true"]),
+.desk63 .gold {
+  background: #ffdf44;
+}
+.desk63 .sheet63 {
+  background: #fffaf1;
+  border-radius: 20px;
+  padding: 12px;
+  margin: 12px 0;
+  color: #132044;
+}
+.desk63 dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+.desk63 dd {
+  margin: 0;
+  font-weight: bold;
+}
+.desk63 .rail63 {
+  overflow: auto;
+  padding: 5px;
+  max-height: 54vh;
+}
+.desk63 .row63 {
+  display: flex;
+  gap: 4px;
+  width: max-content;
+  padding-bottom: 6px;
+}
+.desk63 .row63 button {
+  width: 42px;
+  min-height: 42px;
+  border-radius: 12px;
+  padding: 0;
+  background: #fff9ed;
+  box-shadow: 0 2px #91bcda;
+}
+.desk63 .row63 button:nth-child(4n + 2) {
+  background: #b8e8dc;
+}
+.desk63 .row63 button[aria-pressed="true"] {
+  background: #ffbb22;
+}
+.desk63 .row63 button[data-beat] {
+  outline: 3px solid #4b3ca5;
+}
+.desk63 .row63 b {
+  position: sticky;
+  left: 0;
+  background: #192d56;
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+}
+.desk63 input[type="file"] {
+  width: 100%;
+}
+.desk63 label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.desk63 output {
+  display: block;
+  white-space: pre-line;
+}
+.desk63 progress {
+  max-width: 100%;
+  accent-color: #058476;
+}
+.nightSky .desk63,
+.nightSky dialog.wild,
+.nightSky #guide,
+.nightSky #guide .guideHead {
+  background: #223f62;
+  color: #f8fcff;
+}
+.nightSky .desk63 .sheet63 {
+  background: #f7f3e8;
+  color: #16263c;
+}
