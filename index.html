@@ -24,7 +24,10 @@
     <link rel="alternate" hreflang="vi" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=vi" />
     <link rel="alternate" hreflang="th" href="https://jaylooloomi.github.io/voice-of-all-things/?lang=th" />
     <title>動物之聲 · Voice of All Things</title>
-    <link rel="stylesheet" href="web/landing.css?v=stage51" />
+    <link rel="stylesheet" href="web/landing.css?v=stage52" />
+    <link rel="stylesheet" href="web/collection.css?v=stage52">
+    <link rel="stylesheet" href="web/guide.css?v=stage52">
+    <link rel="stylesheet" href="web/band.css?v=stage52">
   </head>
   <body id="top">
     <header>
@@ -44,7 +47,7 @@
         <a href="#library">試聽音庫</a>
         <a
           class="primary"
-          href="synth.html?v=stage51&amp;animal=cat&amp;preset=5"
+          href="synth.html?v=stage52&amp;animal=cat&amp;preset=5"
           ><svg
             width="24"
             height="24"
@@ -182,8 +185,13 @@
         </p>
       </div>
       <div class="activities">
+        <button id="collectionOpen" aria-haspopup="dialog"></button>
+        <button id="guideOpen" aria-haspopup="dialog"></button>
+        <button id="bandOpen" aria-haspopup="dialog"></button>
+        <button id="kidsOpen" aria-haspopup="dialog"></button>
         <button id="pianoOpen" aria-haspopup="dialog"></button>
         <button id="sceneOpen" aria-haspopup="dialog"></button>
+        <button id="dailyOpen" aria-haspopup="dialog"></button>
         <button id="quizOpen" aria-haspopup="dialog"></button>
       </div>
       <div class="shelf">
@@ -245,11 +253,17 @@
       <label class="master"><span></span><input type="range" id="master" min="0" max="100" value="45"><output>45%</output></label>
       <div id="soundMessage" role="status"></div>
     </dialog>
+    <dialog id="kids" aria-labelledby="kidsTitle">
+      <div class="quizHead"><h2 id="kidsTitle"></h2><button id="kidsClose">×</button></div>
+      <div id="kidTools"><button id="kidsStop"></button><button id="kidsNext"></button></div>
+      <div id="kidTiles"></div>
+    </dialog>
     <dialog id="quiz" aria-labelledby="quizTitle">
       <div class="quizHead">
         <h2 id="quizTitle"></h2>
         <button id="quizClose" autofocus>×</button>
       </div>
+      <div id="dailyBest" hidden></div>
       <div id="difficulty"><button></button><button></button><button></button></div>
       <div class="quizStats"><b id="round"></b><span id="streak"></span><span id="points"></span></div>
       <button id="listen"></button>
@@ -272,8 +286,11 @@
         ><a href="#top">回到頂端 ↑</a>
       </div>
     </footer>
-    <script src="pets.js?v=stage51"></script>
-    <script src="web/languages.js?v=stage51"></script>
-    <script src="web/landing.js?v=stage51"></script>
+    <script src="pets.js?v=stage52"></script>
+    <script src="web/languages.js?v=stage52"></script>
+    <script src="web/landing.js?v=stage52"></script>
+    <script src="web/collection.js?v=stage52"></script>
+    <script src="web/guide.js?v=stage52"></script>
+    <script src="web/band.js?v=stage52"></script>
   </body>
 </html>

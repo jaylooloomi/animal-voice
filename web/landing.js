@@ -106,6 +106,7 @@ function started(clip) {
     $("#answers").querySelectorAll("button").forEach(b=>b.disabled=!!game.pick);
   }else{
     selectedId = clip.id;
+    document.dispatchEvent(new CustomEvent("voiceplayed",{detail:clip.id}));
     refreshShelf();
   }
   const startTime = context?.currentTime;
@@ -341,7 +342,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=stage51&lang=" +
+    "synth.html?v=stage52&lang=" +
     locale +
     "&animal=" +
     animal +
@@ -527,6 +528,7 @@ const animalName = (id, lang = locale) =>
 let localized = false;
 function localize(lang) {
   locale = lang;
+  labelActivities();
   drawQuiz();
   translateStudio();
   document.title = tr("banner") + " · Voice of All Things";
@@ -700,35 +702,77 @@ Array.from($("#difficulty").children).forEach((button,i)=>{
     difficulty=i;streak=0;beginQuiz();
   };
 });
-function shuffle(list){
+// Local calendar day, independent of language and unrelated random actions.
+function calendarDay(date = new Date()) {
+  return [date.getFullYear(), date.getMonth()+1, date.getDate()]
+    .map(n=>String(n).padStart(2,"0")).join("-");
+}
+function dailyRandom(day) {
+  let seed = Number(day.replaceAll("-",""));
+  return () => {
+    seed = (Math.imul(1664525,seed)+1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+const bestKey="voices.daily.v1";
+function dailyScore(){
+  try {
+    const best=JSON.parse(localStorage.getItem(bestKey));
+    if(best?.date===game.day && Number.isInteger(best.score) && best.score>=0 && best.score<=5)
+      return best.score;
+  }catch{}
+  return 0;
+}
+function saveDaily(){
+  if(!game.day || game.round!==5 || game.day!==calendarDay())return;
+  game.best=Math.max(game.score,dailyScore());
+  try{localStorage.setItem(bestKey,JSON.stringify({date:game.day,score:game.best}));}catch{}
+}
+let daily=false, previousDifficulty=1;
+$("#dailyOpen").onclick=()=>{
+  halt();
+  previousDifficulty=difficulty;
+  daily=true;
+  difficulty=1;
+  streak=0;
+  quiz.showModal();
+  beginQuiz();
+};
+function shuffle(list,random=Math.random){
   const items=list.slice();
   for(let i=items.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
+    const j=Math.floor(random()*(i+1));
     [items[i],items[j]]=[items[j],items[i]];
   }
   return items;
 }
 function beginQuiz(){
-  game={deck:shuffle(Object.keys(categories)).slice(0,5),score:0,round:0};
+  const day=daily?calendarDay():null;
+  const random=daily?dailyRandom(day):Math.random;
+  game={day,random,deck:shuffle(Object.keys(categories),random).slice(0,5),score:0,round:0};
+  if(day)game.best=dailyScore();
   nextQuestion();
 }
 function nextQuestion(){
   halt();
   const animal=game.deck[game.round++];
   const slots=difficulty===2?Array.from({length:50},(_,i)=>i+1):curated[animal];
-  game.id=animal+String(slots[Math.floor(Math.random()*slots.length)]).padStart(2,"0");
+  game.id=animal+String(slots[Math.floor(game.random()*slots.length)]).padStart(2,"0");
   game.animal=animal;
   game.pick=null;
   game.heard=false;
-  const others=shuffle(Object.keys(categories).filter(x=>x!==animal));
-  game.options=shuffle([animal,...others.slice(0,[1,3,5][difficulty])]);
+  const others=shuffle(Object.keys(categories).filter(x=>x!==animal),game.random);
+  game.options=shuffle([animal,...others.slice(0,[1,3,5][difficulty])],game.random);
   drawQuiz();
   $("#listen").focus();
 }
 function drawQuiz(){
   $("#quizOpen").textContent="♫  "+gameText("title");
   if(!quiz.open)return;
-  $("#quizTitle").textContent=gameText("title");
+  $("#quizTitle").textContent=daily?activityLabel("daily"):gameText("title");
+  $("#difficulty").hidden=daily;
+  $("#dailyBest").hidden=!daily;
+  if(daily)$("#dailyBest").textContent=game.day+" · "+activityLabel("best")+" ★ "+game.best+"/5";
   $("#quizClose").setAttribute("aria-label",gameText("close"));
   Array.from($("#difficulty").children).forEach((button,i)=>{
     button.textContent=gameText(modes[i]);
@@ -765,6 +809,7 @@ function drawQuiz(){
       game.pick=key;
       if(key===game.animal)game.score++;
       recordAnswer(key===game.animal);
+      saveDaily();
       drawQuiz();
       $("#advance").focus();
     };
@@ -784,7 +829,12 @@ $("#listen").onclick=()=>{
 };
 $("#advance").onclick=()=>game.round===5?beginQuiz():nextQuestion();
 $("#quizClose").onclick=()=>quiz.close();
-quiz.onclose=()=>{halt();game=null};
+quiz.onclose=()=>{
+  halt();
+  if(daily)difficulty=previousDifficulty;
+  daily=false;
+  game=null;
+};
 
 // The keyboard and ambient mixer synthesize their own buffers on demand.
 // Keep at most twelve decoded voices. The WASM heap is reused on each render.
@@ -995,8 +1045,60 @@ if (group === requested && Number.isInteger(incoming) && incoming >= 1 && incomi
   lastPlayed.set(group,incoming);
   query.value = group + String(incoming).padStart(2,"0");
 }
+const activityText={
+  collection:["我的音板","My board","マイボード","내 보드","我的音板","Mi panel","Mon tableau","Mein Board","Meu painel","Papan saya","Bảng âm","บอร์ดของฉัน"],
+  guide:["聲音圖鑑","Field guide","声の図鑑","소리 도감","声音图鉴","Guía sonora","Guide sonore","Tierlexikon","Guia sonoro","Panduan","Cẩm nang","คู่มือเสียง"],
+  band:["動物樂團","Band","動物バンド","동물 밴드","动物乐团","Banda","Orchestre","Band","Banda","Band","Ban nhạc","วงดนตรี"],
+  kids:["兒童探索","Kids","キッズ","어린이","儿童探索","Infantil","Enfants","Kinder","Crianças","Anak","Trẻ em","เด็ก"],
+  daily:["每日挑戰","Daily quiz","毎日クイズ","오늘의 퀴즈","每日挑战","Reto diario","Défi du jour","Tagesquiz","Desafio diário","Kuis harian","Đố mỗi ngày","ทายเสียงรายวัน"],
+  best:["今日最佳","Best today","今日の最高点","오늘 최고","今日最佳","Récord de hoy","Record du jour","Tagesrekord","Melhor de hoje","Terbaik hari ini","Cao nhất hôm nay","ดีที่สุดวันนี้"],
+  change:["換一組","New sounds","声を変える","소리 바꾸기","换一组","Otros sonidos","Autres sons","Andere Laute","Outros sons","Ganti suara","Đổi âm","เปลี่ยนเสียง"]
+};
+const activityLabel=k=>activityText[k][languages.indexOf(locale)];
+const kids=$("#kids");
+let kidRound=0;
+function labelActivities(){
+  for(const [id,icon] of Object.entries({collection:"♥",guide:"📖",band:"🥁",kids:"🐾",daily:"☀"}))
+    $("#"+id+"Open").textContent=icon+" "+activityLabel(id);
+  $("#kidsTitle").textContent=activityLabel("kids");
+  $("#kidsClose").setAttribute("aria-label",gameText("close"));
+  $("#kidsStop").textContent=tr("stop");
+  $("#kidsNext").textContent="↻ "+activityLabel("change");
+  if(kids.open)drawKids();
+}
+function drawKids(){
+  $("#kidTiles").replaceChildren(...Object.keys(categories).map((key,i)=>{
+    const id=key+String(curated[key][kidRound]).padStart(2,"0");
+    return clip(id,'<i class="toy friend">'+animalArt(i,kidRound)+'</i><b>'+animalName(key)+'</b>',"kidTile",animalName(key));
+  }));
+}
+$("#kidsOpen").onclick=()=>{
+  halt();
+  drawKids();
+  kids.showModal();
+  kids.scrollTop=0;
+};
+$("#kidsNext").onclick=()=>{
+  halt();
+  kidRound=(kidRound+1)%10;
+  drawKids();
+  kids.scrollTop=0;
+};
+$("#kidsStop").onclick=()=>halt();
+$("#kidsClose").onclick=()=>kids.close();
+kids.onclose=()=>halt();
 bindLanguage(localize);
 if (query.value && !location.hash)
   grid.querySelector("button")?.scrollIntoView({block:"center"});
-const entry={"#quiz":"quizOpen","#piano":"pianoOpen","#scenes":"sceneOpen"}[location.hash];
-if(entry)$("#"+entry).click();
+// Resolve activity links only after the optional dialog scripts are bound.
+const activityLinks={
+  "#quiz":"quizOpen", "#piano":"pianoOpen", "#scenes":"sceneOpen",
+  "#collection":"collectionOpen", "#guide":"guideOpen", "#band":"bandOpen",
+  "#daily":"dailyOpen", "#kids":"kidsOpen"
+};
+function openActivityLink(){
+  const entry=activityLinks[location.hash];
+  if(entry && !document.querySelector("dialog[open]")) $("#"+entry).click();
+}
+document.addEventListener("DOMContentLoaded",openActivityLink,{once:true});
+addEventListener("hashchange",openActivityLink);

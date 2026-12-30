@@ -1,0 +1,92 @@
+html:has(#collection[open]) {overflow:hidden}
+#collection {
+  width:min(95vw,740px);
+  max-width:none;
+  max-height:92vh;
+  max-height:92dvh;
+  margin:auto;
+  padding:clamp(7px,2vw,16px);
+  border:3px solid white;
+  border-radius:28px;
+  box-shadow:0 8px #4aadda,0 22px 52px #0c315966;
+  background:linear-gradient(#a6e4ff,#72ceff);
+  color:var(--ink);
+  overscroll-behavior:contain;
+  text-align:center;
+}
+#collection::backdrop {background:#0526538a;backdrop-filter:blur(5px)}
+#collection [hidden] {display:none}
+#collection button {
+  min-height:44px;
+  min-width:44px;
+  padding:4px;
+  background:var(--cream);
+  box-shadow:0 3px #ecbe85;
+  color:var(--ink);
+  border:1px solid #fff;
+  font:bold clamp(13px,2vw,16px)/1.2 system-ui;
+  overflow-wrap:anywhere;
+}
+#collection button:focus-visible {outline:3px solid #193985;outline-offset:-3px}
+#collection button:disabled {opacity:.48;cursor:default}
+#collection .boardHead, #collection .boardTabs, #collection .boardTools {
+  display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:10px;
+}
+#collection h2 {margin:0 0 0 8px;font-size:clamp(18px,5vw,25px)}
+#collection #boardClose {font-size:23px}
+#collection .boardTabs button, #collection .boardTools button {flex:1}
+#collection .boardTabs [aria-pressed=true], #collection #boardMerge {background:var(--sun)}
+#collection #boardConfirm {border-radius:18px;background:#ffffff96;padding:8px}
+#collection #boardConfirm p {font-size:14px;margin:0 0 7px}
+#collection #boardConfirm button, #collection #boardClear {padding-inline:12px}
+#collection #boardLink {width:100%;font:16px system-ui;padding:8px;border-radius:12px;background:white}
+#collection #boardStatus {font-size:14px;margin:6px 0}
+#collection[open] {display:flex;flex-direction:column}
+#collection > :not(#boardPads) {flex:none}
+#boardPads {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+  grid-auto-rows:max-content;
+  gap:10px;
+  overflow-y:auto;
+  padding:4px 2px 9px;
+  min-height:100px;
+  overscroll-behavior:contain;
+}
+#boardPads:has(> :only-child), #boardPads:not(:has(> div)) {grid-template-columns:1fr;align-content:center}
+#boardPads > div {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  align-content:space-between;
+  background:var(--cream);
+  border-radius:19px;
+  box-shadow:0 4px #e3bb89;
+  overflow:hidden;
+}
+#boardPads > div button {
+  background:none;
+  border:0;
+  box-shadow:none;
+  border-radius:16px;
+  font-size:20px;
+}
+#boardPads .boardPlay, #boardPads button:nth-child(2):last-child {grid-column:1/-1}
+#boardPads > div button.boardPlay {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:3px;
+  padding:6px;
+  font-size:14px;
+  border-bottom:1px solid #e5bc84;
+  border-radius:0;
+}
+#boardPads > div button.boardPlay.active {background:var(--sun)}
+#boardPads .boardPlay span {font-size:12px}
+#boardPads .toy {position:relative;inset:auto;display:block;width:68px;height:54px;margin:auto}
+#boardPads > div button:last-child {color:#af1951}
+@media (max-width:375px){
+  #boardPads {gap:10px 4px}
+  #collection .boardTools button {font-size:12px}
+}
