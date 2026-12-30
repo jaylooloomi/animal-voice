@@ -1,0 +1,37 @@
+name: Check and publish voices
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node tests/test_expansion.js
+          node tests/test_wild.js
+          for script in web/*.js; do
+            case "$script" in *.template.js) continue;; esac
+            node --check "$script"
+          done
+  publish:
+    needs: verify
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: voices-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git fetch origin main gh-pages
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          git push origin HEAD:refs/heads/gh-pages
