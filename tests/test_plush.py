@@ -62,7 +62,7 @@ with sync_playwright() as pw:
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.set_default_timeout(35000)
-        p.goto(sys.argv[1] + "?v=stage68&lang=zh-Hant")
+        p.goto(sys.argv[1] + "?v=stage70&lang=zh-Hant")
         hit = p.tap if mobile else p.click
         p.wait_for_selector("main .plushTile")
         check_art(p, "main .plushTile", "faces")
@@ -92,6 +92,8 @@ with sync_playwright() as pw:
         hit("main button")
         p.wait_for_function("window.heard65?.startsWith('hedgehog')")
         for id in ["journal", "guide", "park", "band", "kids", "wild"]:
+            hub = p.locator("#" + id + "Open").evaluate("e=>e.closest('section').id.slice(4)")
+            hit(f'[data-hub="{hub}"]')
             hit("#" + id + "Open")
             p.wait_for_selector("dialog[open] .plushTile")
             if id == "wild":
@@ -107,7 +109,7 @@ with sync_playwright() as pw:
                 p.screenshot(path="/tmp/wild65%d.png" % mobile)
             p.evaluate("document.querySelector('dialog[open]').close()")
         print("dialogs", mobile, errors, flush=True)
-        p.goto(sys.argv[1] + "synth.html?v=stage68&lang=zh-Hant")
+        p.goto(sys.argv[1] + "synth.html?v=stage70&lang=zh-Hant")
         hit("#rabbit")
         p.screenshot(path="/tmp/synth65%d.png" % mobile)
         for key in p.evaluate("groups"):

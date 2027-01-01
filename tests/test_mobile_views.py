@@ -25,7 +25,7 @@ with sync_playwright() as w:
             p.wait_for_selector('body[data-view="' + key + '"]')
 
         p.click("#dog")
-        p.click("#star")
+        p.locator(".saveCall").first.click()
         tab("create")
         assert "animal=dog" in p.get_attribute("#designCall", "href")
         p.go_back()

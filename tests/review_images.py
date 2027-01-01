@@ -133,9 +133,9 @@ with sync_playwright() as pw:
             bank = "faces" if i < 7 else "friends"
             j = i if i < 7 else i - 7
             if i < 2:
-                click("#star")
+                click(".saveCall")
             for n in ([3, 9] if mobile else [5, 9]):
-                snap(f"card-{k}-{n}", f"main button:nth-child({n})", bank, j)
+                snap(f"card-{k}-{n}", f"main .soundTile:nth-child({n}) .call", bank, j)
         click('[data-hub="explore"]')
         snap("samples", "#samples")
         click("#wildOpen")

@@ -327,19 +327,19 @@ main {
   scroll-margin-top: 150px;
   text-align: left;
 }
-.call:nth-child(5n + 2) {
+.soundTile:nth-child(5n + 2) .call {
   --tone: #24a878;
   --rim: #8cddbf;
 }
-.call:nth-child(5n + 3) {
+.soundTile:nth-child(5n + 3) .call {
   --tone: #9263cd;
   --rim: #c8b6ff;
 }
-.call:nth-child(5n + 4) {
+.soundTile:nth-child(5n + 4) .call {
   --tone: #f4723b;
   --rim: #ffb891;
 }
-.call:nth-child(5n) {
+.soundTile:nth-child(5n) .call {
   --tone: #278bd6;
   --rim: #8ccdfc;
 }
@@ -2011,3 +2011,73 @@ body[data-view] .activities .shelf select{min-height:48px;font-size:16px}
   body[data-view] .filters #query{padding-inline:10px}
   body[data-view] .activities section>button{font-size:15px}
 }
+
+/* Board, navigation and account actions share one set of touch targets. */
+body[data-view] header nav > a, body[data-view] #quick,body[data-view] #star,
+body[data-view] #boardFilters[hidden],body[data-view] .views [aria-pressed=true],
+body[data-view]:not([data-view=library]) #searchBoard,body[data-view]:not([data-view=mine]) footer{display:none}
+body[data-view] header{display:flex;justify-content:space-between;padding-block:6px}
+body[data-view] header nav{width:auto;flex:0 0 auto}
+body[data-view] #searchBoard,.saveCall{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;color:#13284c;background:#fffaf0;border:none;box-shadow:0 3px 6px #12395b22}
+#searchBoard[aria-expanded=true]{background:var(--sun)!important}
+#searchBoard svg{width:23px}
+body[data-view] #boardFilters{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+body[data-view] .tray{display:flex;align-items:center;justify-content:center;gap:12px;max-width:820px;padding:10px 16px}
+body[data-view] .tray .volume{min-width:0;flex:1;gap:9px}
+body[data-view] .tray .volume input{min-width:0;flex:1;width:auto}
+body[data-view] .tray .views,body[data-view] .tray #stopBtn{flex:none;width:auto;border:0;padding:0}
+body[data-view] .tray button,body[data-view] .tray #stopBtn{width:auto;min-height:46px;font-size:16px;padding:6px 18px;white-space:normal}
+body[data-view] .tray .views button{background:var(--sun);color:#142443}
+body[data-view] .tray .views button:before{content:"⇄ ";font-weight:800}
+body[data-view] #dock{width:min(96%,600px);padding:5px;gap:2px;border-radius:29px;bottom:calc(9px + env(safe-area-inset-bottom))}
+body[data-view] #dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 1px;min-height:58px;border-radius:23px}
+body[data-view] #dock span,body[data-view] #dock svg{display:block;width:23px;height:23px}
+body[data-view] #dock b{font:750 clamp(11px,2.9vw,14px)/1.15 system-ui}
+body[data-view]{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+html{scroll-padding-bottom:calc(115px + env(safe-area-inset-bottom))}
+body[data-view] #library main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 14px;margin:22px auto 0;width:100%}
+.soundTile{position:relative;min-width:0;display:grid}
+body[data-view] #library .soundTile .call{width:100%;min-width:0;height:100%;aspect-ratio:auto;grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto;justify-items:center;align-content:start;padding:10px 8px 12px;border-radius:25px}
+#library .soundTile .call:before{display:none}
+#library .soundTile .call .toy{width:min(65%,125px);grid-column:1;grid-row:1;align-self:center;margin:0;position:static;aspect-ratio:1}
+#library .soundTile .call .label{grid-row:2;grid-column:1;height:auto;min-height:1.25em;line-height:1.2;font-size:clamp(15px,1.4vw,21px);overflow-wrap:anywhere}
+#library .soundTile .call .wave{justify-self:start;margin:10px 0 0 5%;width:61%;height:40px;grid-row:5}
+#library .soundTile .call .meta{width:95%;margin-top:5px;flex-wrap:wrap}
+#library .soundTile .call .icon{width:39px;height:39px;bottom:12px;right:6%}
+.soundTile .saveCall{position:absolute;top:2px;right:2px;z-index:1;background:transparent;box-shadow:none;color:#864a59}
+.saveCall svg{width:21px;stroke:currentColor;stroke-width:2;fill:none}
+.saveCall[aria-pressed=true] svg{fill:#e23861;stroke:#bc204b}
+.nightSky .saveCall{color:#ffd5dd}
+.saveCall:focus-visible,.saveCall:hover{background:#ffcddd66}
+.preferences{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:16px 0 4px;border-top:1px solid #6999b3}
+body[data-view] .preferences :is(button,select,.github,.volume){display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;color:#152646!important;background-color:#fffaf1;border-radius:18px;padding:8px 12px;font:700 15px system-ui;min-width:0;width:auto}
+body[data-view] .preferences #lang{padding-right:32px}
+.preferences svg{width:22px}
+@media(max-width:1050px){body[data-view] #library main{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){body[data-view] #library main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+  body[data-view] #library h1{display:none}
+  body[data-view] #library main{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px;margin-top:14px}
+  body[data-view] .tray{padding:7px;gap:6px;width:100%;border-radius:24px}
+  body[data-view] .tray .volume{gap:4px}
+  body[data-view] .tray .volume svg{width:19px}
+  body[data-view] .tray .volume :is(b,#percent){display:none}
+  body[data-view] .tray button,body[data-view] .tray #stopBtn{padding:4px 8px;font-size:13px;max-width:29vw;overflow-wrap:anywhere;line-height:1.2}
+  #library .soundTile .call .toy{width:min(61%,95px)}
+  #library .soundTile .call .wave{width:55%;margin-left:3%}
+  #library .soundTile .call .icon{width:35px;height:35px;bottom:14px}
+  body[data-view] .preferences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  body[data-view] .preferences :is(button,select,.github,.volume){font-size:13px;overflow-wrap:anywhere;width:100%}
+  body[data-view] .preferences .github{grid-column:1/-1}
+}
+@media(min-width:1000px){
+  body[data-view] header{min-height:86px}
+  body[data-view] #dock{position:absolute;top:9px;bottom:auto;left:62%;width:min(52%,650px)}
+  body[data-view] #dock button{flex-direction:row;gap:7px;min-height:48px}
+  body[data-view] #dock b{font-size:14px}
+  body[data-view] header .brand{max-width:34vw}
+  body[data-view]{padding-bottom:44px}
+}
+body[data-view] .preferences #nightMode{width:auto;min-width:48px;justify-self:stretch}
+body[data-view] .preferences #nightMode[aria-pressed=true]{background:#ffdf4c}
+body[data-view].device-volume #hub-mine .preferences .volume{display:none}
