@@ -14,7 +14,7 @@
 #arcBoard [data-team="0"] button{border-color:#1566dc}
 #arcBoard [data-team="1"] button{border-color:#dd3755}
 #arcBoard.puzzle{gap:3px;max-width:min(380px,48dvh);margin:auto}
-#arcBoard.puzzle button{position:relative;aspect-ratio:8/7;padding:0;overflow:hidden;border-radius:8px;border-width:1px;box-shadow:none;min-height:0}
+#arcBoard.puzzle button{position:relative;aspect-ratio:1;padding:0;overflow:hidden;border-radius:8px;border-width:1px;box-shadow:none;min-height:0}
 #arcBoard.puzzle svg{position:absolute;max-width:none;height:auto}
 #arcBoard.puzzle [aria-pressed=true]{outline:3px solid #e45c0d;z-index:1}
 #arcResult{min-height:1.5em}
