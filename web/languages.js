@@ -450,9 +450,9 @@ const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
 const puppetStyle=document.createElement("style");
 puppetStyle.textContent=`
 .plushTile{display:block;width:100%;background-repeat:no-repeat;overflow:hidden}
-.plushTile.faces{background-image:var(--originalFaces);background-size:1000% 700%}
-.plushTile.friends{background-image:var(--friendFaces);background-size:1000% 500%}
-.plushTile.wildArt{background-image:var(--wildFaces);background-size:1000% 1200%}
+.plushTile.faces{background-size:1000% 700%}
+.plushTile.friends{background-size:1000% 500%}
+.plushTile.wildArt{background-size:1000% 1200%}
 .performing .plushTile{translate:0 var(--lift);scale:1 var(--puff);rotate:var(--angle);transform-origin:center bottom}
 `;
 for(const [sheet,count] of Object.entries({faces:7,friends:5,wildArt:12})){

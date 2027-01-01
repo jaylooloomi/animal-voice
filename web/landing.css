@@ -1,8 +1,7 @@
-:root{
- --originalFaces:url(../assets/faces.webp);
- --friendFaces:url(../assets/friends.webp);
- --wildFaces:url(../assets/wild.webp);
-}
+/* Resolve the atlas relative to this stylesheet, including GitHub Pages subpaths. */
+.plushTile.faces {background-image:url(../assets/faces.webp)}
+.plushTile.friends {background-image:url(../assets/friends.webp)}
+.plushTile.wildArt {background-image:url(../assets/wild.webp)}
 * {
   box-sizing: border-box;
 }
