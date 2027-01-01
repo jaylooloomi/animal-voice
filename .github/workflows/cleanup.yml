@@ -1,0 +1,43 @@
+name: Remove merged topic branch
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  cleanup:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref != 'main' &&
+      github.event.pull_request.head.ref != 'gh-pages'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Delete only the exact revision that was merged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          MERGED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          case "$BRANCH" in main|gh-pages|'') exit 0 ;; esac
+          ref="refs/heads/$BRANCH"
+          git check-ref-format "$ref"
+          gh auth setup-git
+          current=$(git ls-remote --heads origin "$ref" | cut -f1)
+          if [[ "$current" != "$MERGED_HEAD" ]]; then
+            echo "Branch already removed or updated since merge."
+            exit 0
+          fi
+          count=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base="$BRANCH" --jq length)
+          if [[ "$count" != 0 ]]; then
+            echo "Another open PR still targets this branch."
+            exit 0
+          fi
+          git push --force-with-lease="$ref:$MERGED_HEAD" origin ":$ref"
