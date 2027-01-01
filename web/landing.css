@@ -2010,12 +2010,12 @@ body[data-view] .activities .shelf select{min-height:48px;font-size:16px}
 }
 
 /* Board, navigation and account actions share one set of touch targets. */
-body[data-view] header nav > a, body[data-view] #quick,body[data-view] #star,
+body[data-view] header nav > a:not(.github), body[data-view] #quick,body[data-view] #star,
 body[data-view] #boardFilters[hidden],body[data-view] .views [aria-pressed=true],
 body[data-view]:not([data-view=library]) #searchBoard,body[data-view]:not([data-view=mine]) footer{display:none}
 body[data-view] header{display:flex;justify-content:space-between;padding-block:6px}
 body[data-view] header nav{width:auto;flex:0 0 auto}
-body[data-view] #searchBoard,.saveCall{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;color:#13284c;background:#fffaf0;border:none;box-shadow:0 3px 6px #12395b22}
+body[data-view] #searchBoard,body[data-view] header nav a.github,.saveCall{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;color:#13284c;background:#fffaf0;border:none;box-shadow:0 3px 6px #12395b22}
 #searchBoard[aria-expanded=true]{background:var(--sun)!important}
 #searchBoard svg{width:23px}
 body[data-view] #boardFilters{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
@@ -2097,3 +2097,7 @@ body[data-view]:not([data-view=library]) header #searchBoard{
 }
 @media(max-width:999px){html{overflow-x:hidden;overflow-y:scroll;scrollbar-gutter:auto}}
 html:lang(en) header .brand span{display:none}
+body[data-view] header nav{display:flex;align-items:center;gap:8px}
+body[data-view] header nav a.github{flex:0 0 44px}
+body[data-view] header nav a.github svg{width:24px;height:24px}
+body[data-view] header nav a.github:hover{background:var(--sun)}

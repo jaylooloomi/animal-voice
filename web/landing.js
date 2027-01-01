@@ -1219,8 +1219,7 @@ function setupViews(){
   for(const tab of tabs)tab.firstElementChild.innerHTML=icon(tab.dataset.hub);
   const settings=document.createElement("div");
   settings.className="preferences";
-  settings.append($("#lang"),$("#nightMode"),$("#reduceMotion"),$("#match").parentElement,$(".github"));
-  settings.querySelector(".github").append(" GitHub");
+  settings.append($("#lang"),$("#nightMode"),$("#reduceMotion"),$("#match").parentElement);
   mine.append(settings);
   const languageRow=document.createElement("label"),languageTitle=document.createElement("span");
   languageRow.className="languageRow";
@@ -1237,7 +1236,7 @@ function setupViews(){
   const search=document.createElement("button");
   search.id="searchBoard";
   search.innerHTML=icon("search");
-  nav.append(search);
+  nav.insertBefore(search, $(".github"));
   filters.id="boardFilters";
   search.setAttribute("aria-controls",filters.id);
   function searchMode(on){
