@@ -158,3 +158,78 @@ dialog.desk63 {
 }
 
 #journal h2 svg.plushTile{display:inline-block;width:68px;vertical-align:middle}
+
+/* Shared spacing across modal workspaces. */
+body dialog:not(#choice71){
+  max-height:92dvh;scroll-padding-block:76px 24px;
+  overscroll-behavior:contain;line-height:1.45;
+}
+body dialog:is(#lab,#journal,#timeline,#collection,#guide,#band,#studio,#kids,#quiz,#park,#memory,#passport,#rhythm,#wildBank,#arcade){
+  padding-inline:clamp(12px,2.3vw,28px);padding-bottom:24px;
+}
+body dialog :is(.top63,.quizHead,.guideHead){gap:14px;padding-block:14px;margin-bottom:8px}
+body dialog :is(.top63,.quizHead,.guideHead)>button{flex-shrink:0;min-width:44px;min-height:44px}
+body dialog :is(.bar63,.boardTools,.arcModes,#kidTools,#wildTools){gap:12px;margin-block:14px}
+body dialog :is(.sheet63,#kidTiles,#rhythmPads,#tiles,#arcBoard>div){gap:14px;padding-block:14px}
+body dialog.desk63{width:min(95vw,940px)}
+body dialog.desk63 .rail63{padding:10px 6px}
+body dialog.desk63 .row63{gap:6px;padding-bottom:8px}
+body dialog.desk63 .row63 button{width:46px;min-height:46px}
+body dialog :is(#wildSpecies,#wildCalls,#answers,#boardPads){gap:12px}
+body[data-view] .activities section{gap:20px;padding:clamp(14px,3vw,32px)}
+body[data-view] .activities section>button,body[data-view] .activities #designCall{gap:10px;align-content:center;line-height:1.4}
+.hubArt{display:block;width:clamp(66px,9vw,96px);aspect-ratio:1;filter:drop-shadow(0 5px 3px #74451526)}
+body[data-view] .activities #designCall::before{font-size:21px}
+body[data-view] .activities .shelf{grid-template-columns:minmax(0,1fr) 52px;gap:12px}
+body[data-view] #favorites{font-size:16px;width:100%}
+body[data-view] #hub-mine .shelf:has(#favorites:disabled){grid-template-columns:1fr}
+#favorites:disabled+#runList{display:none}
+body[data-view] #hub-mine #favorites:disabled{background-image:none!important;padding-inline:14px!important;opacity:1;text-align:center}
+#lab>div:last-child{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#lab .labPlayer,#lab .sheet63{margin:0;min-width:0}
+#lab .labPlayer{display:grid;grid-template-columns:68px minmax(0,1fr) 52px 52px;gap:12px;grid-column:1/-1;max-width:590px}
+#lab .labPlayer select{width:100%;min-width:0}
+#lab .labPlayer button{height:50px;border-radius:50%;font-size:19px}
+#lab .sheet63:not(.labUpload){grid-column:1/-1;padding:0;background:none}
+#lab dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#lab dl div{display:flex;flex-direction:column;justify-content:space-between;padding:17px;border-radius:18px;background:#fffdf6;gap:8px}
+#lab dt{font-size:14px;color:#4e627a;font-weight:650}
+#lab dd{font:800 clamp(17px,2vw,21px)/1.35 system-ui;font-variant-numeric:tabular-nums}
+#lab dl div:nth-child(3){grid-column:span 2;background:#fff2bc}
+#lab dl div:nth-child(3) dd{font-size:16px}
+#lab dl div:nth-child(4){grid-column:span 2}
+#lab dl div:nth-child(5){grid-column:span 2}
+#lab dl div:nth-child(8){grid-column:span 2}
+#lab .labCompare{margin:16px 0 0;gap:14px;background:#f5fbff;border-radius:18px;padding:16px;justify-content:flex-start}
+#lab .labCompare label{margin-left:auto;gap:10px}
+#lab .labUpload{padding:16px}
+#lab .labUpload label{gap:10px}
+#lab input[type=file]{box-shadow:none;background:#edf6fc;border:0;padding:8px}
+#lab input::file-selector-button{background:#244c70;color:white;padding:9px 14px;border:0;border-radius:12px;cursor:pointer;margin-right:12px}
+#lab a[download]{display:flex;align-items:center;text-align:center;justify-content:center;min-height:48px}
+.nightSky #lab dl div,.nightSky #lab .labCompare,.nightSky #lab .labUpload{background:#142e4b;color:#f6faff}
+.nightSky #lab dt{color:#b6d9f5}
+.nightSky #lab dl div:nth-child(3) dd{color:#ffe080}
+@media(max-width:740px){
+  body[data-view] .activities section{gap:16px 10px}
+  body[data-view] .activities section>button{padding:12px 6px}
+  #lab>div:last-child{grid-template-columns:minmax(0,1fr);gap:14px}
+  #lab .labPlayer{grid-template-columns:minmax(0,1fr) 46px 46px;gap:8px}
+  #lab .labPlayer i{display:none}
+  #lab .labPlayer button{height:46px}
+  #lab dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #lab dl div{padding:12px;gap:4px}
+  #lab dl div:nth-child(n+4){grid-column:span 1}
+  #lab dl div:nth-child(8){grid-column:span 2}
+  #lab .labCompare{padding:12px;justify-content:space-between}
+  #lab .labCompare label{width:100%;justify-content:space-between;margin:0}
+  #lab .labCompare select{min-width:0;max-width:100%}
+  body dialog :is(#wildSpecies,#wildCalls,#answers,#kidTiles,#tiles,#boardPads){gap:9px}
+}
+body[data-view] .activities #hub-mine{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-view] .preferences #nightMode{border-radius:18px;height:48px}
+body[data-view] .activities #designCall{grid-template-columns:1fr;justify-items:center}
+body[data-view] .activities #designCall:before{grid-row:2;font-size:17px}
+body[data-view] .activities #designCall .hubArt{grid-row:1}
+#lab .labPlayer button,#lab .labCompare button{font-variant-emoji:text}
+#lab .labUpload input{min-width:0;font-size:14px}
