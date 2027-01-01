@@ -1,3 +1,8 @@
+:root{
+ --originalFaces:url(../assets/faces.webp);
+ --friendFaces:url(../assets/friends.webp);
+ --wildFaces:url(../assets/wild.webp);
+}
 * {
   box-sizing: border-box;
 }

@@ -59,47 +59,22 @@ body>#reduceMotion{display:block;margin:14px auto}
   outline:3px solid #ffdf51!important;outline-offset:2px;box-shadow:0 0 0 2px #102348!important
 }
 :is(.groups,#animals) button:focus-visible{outline-offset:-3px;border-radius:14px}
-:is(.groups,#animals) .lid{transform-origin:52px 80px}
-:is(.groups,#animals) .ear{transform-origin:49px 62px}
-.voiceWing{transform-origin:125px 105px}
-.voiceTail{transform-origin:119px 114px}
 @keyframes voiceWiggle{30%{rotate:-9deg}70%{rotate:11deg}}
-@keyframes voiceBlink{9%,24%{scale:1 1}16%{scale:1 .06}}
 @keyframes voiceHop{40%{translate:0 -7%;rotate:6deg}75%{translate:0 2%;rotate:-2deg}}
 @keyframes voiceBreathe{50%{scale:1.015 1.04}}
 @keyframes voiceTap{40%{scale:.94 .91}78%{scale:1.03 1.06}}
-@keyframes voiceFlap{50%{rotate:-22deg}}
 @media(prefers-reduced-motion:no-preference){
-  :is(.groups,#animals) .lid{translate:var(--lookX,0) var(--lookY,0);transition:translate .14s}
-  :is(.groups,#animals) g[transform^=translate]>.lid{
-    translate:calc(-1 * var(--lookX,0px)) var(--lookY,0px)
-  }
+  :is(.groups,#animals) :is(.toy,.face){translate:var(--lookX,0px) var(--lookY,0px);transition:translate .14s}
   :is(.groups,#animals) button[aria-pressed=true] :is(.toy,.face){
     animation:voiceBreathe 3.6s ease-in-out infinite;transform-origin:center bottom
   }
-  :is(.groups,#animals) button:is(.peeking,:hover,:focus-visible) .lid{animation:voiceBlink 1.2s}
-  :is(.groups,#animals) button:is(.peeking,:hover,:focus-visible) .ear{animation:voiceWiggle .56s ease-in-out}
-  :is(.groups,#animals) button:is(.peeking,:hover,:focus-visible) .voiceWing{animation:voiceFlap .26s 3}
-  :is(.groups,#animals) button:is(.peeking,:hover,:focus-visible) .voiceTail{animation:voiceWiggle .23s 4}
-  :is(.groups,#animals) button:is(.peeking,:focus-visible) svg{animation:voiceHop .72s ease-out}
-  :is(.groups,#animals) button:is(.dozing:not(:hover),.cuddled) .lid{scale:1 .1}
-  :is(.groups,#animals) button.dozing:not(:hover) svg{rotate:-9deg;translate:0 3%;transition:.7s}
-  :is(.groups,#animals) button.cuddled .jaw{scale:1.2 1.4}
-  :is(.groups,#animals) button.cuddled .cheek{opacity:.9}
-  :is(.groups,#animals) button.cuddled svg{animation:voiceWiggle .78s infinite}
+  :is(.groups,#animals) button:is(.peeking,:focus-visible) :is(.toy,.face){animation:voiceHop .72s ease-out}
+  :is(.groups,#animals) button.dozing:not(:hover) :is(.toy,.face){rotate:-9deg;translate:0 3%;transition:.7s}
+  :is(.groups,#animals) button.cuddled :is(.toy,.face){animation:voiceWiggle .78s infinite}
   .call:active .toy svg,.sample:active .toy svg{animation:voiceTap .26s}
-  .call:not(.active) .toy[data-pose="1"] .jaw{--rest:.48!important}
-  .call:not(.active) .toy[data-pose="3"] .jaw{scale:.65 1.3;transform-origin:80px 97px}
-  .call:not(.active) .toy[data-pose="5"] .lid{scale:1.12 1.13;transform-origin:52px 80px}
-  .call:not(.active) .toy[data-pose="6"] .cheek{opacity:.85;scale:1.23}
-  .call:not(.active) .toy[data-pose="7"] .lid{scale:1 .55;transform-origin:52px 80px}
-  .call:not(.active) .toy[data-pose="8"] .jaw{--rest:.82!important}
-  .call:not(.active) .toy[data-pose="9"] .jaw{scale:1.28 1.25;transform-origin:80px 97px}
 }
 html.stillToys *,html.stillToys *::after,html.stillToys *::before{
   transition:none!important;animation:none!important;scroll-behavior:auto!important
 }
-.stillToys :is(.lid,.performing .ear,.performing .snout,.performing .cheek){translate:none!important;transform:none!important}
-.stillToys .performing .jaw{transform:scaleY(var(--rest))!important}
-.stillToys .performing .cheek{opacity:.46!important}
-body>#reduceMotion{width:min(92%,320px);min-height:52px}
+.stillToys .plushTile{translate:none!important;rotate:none!important;scale:none!important}
+body>#reduceMotion{display:block;margin:14px auto;width:min(92%,320px);min-height:52px}

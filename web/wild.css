@@ -25,7 +25,7 @@
 #wildStats dd{margin:0;text-align:end;font-weight:bold}
 #wildStats a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 svg.portrait63{display:block;max-width:100%;height:auto;margin:auto;filter:drop-shadow(0 3px 2px #613d333d)}
-#wildSpecies svg.portrait63{width:44px}
-#wildCalls svg.portrait63{width:34px}
+#wildSpecies svg.portrait63{width:clamp(46px,14vw,66px)}
+#wildCalls svg.portrait63{width:clamp(48px,15vw,64px)}
 #grove .wildIcon svg.portrait63{width:1.2em}
 #guide .guideEmoji svg.portrait63{width:100%}

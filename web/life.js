@@ -55,31 +55,6 @@
 
   const row = document.querySelector(".groups, #animals");
   if (!row) return;
-  const birds = ["java","bird","parrot","chick","duck"];
-  const svg = "http://www.w3.org/2000/svg";
-  // Rebuild only the new SVGs after switching the synth preset.
-  function appendLimbs(){
-    for (const b of row.children) {
-      const g = b.querySelector("svg>g");
-      if (!g || g.querySelector(".voiceLimb")) continue;
-      const wing = birds.includes(b.id);
-      if (!wing && b.id !== "dog") continue;
-      const limb = document.createElementNS(svg,"path");
-      limb.classList.add("voiceLimb",wing?"voiceWing":"voiceTail");
-      limb.setAttribute("d",wing ? "M121 98Q147 97 156 77Q157 108 126 112Z" : "M110 110Q140 112 144 70Q157 77 151 95Q144 121 110 121Z");
-      const coat = b.querySelector("radialGradient");
-      if (coat) limb.setAttribute("fill","url(#"+coat.id+")");
-      g.prepend(limb);
-      if (wing) {
-        const mirror = document.createElementNS(svg,"g");
-        mirror.setAttribute("transform","translate(160 0) scale(-1 1)");
-        mirror.append(limb.cloneNode());
-        g.prepend(mirror);
-      }
-    }
-  }
-  appendLimbs();
-  new MutationObserver(appendLimbs).observe(row,{childList:true,subtree:true});
   let timer, held, friend, frame;
   const moving = () => !root.classList.contains("stillToys");
   const pet = e => e.target.closest(".groups button,#animals button");
