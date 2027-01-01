@@ -2084,3 +2084,7 @@ body[data-view].device-volume #hub-mine .preferences .volume{display:none}
 
 /* Center the capped tray inside the wider sticky control area. */
 body[data-view] #library .controls,body[data-view] #library .tray{margin-inline:auto}
+body[data-view] #hub-mine .preferences label.languageRow{grid-template-columns:24px minmax(0,1fr) minmax(120px,42%)!important}
+body[data-view] #hub-mine .preferences label.languageRow #lang{text-align-last:right;width:100%;font-size:15px}
+body[data-view] #hub-mine .preferences #match{width:44px;height:26px}
+body[data-view] .tray #stopBtn{display:inline-flex;justify-content:center;align-items:center;gap:7px;line-height:1.15}

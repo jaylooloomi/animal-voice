@@ -20,7 +20,7 @@ with sync_playwright() as w:
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.set_default_timeout(12000)
-        p.goto(sys.argv[1] + "?v=stage71")
+        p.goto(sys.argv[1] + "?v=stage72")
         p.wait_for_selector("body[data-view]")
 
         def tab(key):
