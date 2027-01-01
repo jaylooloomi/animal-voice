@@ -345,7 +345,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=stage66&lang=" +
+    "synth.html?v=stage67&lang=" +
     locale +
     "&animal=" +
     animal +

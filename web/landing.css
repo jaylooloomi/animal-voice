@@ -1834,7 +1834,7 @@ html:has(#studio[open]){overflow:hidden}
  #answers .toy{width:min(22vw,11dvh,85px)}
 }
 
-#channels i{display:block;aspect-ratio:8/7;flex:none}
+#channels i{display:block;aspect-ratio:1;flex:none}
 #channels svg,#mascot svg{width:100%;height:auto;display:block}
 #badges{flex-wrap:wrap}
 #badges span{font-size:12px;padding:5px}
@@ -1900,7 +1900,7 @@ html:has(dialog[open]){overflow:hidden}
 #kidTools button{flex:1}
 #kidTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 10px;padding-bottom:8px}
 #kidTiles button{padding:4px 4px 12px;scroll-margin-top:80px}
-#kidTiles .toy{display:block;width:min(100%,15dvh,128px);aspect-ratio:160/140;margin:auto}
+#kidTiles .toy{display:block;width:min(100%,15dvh,128px);aspect-ratio:1;margin:auto}
 #kidTiles .active,#kids #kidsNext{background:linear-gradient(#fff8bd,#ffdb35)}
 @media(max-width:660px){
   .activities{gap:10px 6px;grid-template-columns:repeat(2,minmax(0,1fr))}
