@@ -10,7 +10,7 @@
   <a href="README.zh-TW.md"><img src="https://img.shields.io/badge/lang-繁體中文-green" alt="繁體中文"></a>
 </p>
 
-<p align="center"><img src="docs/images/hero.webp" alt="Felt-style cat, dog, Java sparrow, lion and frog singing among colorful sound waves, spectrum bars and music notes" width="900"></p>
+<p align="center"><img src="docs/images/hero.webp" alt="Felt-style cat, dog, Java sparrow, lion and frog singing among colorful sound waves, spectrum bars and music notes" width="100%"></p>
 
 **[Open the soundboard](https://jaylooloomi.github.io/animal-voice/?lang=en)** · [Open the synth](https://jaylooloomi.github.io/animal-voice/synth.html?lang=en) · [Try lion preset 50](https://jaylooloomi.github.io/animal-voice/?lang=en#wild=lion50) · [Download the source ZIP](https://github.com/jaylooloomi/animal-voice/archive/refs/heads/main.zip)
 

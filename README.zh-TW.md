@@ -10,7 +10,7 @@
   <a href="README.md"><img src="https://img.shields.io/badge/lang-English-green" alt="English"></a>
 </p>
 
-<p align="center"><img src="docs/images/hero.webp" alt="羊毛氈風格的貓、狗、白文鳥、獅子和青蛙在彩色聲波、頻譜條與音符間一起唱歌" width="900"></p>
+<p align="center"><img src="docs/images/hero.webp" alt="羊毛氈風格的貓、狗、白文鳥、獅子和青蛙在彩色聲波、頻譜條與音符間一起唱歌" width="100%"></p>
 
 **[開啟動物音效板](https://jaylooloomi.github.io/animal-voice/)** · [開啟合成器](https://jaylooloomi.github.io/animal-voice/synth.html) · [聽獅子第 50 組](https://jaylooloomi.github.io/animal-voice/#wild=lion50) · [下載原始碼 ZIP](https://github.com/jaylooloomi/animal-voice/archive/refs/heads/main.zip)
 
