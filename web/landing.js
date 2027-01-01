@@ -315,12 +315,8 @@ for (const [id, title, portrait] of [
   );
 }
 for(const [i,id] of Object.keys(categories).entries()){
-  if(i<7){
-    const el=$("#"+id+" .toy");
-    el.className="toy friend";
-    el.innerHTML=animalArt(i);
-    continue;
-  }
+  // Keep the seven original plush sprites declared in index.html.
+  if(i<7)continue;
   const b=document.createElement("button");
   b.id=id;
   b.innerHTML='<i class="toy friend" aria-hidden="true">'+animalArt(i,0)+'</i><b></b><span>10</span>';
@@ -349,7 +345,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=stage63&lang=" +
+    "synth.html?v=stage64&lang=" +
     locale +
     "&animal=" +
     animal +
