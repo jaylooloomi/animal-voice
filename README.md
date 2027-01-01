@@ -1,72 +1,84 @@
-**繁體中文** · [English](README.en.md)
+<h1 align="center">AnimalVoice · 動物之聲</h1>
 
-# 動物之聲 · AnimalVoice
+<p align="center">Tap a cat to hear a drawn-out meow. Put two Java sparrow chirps on the beat and let a dog take the next one. AnimalVoice uses C++ to synthesize 1,200 calls across 24 animal categories. Listen, tune a call, arrange a rhythm, and export a WAV right in your browser.</p>
 
-點一下貓咪，聽牠拖長尾音撒嬌。換成白文鳥，把兩聲短啾排進節拍，再讓狗狗接下一拍。AnimalVoice 用 C++ 合成 24 類動物的 1,200 組叫聲，可以直接在瀏覽器試聽、調音、編曲和匯出 WAV。
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="license MIT"></a>
+  <img src="https://img.shields.io/badge/platform-Web%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="platform Web | Windows | macOS | Linux">
+  <img src="https://img.shields.io/badge/C%2B%2B-17-00599C" alt="C++ 17">
+  <img src="https://img.shields.io/badge/WebAssembly-WASI%20SDK%2025-654FF0" alt="WebAssembly WASI SDK 25">
+  <a href="README.zh-TW.md"><img src="https://img.shields.io/badge/lang-繁體中文-green" alt="繁體中文"></a>
+</p>
 
-**[開啟動物音效板](https://jaylooloomi.github.io/animal-voice/)** · [開啟合成器](https://jaylooloomi.github.io/animal-voice/synth.html) · [聽獅子第 50 組](https://jaylooloomi.github.io/animal-voice/#wild=lion50) · [下載原始碼 ZIP](https://github.com/jaylooloomi/animal-voice/archive/refs/heads/main.zip)
+**[Open the soundboard](https://jaylooloomi.github.io/animal-voice/?lang=en)** · [Open the synth](https://jaylooloomi.github.io/animal-voice/synth.html?lang=en) · [Try lion preset 50](https://jaylooloomi.github.io/animal-voice/?lang=en#wild=lion50) · [Download the source ZIP](https://github.com/jaylooloomi/animal-voice/archive/refs/heads/main.zip)
 
-和寵物一起聽時，先調低音量，一次只播一段，讓牠能自由離開。如果牠躲避或顯得不安，請立即停止。這些合成叫聲的語意和溝通效果尚未經過驗證。
+If your pet is nearby, start at low volume, play one short call at a time, and leave room for them to walk away. Stop if they move away or seem uneasy. We haven’t verified what these calls mean to animals or whether they can convey a message.
 
-| 音庫 · 點圖試聽 | 創作 · 調音與編曲 | 遊戲 · 聽聲辨認 |
+| Library · Listen | Create · Make a beat | Games · Name that sound |
 | :---: | :---: | :---: |
-| [![貓咪的叫聲卡片和波形](docs/screenshots/library.png)](https://jaylooloomi.github.io/animal-voice/) | [![合成器、動物鋼琴與樂團](docs/screenshots/create.png)](https://jaylooloomi.github.io/animal-voice/#hub-create) | [![每日挑戰、聲音翻牌和節奏挑戰](docs/screenshots/games.png)](https://jaylooloomi.github.io/animal-voice/#hub-games) |
+| [![Cat calls with waveforms and play buttons](docs/screenshots/library-en.png)](https://jaylooloomi.github.io/animal-voice/?lang=en) | [![Synth, piano, band, and sequencer](docs/screenshots/create-en.png)](https://jaylooloomi.github.io/animal-voice/?lang=en#hub-create) | [![Daily quiz, sound pairs, and rhythm challenge](docs/screenshots/games-en.png)](https://jaylooloomi.github.io/animal-voice/?lang=en#hub-games) |
 
-## 從一聲短啾開始
+## Start with a chirp
 
-1. [開啟白文鳥第 37 組](https://jaylooloomi.github.io/animal-voice/synth.html?animal=java&preset=37)，按播放聽原本的聲音。分享連結打開後不會自動播放。
-2. 用 A 保留原聲，切到 B 選同一組，調整音高和時長。來回切換 A、B，聽尾音的差別。
-3. 想讓兩種聲音一起響，勾選混音並調整比例。下載 WAV 保留結果，或複製分享連結，讓對方接著調音。
+1. [Open Java sparrow preset 37](https://jaylooloomi.github.io/animal-voice/synth.html?lang=en&animal=java&preset=37) and press Play. Shared links open silently.
+2. Keep the original in A. Switch to B, select the same preset, and change the pitch and duration. Switch between A and B to hear how the ending changes.
+3. To hear both versions together, turn on mixing and adjust the balance. Download the result as a WAV or share a link so someone else can keep editing.
 
-回到音庫，每種動物先列出 10 種叫聲。點「全部版本」可以聽同一種叫聲的 5 個版本。知道編號時，按右上角放大鏡搜尋 `dog50`，按一次 Enter 找到卡片，再按一次播放。
+Back in the Library, each animal starts with 10 distinct calls. Choose **All takes** to hear five variations of each call. To find a specific preset, open Search in the upper right and enter `dog50`. Press Enter once to find the card and again to play it.
 
-## 換個玩法
+## More ways to play
 
-| 想做什麼 | 從這裡開始 |
+| Try this | Where to start |
 | --- | --- |
-| 認識動物 | 在[聲音圖鑑](https://jaylooloomi.github.io/animal-voice/#guide)聽同一種動物的不同叫聲，再到[森林遊樂場](https://jaylooloomi.github.io/animal-voice/#park)搭配棲地和天氣。 |
-| 排一段節奏 | 在[動物樂團](https://jaylooloomi.github.io/animal-voice/#band)點動物試聽，點格子安排出聲的拍子。用[多軌編曲](https://jaylooloomi.github.io/animal-voice/#timeline)調整各軌音量和左右聲道。 |
-| 聽聲音猜動物 | 先玩[猜猜我是誰](https://jaylooloomi.github.io/animal-voice/#quiz)，再試試每天五題的[每日挑戰](https://jaylooloomi.github.io/animal-voice/#daily)。 |
-| 做自己的音板 | 點卡片右上角的 ♡，到[我的](https://jaylooloomi.github.io/animal-voice/#hub-mine)依序播放收藏。收藏兩段以上可以設定間隔或逆序播放。 |
+| Get to know an animal | Compare calls in the [sound guide](https://jaylooloomi.github.io/animal-voice/?lang=en#guide), then choose a habitat and weather in the [park](https://jaylooloomi.github.io/animal-voice/?lang=en#park). |
+| Build a rhythm | Tap an animal in [Band](https://jaylooloomi.github.io/animal-voice/?lang=en#band) to preview its call. Tap grid cells to place it on the beat. Adjust volume and stereo position for each track in the [Sequencer](https://jaylooloomi.github.io/animal-voice/?lang=en#timeline). |
+| Test your ear | Play [Guess the animal](https://jaylooloomi.github.io/animal-voice/?lang=en#quiz), then try the five questions in the [Daily quiz](https://jaylooloomi.github.io/animal-voice/?lang=en#daily). |
+| Make a personal soundboard | Tap the ♡ on a card and open [Mine](https://jaylooloomi.github.io/animal-voice/?lang=en#hub-mine) to play your favorites in order. Save at least two calls to adjust the pause between them or reverse the order. |
 
-介面支援 12 種語言。到「我的」切換語言、夜間模式或減少動畫。第一次連線開啟並完成快取後，首頁和合成器可以離線使用。
+The interface supports 12 languages. Open **Mine** to switch languages, enable night mode, or reduce motion. Once the first online visit finishes caching the app, the soundboard and synth work offline.
 
-## 聲音怎麼來的
+## How the sounds work
 
-主音庫與[野外音庫](https://jaylooloomi.github.io/animal-voice/#wild)各有 12 類動物、600 組預設。兩套 C++ 引擎編譯成 WebAssembly，在瀏覽器裡產生聲音。正式版播放時不讀取動物錄音或錄音切片。
+The main library and the [wildlife library](https://jaylooloomi.github.io/animal-voice/?lang=en#wild) each contain 600 presets across 12 animal categories. Both C++ engines compile to WebAssembly and generate audio in the browser without playing recordings or sampled clips.
 
-- **主音庫**支援合成器、個人音板與多軌編曲。想比較自己的錄音，可以在[聲音實驗室](https://jaylooloomi.github.io/animal-voice/#lab)載入本機音檔做 A/B 盲聽。檔案只在目前頁面解碼。
-- **野外音庫**使用[獨立引擎](src/wild.cpp)，可以切換版本、查看頻譜和下載 WAV。
-- [主音庫測量](reports/spectral.json)和[野外音庫測量](reports/wild-spectral.json)記錄了頻譜和音量變化。庫內相似度用來找出接近的聲音，無法判定人耳聽起來有多逼真。
+- **Main library** presets work with the synth, personal soundboard, and sequencer. Load a local recording in [Sound lab](https://jaylooloomi.github.io/animal-voice/?lang=en#lab) for a blind A/B comparison. The page decodes the file locally and never uploads it.
+- **Wildlife library** presets use a [separate engine](src/wild.cpp). Switch between variations, inspect the spectrum, or download a WAV.
+- The [main library measurements](reports/spectral.json) and [wildlife measurements](reports/wild-spectral.json) describe frequency content and changes in loudness. Similarity scores help flag calls that sound alike. They cannot tell you how realistic a call sounds to a listener.
 
-## 本機執行
+## Run locally
 
-下載原始碼並解壓縮，在專案根目錄執行以下指令。儲存庫已包含網頁版需要的檔案，使用 Python 3 即可啟動。
+Download and unzip the source. The repository includes the web build, so you only need Python 3 to serve it. From the project root, run the following command.
 
 ```sh
 python3 -m http.server 8071 --bind 127.0.0.1
 ```
 
-開啟[本機音庫](http://127.0.0.1:8071/)或[本機合成器](http://127.0.0.1:8071/synth.html)。
+Open the [local soundboard](http://127.0.0.1:8071/?lang=en) or [local synth](http://127.0.0.1:8071/synth.html?lang=en).
 
-## 建置與驗證
+## Build and verify
 
-使用 Make 和支援 C++17 的編譯器建置命令列合成器。以下範例輸出一段貓叫。
+Use Make and a C++17 compiler to build the command-line synth and render a cat call.
 
 ```sh
 make synth
 ./synth feline03 --match --breath .17 --seed 42
 ```
 
-使用 Node.js 18 以上驗證兩套音庫。第一項比對主音庫的 600 組 WAV，第二項檢查野外音庫的 600 組預設是否重複、無聲或削波。
+Use Node.js 18 or later to check both libraries. The first test compares all 600 main-library WAVs against the reference set. The second checks the 600 wildlife presets for duplicates, silence, and clipping.
 
 ```sh
 node tests/test_expansion.js
 node tests/test_wild.js
 ```
 
-重建網頁版需要 WASI SDK 25。完整指令、瀏覽器測試和歷史音源的適用範圍見[開發與驗證紀錄](docs/PROJECT-NOTES.md)。
+Rebuilding the web app requires WASI SDK 25. See the [development and verification notes (Traditional Chinese)](docs/PROJECT-NOTES.md) for build commands, browser tests, and details about historical audio sources.
 
-[合成器手冊](docs/SYNTH.md) · [聲音來源與授權](CREDITS) · [回報問題](https://github.com/jaylooloomi/animal-voice/issues)
+[Synth manual](docs/SYNTH.md) · [Audio sources and credits](CREDITS) · [Report an issue](https://github.com/jaylooloomi/animal-voice/issues)
 
-舊版錄音與分析模型僅供重現歷史實驗，已排除於預設建置。商用前請分別確認程式、圖片與聲音的授權。
+Legacy recordings and analysis models are available for reproducing earlier experiments. The default build excludes them. Check the rights for the code, artwork, and sounds separately before commercial use.
+
+## License
+
+[MIT](LICENSE): free to use, modify, and use commercially, as long as you keep the author credit and a link back to this repository.
+
+MIT covers only the code written for this project. Third-party recordings, models, and other assets keep their original licenses, listed in [CREDITS](CREDITS) and the notes next to each source. Some of them, such as CC BY-NC clips, do not allow commercial use.

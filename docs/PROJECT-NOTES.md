@@ -1,6 +1,6 @@
 # AnimalVoice 開發與驗證紀錄
 
-> 本文保留歷次版本的操作與測量方式。現行入口與操作請看[專案首頁](../README.md)。
+> 本文保留歷次版本的操作與測量方式。現行入口與操作請看[專案首頁](../README.zh-TW.md)。
 
 
 [開啟首頁](https://jaylooloomi.github.io/animal-voice/?v=animalvoice-1) · [調音與 WAV 匯出](https://jaylooloomi.github.io/animal-voice/synth.html?v=animalvoice-1) · [原有 350 組播放紀錄](../reports/library-v7.csv)
