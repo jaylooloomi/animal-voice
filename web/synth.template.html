@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Animal Synth · 動物之聲</title>
+<title>AnimalVoice Studio · 動物之聲</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#102048;--gold:linear-gradient(#fff88a,#ffd719);--cream:linear-gradient(135deg,#fffef9,#fff0dc);background:radial-gradient(ellipse at top,#c0efff,#78d2ff 85%) #78d2ff;color:var(--ink);font:700 16px/1.45 system-ui,sans-serif;min-height:100%}
@@ -305,6 +305,7 @@ body :is(#compare,#undo,#reset,#save,#open,#reduceMotion):not(:disabled):hover{
   background:var(--control-sun);color:var(--control-ink)
 }
 body #reduceMotion[aria-pressed=true]{background:var(--control-sun)}
+html:lang(en) header .brand small{display:none}
 #designer input::placeholder{color:#4a5d72;opacity:1}
 </style>
 <header><div class="brand"><svg width="38" height="36" viewBox="0 0 42 36" aria-hidden="true">
@@ -316,10 +317,10 @@ body #reduceMotion[aria-pressed=true]{background:var(--control-sun)}
             stroke-linecap="round"
           />
         </svg>
-        <b>動物之聲</b><small>VOICE OF<br />ALL THINGS</small>
+        <b>動物之聲</b><small>ANIMAL<br />VOICE</small>
       </div>
 <select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
-<a class="home" href="./?v=stage74"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
+<a class="home" href="./?v=animalvoice-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/animal-voice" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
 <h1>動物合成器</h1>
 <div id="animals" role="group" aria-label="選擇動物"></div>
 <nav><button id="play" disabled>▶︎ 試聽</button><button id="stop">■ 停止</button>
@@ -344,7 +345,7 @@ body #reduceMotion[aria-pressed=true]{background:var(--control-sun)}
 <button id="share"></button>
 </div>
 <section id="designer">
- <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=stage74#collection"></a></div>
+ <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=animalvoice-1#collection"></a></div>
  <div id="designControls">
   <input type="text" maxlength="40" id="toneName">
   <button id="pinTone" disabled></button>
@@ -460,7 +461,7 @@ function restore(data){
 $('mix').onchange=()=>{$('balance').disabled=!$('mix').checked;refresh()}
 $('balance').oninput=refresh
 $('share').onclick=async()=>{
- const url=new URL(location.protocol==='file:'?'https://jaylooloomi.github.io/voice-of-all-things/synth.html':location.href)
+ const url=new URL(location.protocol==='file:'?'https://jaylooloomi.github.io/animal-voice/synth.html':location.href)
  url.search='?lang='+locale
  url.hash='preset='+encodeURIComponent(JSON.stringify(snapshot()))
  try{
@@ -500,7 +501,7 @@ function localizeDesigner(){
  $('pinTone').textContent='♥ '+designText('pinTone')
  $('makeBatch').textContent=designText('makeBatch')
  $('myTones').textContent=tr('home')+' ↗'
- $('myTones').href='./?v=stage74&lang='+locale+'#collection'
+ $('myTones').href='./?v=animalvoice-1&lang='+locale+'#collection'
  $('toneName').placeholder=designText('toneName')
  $('toneName').setAttribute('aria-label',designText('toneName'))
  $('rights').textContent=designText('rights')
@@ -654,7 +655,7 @@ function stop(){
 }
 function updateHomeLink(){
  const id=params[0]
- document.querySelector('.home').href='./?v=stage74&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
+ document.querySelector('.home').href='./?v=animalvoice-1&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
 }
 function refresh(){
  if(engine && !openingSynth){

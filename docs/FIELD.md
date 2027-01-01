@@ -2,13 +2,13 @@
 
 # 犬、水豚與天竺鼠的實錄顆粒合成
 
-[逐組比較](../reports/grains.csv) · [18 段實錄及授權](https://github.com/jaylooloomi/voice-of-all-things/blob/44a06e6/sounds/field/README.md) · [切片時間表](https://github.com/jaylooloomi/voice-of-all-things/blob/44a06e6/tools/grains.py)
+[逐組比較](../reports/grains.csv) · [18 段實錄及授權](https://github.com/jaylooloomi/animal-voice/blob/44a06e6/sounds/field/README.md) · [切片時間表](https://github.com/jaylooloomi/animal-voice/blob/44a06e6/tools/grains.py)
 
 每種動物取 10 個聲音片段，每個片段產生 5 個可調變體。合計 150 組，來自 21 份錄音。中央變體最接近來源音高。每個變體都經過合成器，不是 150 次獨立錄音。舊有編號仍可載入，未能對應錄音的音型已重新命名。歌唱犬短嚎與長嚎來自新幾內亞歌唱犬，不能代表所有家犬。
 
 ## 來源和再利用
 
-實錄中的犬吠、水豚及天竺鼠取自[音庫清單](https://github.com/jaylooloomi/voice-of-all-things/blob/44a06e6/sounds/field/README.md)。下表是新增的犬聲來源。按列出的檔案名下載至同一目錄即可重建。原錄音未隨這三個新檔案完整散布。
+實錄中的犬吠、水豚及天竺鼠取自[音庫清單](https://github.com/jaylooloomi/animal-voice/blob/44a06e6/sounds/field/README.md)。下表是新增的犬聲來源。按列出的檔案名下載至同一目錄即可重建。原錄音未隨這三個新檔案完整散布。
 
 | 檔名 | 原錄音與作者 | 使用範圍與授權 |
 |---|---|---|

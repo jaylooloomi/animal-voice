@@ -17,7 +17,7 @@ with sync_playwright() as pw:
             has_touch=mobile,
             reduced_motion="reduce",
         )
-        p.goto(sys.argv[1] + "?v=stage74&lang=zh-Hant")
+        p.goto(sys.argv[1] + "?v=animalvoice-1&lang=zh-Hant")
         p.wait_for_selector("body[data-view]")
         for width in ([320, 390] if mobile else [1000, 1080, 1366]):
             p.set_viewport_size(dict(width=width, height=790))

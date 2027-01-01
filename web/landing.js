@@ -345,7 +345,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=stage74&lang=" +
+    "synth.html?v=animalvoice-1&lang=" +
     locale +
     "&animal=" +
     animal +
@@ -569,7 +569,7 @@ function localize(lang) {
   labelActivities();
   drawQuiz();
   translateStudio();
-  document.title = tr("banner") + " · Voice of All Things";
+  document.title = tr("banner") + " · AnimalVoice";
   $('meta[name="description"]').content = tr("footer");
   $("h1").setAttribute("aria-label", tr("banner"));
   $("h1 img").alt = tr("banner");
