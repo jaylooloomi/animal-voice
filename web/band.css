@@ -44,8 +44,9 @@ html:has(#band[open]) { overflow:hidden }
 #band #bandGrid button.lit { outline:2px solid white; outline-offset:0 }
 #band #bandGrid :focus-visible { box-shadow:inset 0 0 0 3px #049ccd }
 #bandPads label { display:block; position:relative }
-#bandPads label span { position:absolute; z-index:1; color:var(--ink); inset:0 22px 0 4px; display:grid; place-items:center; pointer-events:none; font:700 16px system-ui }
-#band #bandPads select { color:transparent }
+#bandPads label span { position:absolute; z-index:1; color:var(--ink); inset:0 28px 0 4px; display:grid; place-items:center; pointer-events:none; font:700 16px system-ui }
+/* Only the call number fits beside the shared picker arrow on a pad. */
+#band #bandPads select { color:transparent!important; padding-inline:4px 28px!important; background-size:21px!important; background-position:right 5px center!important }
 #bandPads option, #bandPads optgroup { color:var(--ink) }
 /* WebKit includes the full localized option text in the menu's scroll extent. */
 #bandPads label { overflow:hidden; border-radius:14px; box-shadow:0 3px #dbaa73; margin-top:7px }

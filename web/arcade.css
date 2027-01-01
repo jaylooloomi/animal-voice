@@ -29,3 +29,10 @@
   background:var(--arrow) right 6px center/22px 22px no-repeat,var(--cream)}
 #arcBoard.puzzle button::after{content:attr(data-piece);position:absolute;top:0;left:0;font-size:11px;padding:2px 4px;background:#fff9;border-radius:0 0 7px 0}
 @media(max-width:360px){#park #animalPicks select{font-size:14px;padding-left:4px}}
+
+/* Leave the bottom puzzle row in view and keep both teams on one row each. */
+@media (max-width:520px) {
+  #arcade:has(#arcBoard.puzzle) #arcTip {min-height:0}
+  #arcBoard.duel>div {gap:6px;padding-block:5px}
+  #arcBoard.duel button small {padding-inline:0}
+}

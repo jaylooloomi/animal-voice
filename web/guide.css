@@ -82,3 +82,7 @@ html:has(#guide[open]) {overflow:hidden}
   #guideFacts{gap:4px}
   #guideFacts svg{max-height:96px}
 }
+
+/* The pale controls and fact panel keep their ink when the dialog turns dark. */
+#guide :is(button, #guideFacts) {color:var(--ink)}
+.nightSky #guideFacts {background:#e8f5ff}

@@ -297,6 +297,15 @@ article,aside{gap:20px}
 #knobs{row-gap:22px}
 .files{padding-block:14px;flex-wrap:wrap}
 @media(max-width:760px){#designControls{grid-template-columns:repeat(2,minmax(0,1fr))}#toneName{grid-column:1/-1}#call{min-width:0}}
+/* Transparent toolbar buttons need an opaque face on the navy panels. */
+body :is(#compare,#undo,#reset,#save,#open,#reduceMotion){
+  background:var(--control-face);color:var(--control-ink);min-height:44px
+}
+body :is(#compare,#undo,#reset,#save,#open,#reduceMotion):not(:disabled):hover{
+  background:var(--control-sun);color:var(--control-ink)
+}
+body #reduceMotion[aria-pressed=true]{background:var(--control-sun)}
+#designer input::placeholder{color:#4a5d72;opacity:1}
 </style>
 <header><div class="brand"><svg width="38" height="36" viewBox="0 0 42 36" aria-hidden="true">
           <path
@@ -310,7 +319,7 @@ article,aside{gap:20px}
         <b>動物之聲</b><small>VOICE OF<br />ALL THINGS</small>
       </div>
 <select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
-<a class="home" href="./?v=stage72"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
+<a class="home" href="./?v=stage73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
 <h1>動物合成器</h1>
 <div id="animals" role="group" aria-label="選擇動物"></div>
 <nav><button id="play" disabled>▶︎ 試聽</button><button id="stop">■ 停止</button>
@@ -335,7 +344,7 @@ article,aside{gap:20px}
 <button id="share"></button>
 </div>
 <section id="designer">
- <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=stage72#collection"></a></div>
+ <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=stage73#collection"></a></div>
  <div id="designControls">
   <input type="text" maxlength="40" id="toneName">
   <button id="pinTone" disabled></button>
@@ -883,9 +892,13 @@ function restPuppets(){
   #choice71 div:first-child{display:flex;align-items:center;justify-content:space-between;padding-left:10px;gap:10px}
   #choice71 button,#choice71 input{min-height:46px;box-sizing:border-box;padding:9px 13px;border-radius:14px;border:0;
     background:transparent;color:inherit;box-shadow:none;font:inherit;overflow-wrap:anywhere;white-space:normal;text-align:left}
-  #choice71 input{background:#e8f4fa;color:#142748;width:100%}
+  #choice71 input{flex:none;background:#e8f4fa;color:#142748;width:100%}
   #choice71 .choices{display:grid;gap:4px;overflow:auto;overscroll-behavior:contain;min-height:0;padding:3px}
   #choice71 button{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+  #choice71 div:first-child button{justify-content:center;min-width:46px;font-size:22px;background:#85b4db24}
+  #choice71 strong{overflow-wrap:anywhere}
+  #choice71 .choices button{min-width:0}
+  #choice71 .choices{grid-template-columns:minmax(0,1fr)}
   #choice71 button:hover,#choice71 button:focus-visible{background:#d8eff9;color:#132849}
   #choice71 button[aria-pressed=true]{background:#ffe277;color:#132849}
   #choice71 button[aria-pressed=true]::after{content:"✓"}
@@ -893,6 +906,9 @@ function restPuppets(){
   .nightSky #choice71{background:#203959;color:#fff}
   html:has(#choice71[open]){overflow:hidden}
   #choice71 p{margin:12px}
+  #choice71 input::placeholder{opacity:1;color:#4a5d72}
+  #choice71 button[aria-pressed=true]:focus-visible{outline:2px solid #236789;outline-offset:-3px}
+  #choice71 div:first-child button:focus-visible{outline-offset:-3px}
   `;
   document.head.append(style);
   const picker=document.createElement("dialog");
@@ -903,6 +919,30 @@ function restPuppets(){
     search=picker.querySelector("input"), list=picker.lastElementChild;
   const text=line=>line.split("|")[Math.max(0,languages.indexOf(document.documentElement.lang))];
   const eligible=s=>s instanceof HTMLSelectElement && !s.disabled && !s.multiple && !s.hasAttribute("size");
+  // Follow split-screen changes, orientation and the on-screen keyboard.
+  let anchor;
+  function positionPicker(){
+    if(!picker.open||!anchor)return;
+    const viewport=window.visualViewport;
+    const width=viewport?.width||innerWidth, height=viewport?.height||innerHeight;
+    const x=viewport?.offsetLeft||0, y=viewport?.offsetTop||0;
+    const rect=anchor.getBoundingClientRect();
+    const sheet=width<=600||height<480;
+    const maxHeight=Math.min(height-20,Math.max(310,height*.75));
+    const size=Math.min(width-24,sheet?460:Math.min(490,Math.max(rect.width,305)));
+    picker.style.width=size+"px";
+    picker.style.maxHeight=maxHeight+"px";
+    const left=sheet?(width-size)/2:Math.max(12,Math.min(rect.left-x,width-size-12));
+    const end=height-picker.offsetHeight-10;
+    const top=sheet?end:Math.max(10,Math.min(rect.bottom-y+8,end));
+    picker.style.left=(x+left)+"px";
+    picker.style.top=(y+top)+"px";
+    if(list.contains(document.activeElement))document.activeElement.scrollIntoView({block:"nearest"});
+  }
+  picker.addEventListener("close",()=>{if(!picker.open)anchor=null});
+  window.addEventListener("resize",positionPicker);
+  window.visualViewport?.addEventListener("resize",positionPicker);
+  window.visualViewport?.addEventListener("scroll",positionPicker);
   function open(s){
     if(picker.open||!s.options.length)return;
     if(!picker.isConnected)document.body.append(picker);
@@ -913,7 +953,7 @@ function restPuppets(){
     search.hidden=s.options.length<12;
     search.value="";
     search.ariaLabel=search.placeholder=text("搜尋|Search|検索|검색|搜索|Buscar|Rechercher|Suchen|Pesquisar|Cari|Tìm kiếm|ค้นหา");
-    const options=Array.from(s.options).filter(o=>!o.hidden);
+    const options=Array.from(s.options).filter(o=>!o.hidden && (s.id!=="favorites" || o.value));
     function render(){
       const q=search.value.trim().toLowerCase();
       const fragment=document.createDocumentFragment();
@@ -940,20 +980,13 @@ function restPuppets(){
       list.replaceChildren(fragment);
       list.scrollTop=0;
     }
-    search.oninput=render;
+    search.oninput=()=>{render();positionPicker()};
     render();
     picker.showModal();
-    const rect=s.getBoundingClientRect();
-    if(innerWidth<=600){
-      picker.style.cssText="bottom:max(12px,env(safe-area-inset-bottom));left:4vw";
-    }else{
-      const top=rect.bottom+8;
-      picker.style.cssText="width:"+Math.min(490,Math.max(rect.width,305))+"px";
-      picker.style.left=Math.max(10,Math.min(rect.left,innerWidth-picker.offsetWidth-10))+"px";
-      picker.style.top=Math.max(10,Math.min(top,innerHeight-picker.offsetHeight-12))+"px";
-    }
+    anchor=s;
+    positionPicker();
     const chosen=list.querySelector('[aria-pressed=true]');
-    (chosen||close).focus({preventScroll:true});
+    (chosen||list.querySelector("button:enabled")||close).focus({preventScroll:true});
     chosen?.scrollIntoView({block:"nearest"});
   }
   close.onclick=()=>picker.close();
@@ -1125,7 +1158,7 @@ function localizeDesigner(){
  $('pinTone').textContent='♥ '+designText('pinTone')
  $('makeBatch').textContent=designText('makeBatch')
  $('myTones').textContent=tr('home')+' ↗'
- $('myTones').href='./?v=stage72&lang='+locale+'#collection'
+ $('myTones').href='./?v=stage73&lang='+locale+'#collection'
  $('toneName').placeholder=designText('toneName')
  $('toneName').setAttribute('aria-label',designText('toneName'))
  $('rights').textContent=designText('rights')
@@ -1279,7 +1312,7 @@ function stop(){
 }
 function updateHomeLink(){
  const id=params[0]
- document.querySelector('.home').href='./?v=stage72&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
+ document.querySelector('.home').href='./?v=stage73&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
 }
 function refresh(){
  if(engine && !openingSynth){
@@ -1675,6 +1708,25 @@ body #hub-mine .preferences .languageRow{--glyph:url("data:image/svg+xml,%3Csvg 
   body[data-view] #hub-mine .preferences :is(#nightMode,#reduceMotion,.volume,.github,.languageRow){font-size:14px;padding:8px 10px;gap:9px;min-height:56px}
 }
 @media(forced-colors:active){body input[type=checkbox]{appearance:auto}}
+
+/* Unified modal exits. */
+body dialog :is(button[id$="Close"],.top63>button),body #choice71>div:first-child>button{
+  box-sizing:border-box!important;display:grid!important;place-items:center!important;
+  width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;
+  flex:0 0 46px!important;padding:0!important;margin:0!important;
+  background:var(--control-face)!important;color:var(--control-ink)!important;
+  border:var(--control-edge)!important;border-radius:50%!important;
+  box-shadow:var(--control-shadow)!important;font-size:0!important;line-height:0!important;
+  cursor:pointer;touch-action:manipulation
+}
+body dialog :is(button[id$="Close"],.top63>button)::before,body #choice71>div:first-child>button::before{
+  content:"";display:block;width:23px;height:23px;grid-area:1/1;
+  background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M5 19 19 5' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat
+}
+body dialog :is(button[id$="Close"],.top63>button):is(:hover,:active),
+body #choice71>div:first-child>button:is(:hover,:active){background:var(--control-sun)!important}
+body dialog :is(button[id$="Close"],.top63>button):focus-visible,
+body #choice71>div:first-child>button:focus-visible{outline:3px solid #2681bd;outline-offset:-3px}
 </style><script>// Shared by the board and the standalone synthesizer. No audio connections.
 ;(() => {
   const root = document.documentElement;

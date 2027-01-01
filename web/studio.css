@@ -238,3 +238,22 @@ body[data-view] .activities #designCall .hubArt{grid-row:1}
   #lab .labPlayer{grid-template-columns:1fr 1fr}
   #lab .labPlayer select{grid-column:1/-1}
 }
+
+/* Reserve room for the active track diamond without shifting the beats. */
+#timeline .row63 b {
+  box-sizing: border-box;
+  width: 56px;
+  padding: 0 3px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 1;
+}
+/* Fit sixteen beats at the dialog's maximum width and space the note keys. */
+#timeline .row63 button { width: 44px }
+#timeline .sheet63 .bar63 > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#timeline .sheet63 .bar63 > span button { min-width: 44px }
