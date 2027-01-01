@@ -2101,3 +2101,4 @@ body[data-view] header nav{display:flex;align-items:center;gap:8px}
 body[data-view] header nav a.github{flex:0 0 44px}
 body[data-view] header nav a.github svg{width:24px;height:24px}
 body[data-view] header nav a.github:hover{background:var(--sun)}
+@media(max-width:680px){body[data-view] header nav{margin-inline-end:10px}}
