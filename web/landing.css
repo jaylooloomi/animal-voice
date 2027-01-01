@@ -2069,7 +2069,7 @@ body[data-view] .preferences #lang{padding-right:32px}
 }
 @media(min-width:1000px){
   body[data-view] header{min-height:86px}
-  body[data-view] #dock{position:absolute;top:9px;bottom:auto;left:62%;width:min(52%,650px)}
+  body[data-view] #dock{position:absolute;top:9px;bottom:auto;left:60%;width:min(52%,650px)}
   body[data-view] #dock button{flex-direction:row;gap:7px;min-height:48px}
   body[data-view] #dock b{font-size:14px}
   body[data-view] header .brand{max-width:34vw}
@@ -2102,3 +2102,4 @@ body[data-view] header nav a.github{flex:0 0 44px}
 body[data-view] header nav a.github svg{width:24px;height:24px}
 body[data-view] header nav a.github:hover{background:var(--sun)}
 @media(max-width:680px){body[data-view] header nav{margin-inline-end:10px}}
+html:lang(en) body[data-view] header .brand b{width:auto}
