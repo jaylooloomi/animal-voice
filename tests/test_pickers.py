@@ -17,7 +17,7 @@ with sync_playwright() as w:
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.set_default_timeout(9000)
-        p.goto(sys.argv[1] + "?lang=zh-Hant&v=stage73")
+        p.goto(sys.argv[1] + "?lang=zh-Hant&v=stage74")
         hit = p.tap if mob else p.click
 
         def snap(name):
@@ -83,7 +83,7 @@ with sync_playwright() as w:
         p.fill("#choice71 input", "English")
         hit("#choice71 .choices button")
         assert p.evaluate("locale") == "en"
-        p.goto(sys.argv[1] + "synth.html?v=stage73")
+        p.goto(sys.argv[1] + "synth.html?v=stage74")
         p.wait_for_selector("#play:enabled")
         hit("#call")
         p.wait_for_selector("#choice71[open]")
