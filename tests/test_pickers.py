@@ -17,14 +17,37 @@ with sync_playwright() as w:
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.set_default_timeout(9000)
-        p.goto(sys.argv[1] + "?lang=zh-Hant&v=stage71")
+        p.goto(sys.argv[1] + "?lang=zh-Hant&v=stage72")
         hit = p.tap if mob else p.click
 
         def snap(name):
             p.wait_for_timeout(200)
             p.screenshot(path="/tmp/qa71" + str(mob) + name + ".jpg")
 
+        assert p.locator("#stopBtn").evaluate("""button=>{
+          const style=getComputedStyle(button), icon=getComputedStyle(button,'::before');
+          return style.justifyContent==='center' && style.alignItems==='center'
+            && parseFloat(icon.width)>0 && icon.width===icon.height;
+        }""")
         hit("[data-hub=mine]")
+        assert p.locator("#lang").evaluate("e=>e.clientWidth>=110")
+        assert p.locator("#match").evaluate(
+            "e=>e.offsetWidth===44 && e.offsetHeight===26"
+        )
+        for selector in ["#nightMode", "#reduceMotion", "#match"]:
+            control = p.locator(selector)
+            if control.is_enabled():
+
+                def state():
+                    return control.evaluate(
+                        "e=>getComputedStyle(e,e.id==='match'?null:'::after').backgroundImage"
+                    )
+
+                initial = state()
+                hit(selector)
+                assert state() != initial, selector
+                hit(selector)
+                assert state() == initial
         assert p.is_disabled("#favorites")
         snap("mine")
         hit("[data-hub=create]")
@@ -51,7 +74,7 @@ with sync_playwright() as w:
         p.fill("#choice71 input", "English")
         hit("#choice71 .choices button")
         assert p.evaluate("locale") == "en"
-        p.goto(sys.argv[1] + "synth.html?v=stage71")
+        p.goto(sys.argv[1] + "synth.html?v=stage72")
         p.wait_for_selector("#play:enabled")
         hit("#call")
         p.wait_for_selector("#choice71[open]")

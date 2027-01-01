@@ -310,7 +310,7 @@ article,aside{gap:20px}
         <b>動物之聲</b><small>VOICE OF<br />ALL THINGS</small>
       </div>
 <select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
-<a class="home" href="./?v=stage71"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
+<a class="home" href="./?v=stage72"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
 <h1>動物合成器</h1>
 <div id="animals" role="group" aria-label="選擇動物"></div>
 <nav><button id="play" disabled>▶︎ 試聽</button><button id="stop">■ 停止</button>
@@ -335,7 +335,7 @@ article,aside{gap:20px}
 <button id="share"></button>
 </div>
 <section id="designer">
- <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=stage71#collection"></a></div>
+ <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=stage72#collection"></a></div>
  <div id="designControls">
   <input type="text" maxlength="40" id="toneName">
   <button id="pinTone" disabled></button>
@@ -416,7 +416,7 @@ function translate(lang){
  $('share').textContent=tr('share')
  document.title=tr('heading')+' · '+tr('brand')
  $('lang').value=locale
- for(const id of ['play','stop','volLabel','export','kind','variant','undo','reset','save','open'])$(id).textContent=tr(id)
+ for(const id of ['play','stop','volLabel','export','kind','variant','undo','reset','save','open'])$(id).textContent=id==='stop'?tr(id).replace('■','').trim():tr(id)
  for(const [selector,key] of Object.entries({'h1':'heading','.brand b':'brand','article h2':'choose','aside h2':'edit','.files strong':'files','#notice+p':'note'}))
    document.querySelector(selector).textContent=tr(key)
  document.querySelector('.home').lastChild.nodeValue=tr('home')
@@ -491,7 +491,7 @@ function localizeDesigner(){
  $('pinTone').textContent='♥ '+designText('pinTone')
  $('makeBatch').textContent=designText('makeBatch')
  $('myTones').textContent=tr('home')+' ↗'
- $('myTones').href='./?v=stage71&lang='+locale+'#collection'
+ $('myTones').href='./?v=stage72&lang='+locale+'#collection'
  $('toneName').placeholder=designText('toneName')
  $('toneName').setAttribute('aria-label',designText('toneName'))
  $('rights').textContent=designText('rights')
@@ -645,7 +645,7 @@ function stop(){
 }
 function updateHomeLink(){
  const id=params[0]
- document.querySelector('.home').href='./?v=stage71&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
+ document.querySelector('.home').href='./?v=stage72&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
 }
 function refresh(){
  if(engine && !openingSynth){
@@ -964,6 +964,83 @@ html.stillToys *,html.stillToys *::after,html.stillToys *::before{
 }
 .stillToys .plushTile{translate:none!important;rotate:none!important;scale:none!important}
 body>#reduceMotion{display:block;margin:14px auto;width:min(92%,320px);min-height:52px}
+
+/* Common form and transport primitives for both workspaces. */
+:root{
+  --control-face:linear-gradient(#fffef9,#fff0d9);
+  --control-ink:#152646;--control-edge:2px solid #fff;
+  --control-shadow:0 3px #d9ad73,0 5px 9px #1732511c;
+  --control-sun:linear-gradient(#fff997,#ffda20);
+  --control-radius:17px;
+}
+body :is(button,input,select,a):focus-visible{outline:3px solid #1475ba;outline-offset:3px}
+.nightSky body :is(button,input,select,a):focus-visible{outline-color:#ffde54}
+body :is(button,select,input[type=checkbox],input[type=range]){touch-action:manipulation}
+body :is(input[type=search],input[type=text],select:not([multiple]):not([size])){
+  min-height:46px;border:var(--control-edge)!important;border-radius:var(--control-radius)!important;
+  box-shadow:var(--control-shadow)!important;background-color:#fff8eb!important;color:var(--control-ink)!important;
+  font-family:system-ui;font-size:16px;font-weight:650;
+}
+body input[type=range]{accent-color:#df9700}
+body :is(dialog:not(#choice71) .bar63,dialog .quizHead,dialog .top63,.guideHead,.boardTools,.files,article .line,aside .tools,body>nav) button:not([aria-pressed=true]):not(.gold):not(.cue):not(.active),
+body #stopBtn,body #stop,body #reduceMotion,body .tray .views button,body #designCall{
+  border-radius:var(--control-radius);border:var(--control-edge);box-shadow:var(--control-shadow);
+  color:var(--control-ink);font-weight:750;
+}
+body :is(.quizHead,.top63,.guideHead) button:last-child{
+  display:inline-grid;place-items:center;min-width:44px;min-height:44px;
+  padding:6px;font:700 21px/1 system-ui;border-radius:16px;background:var(--control-face)
+}
+body :is(#stop,#stopBtn,#kidsStop){display:inline-flex;align-items:center;justify-content:center;gap:.45em;line-height:1.2;text-align:center}
+body :is(#stop,#stopBtn,#kidsStop)::before{content:"";flex:none;width:.8em;height:.8em;background:currentColor;border-radius:2px}
+body input[type=checkbox],body #hub-mine .preferences :is(#nightMode,#reduceMotion)::after{
+  appearance:none;display:block;box-sizing:border-box;flex:0 0 44px;
+  width:44px;height:26px;min-height:26px;margin:0;padding:0;
+  border:1px solid #6f859c;border-radius:30px;cursor:pointer;
+  background:radial-gradient(circle at 12px 50%,white 9px,transparent 10px),#8b9fb3;
+  box-shadow:inset 0 1px 3px #11255029
+}
+body input[type=checkbox]:checked,body #hub-mine .preferences :is(#nightMode,#reduceMotion)[aria-pressed=true]::after{
+  background:radial-gradient(circle at calc(100% - 12px) 50%,#152646 9px,transparent 10px),#ffde42;
+  border-color:#d6a51c
+}
+body #hub-mine .preferences :is(#nightMode,#reduceMotion)::after{content:""}
+body #hub-mine .preferences #reduceMotion::before{display:none}
+body #hub-mine .preferences #nightMode svg{display:none}
+body #hub-mine .preferences{
+  display:grid;grid-template-columns:minmax(0,1fr);padding:0;border:0;gap:10px;
+  background:transparent;align-items:stretch
+}
+body[data-view] #hub-mine .preferences :is(#nightMode,#reduceMotion,.volume,.github,.languageRow){
+  display:grid;grid-template-columns:24px minmax(0,1fr) 44px;align-items:center;justify-items:start;
+  text-align:left;gap:14px;padding:10px 16px;min-height:62px;height:auto;
+  margin:0;width:100%;max-width:none;box-sizing:border-box;
+  font:700 16px/1.35 system-ui;white-space:normal;overflow-wrap:anywhere;
+  border-radius:var(--control-radius);border:var(--control-edge);
+  box-shadow:var(--control-shadow);background:var(--control-face)!important;color:var(--control-ink)!important;
+  cursor:pointer;text-decoration:none
+}
+body[data-view] #hub-mine .preferences .languageRow{grid-template-columns:24px minmax(0,1fr) minmax(110px,42%)}
+body #hub-mine .preferences .languageRow #lang{
+  border:none!important;box-shadow:none!important;background-color:transparent!important;text-align:right;
+  padding-left:0!important;min-height:40px;width:100%;font-size:15px
+}
+body #hub-mine .preferences .github::after{content:"↗";justify-self:center;font-size:20px}
+body #hub-mine .preferences .volume input{order:2}
+body #hub-mine .preferences .volume svg{order:-1}
+body #hub-mine .preferences :is(svg,.settingGlyph){display:block;width:23px;height:23px;flex:none}
+body #hub-mine .preferences #nightMode::before,body #hub-mine .preferences #reduceMotion::before,
+body #hub-mine .preferences .volume::before,body #hub-mine .preferences .languageRow::before{
+  content:"";display:block;width:23px;height:23px;background:currentColor;mask:var(--glyph) center/contain no-repeat
+}
+body #hub-mine .preferences #nightMode{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' d='M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11ZM17 3v6m-3-3h6'/%3E%3C/svg%3E")}
+body #hub-mine .preferences #reduceMotion{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-width='2' d='M2 7h8M4 12h4M2 17h8M22 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0'/%3E%3C/svg%3E")}
+body #hub-mine .preferences .volume{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-width='2' d='M3 10v4M8 5v14M13 3v18M18 7v10M22 10v4'/%3E%3C/svg%3E")}
+body #hub-mine .preferences .languageRow{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='black' stroke-width='2' fill='none'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/g%3E%3C/svg%3E")}
+@media(max-width:480px){
+  body[data-view] #hub-mine .preferences :is(#nightMode,#reduceMotion,.volume,.github,.languageRow){font-size:14px;padding:8px 10px;gap:9px;min-height:56px}
+}
+@media(forced-colors:active){body input[type=checkbox]{appearance:auto}}
 </style><script>// Shared by the board and the standalone synthesizer. No audio connections.
 ;(() => {
   const root = document.documentElement;

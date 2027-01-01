@@ -345,7 +345,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=stage71&lang=" +
+    "synth.html?v=stage72&lang=" +
     locale +
     "&animal=" +
     animal +
@@ -576,7 +576,7 @@ function localize(lang) {
     "nav a:first-child": "library",
     ".device": "device",
     ".tray .volume b": "volLabel",
-    "#stopBtn": "stop",
+
     "#picks": "picks",
     "#variants": "all",
     ".filters b": "tools",
@@ -601,6 +601,7 @@ function localize(lang) {
   }))
     $(selector).setAttribute("aria-label", tr(key));
   $(".github").title = tr("repo");
+  $("#stopBtn").textContent=tr("stop").replace("■","").trim();
   $(".primary").lastChild.nodeValue = tr("synth");
   $("#match").parentElement.lastChild.nodeValue = tr("match");
   $("#audioError").firstChild.nodeValue = tr("errorAudio") + " ";
@@ -1131,7 +1132,7 @@ function labelActivities(){
     $("#"+id+"Open").textContent=icon+" "+activityLabel(id);
   $("#kidsTitle").textContent=activityLabel("kids");
   $("#kidsClose").setAttribute("aria-label",gameText("close"));
-  $("#kidsStop").textContent=tr("stop");
+  $("#kidsStop").textContent=tr("stop").replace("■","").trim();
   $("#kidsNext").textContent="↻ "+activityLabel("change");
   if(kids.open)drawKids();
 }
@@ -1218,6 +1219,18 @@ function setupViews(){
   settings.append($("#lang"),$("#nightMode"),$("#reduceMotion"),$("#match").parentElement,$(".github"));
   settings.querySelector(".github").append(" GitHub");
   mine.append(settings);
+  const languageRow=document.createElement("label"),languageTitle=document.createElement("span");
+  languageRow.className="languageRow";
+  settings.prepend(languageRow);
+  languageRow.append(languageTitle,$("#lang"));
+  const nightLabel=document.createElement("span");
+  $("#nightMode").append(nightLabel);
+  function settingLabels(){
+    languageTitle.textContent=tr("language");
+    nightLabel.textContent=$("#nightMode").title;
+  }
+  settingLabels();
+  new MutationObserver(settingLabels).observe($("#nightMode"),{attributes:true,attributeFilter:["title"]});
   const search=document.createElement("button");
   search.id="searchBoard";
   search.innerHTML=icon("search");
