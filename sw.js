@@ -1,10 +1,10 @@
 // Only serve the two app pages and their fixed dependencies offline.
 const prefix = "voices-shell-" + self.registration.scope;
-const version = prefix + "stage67";
+const version = prefix + "stage68";
 const files = [
   "./", "index.html", "synth.html", "pets.js", "web/languages.js",
   ...["collection","guide","band","tones","park","life","wild","arcade","studio"].flatMap(name => ["web/"+name+".js","web/"+name+".css"]),
-  "web/portraits.js","web/wild.wasm","web/timeline.js","web/journal.js","reports/wild-spectral.json","reports/spectral.json","web/landing.js", "web/landing.css", "manifest.webmanifest",
+  "web/portraits.js","web/wild.wasm","web/timeline.js","web/journal.js","reports/wild-spectral.json","reports/spectral.json","web/landing.js", "web/landing.css","web/wild-art.css", "manifest.webmanifest",
   ...["garden","toys","banner","faces","friends","wild"].map(name => "assets/"+name+".webp"),
   "assets/paw192.png", "assets/paw512.png"
 ].map(path => new URL(path, self.registration.scope).href);
