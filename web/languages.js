@@ -9,7 +9,7 @@ const translations = {
   "pause": ["間隔", "Gap", "間隔", "간격", "间隔", "Pausa", "Pause", "Pause", "Pausa", "Jeda", "Nghỉ", "เว้นช่วง"],
   "reverse": ["逆序", "Reverse", "逆順", "역순", "逆序", "Invertir", "Inverser", "Rückwärts", "Inverter", "Balik", "Đảo", "ย้อนกลับ"],
   "heading": ["動物合成器", "Animal Synth", "動物シンセ", "동물 소리 합성기", "动物合成器", "Sintetizador", "Synthé animal", "Tier-Synth", "Sintetizador", "Sintesis suara", "Tổng hợp âm", "สังเคราะห์เสียง"],
-  "brand": ["動物之聲", "Voices", "動物の声", "동물 소리", "动物之声", "Voces", "Voix", "Stimmen", "Vozes", "Suara", "Âm", "เสียงสัตว์"],
+  "brand": ["動物之聲", "AnimalVoice", "動物の声", "동물 소리", "动物之声", "Voces", "Voix", "Stimmen", "Vozes", "Suara", "Âm", "เสียงสัตว์"],
   "home": ["音效板", "Library", "音声一覧", "소리 목록", "音效板", "Sonidos", "Sons", "Klänge", "Sons", "Koleksi", "Kho âm", "คลังเสียง"],
   "play": ["▶︎ 試聽", "▶︎ Play", "▶︎ 再生", "▶︎ 재생", "▶︎ 试听", "▶ Oír", "▶ Lire", "▶ Start", "▶ Ouvir", "▶ Putar", "▶ Phát", "▶ เล่น"],
   "stop": ["■ 停止", "■ Stop", "■ 停止", "■ 정지", "■ 停止", "■ Parar", "■ Stop", "■ Stopp", "■ Parar", "■ Stop", "■ Dừng", "■ หยุด"],

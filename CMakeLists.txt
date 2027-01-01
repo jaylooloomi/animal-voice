@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(VoiceOfAllThings VERSION 0.4.0 LANGUAGES C CXX)
+project(AnimalVoice VERSION 0.4.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 option(PROCEDURAL_ONLY "Exclude all recorded models and assets" ON)
 if(PROCEDURAL_ONLY)
@@ -28,7 +28,7 @@ if(STUDIO)
     juce_add_binary_data(Models SOURCES voices.txt detail.txt)
     set_target_properties(Models PROPERTIES POSITION_INDEPENDENT_CODE ON)
   endif()
-  juce_add_plugin(AnimalStudio COMPANY_NAME "Voice of All Things"
+  juce_add_plugin(AnimalStudio COMPANY_NAME "AnimalVoice"
     BUNDLE_ID ${bundle} PLUGIN_MANUFACTURER_CODE Vaat PLUGIN_CODE ${plugin_code}
     IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE FORMATS ${formats}
     PRODUCT_NAME "${product}")

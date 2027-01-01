@@ -1,6 +1,6 @@
 {
-  "name": "動物之聲 · Voice of All Things",
-  "short_name": "Voices",
+  "name": "動物之聲 · AnimalVoice",
+  "short_name": "AnimalVoice",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

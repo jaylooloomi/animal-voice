@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         p.set_default_timeout(20000)
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
-        p.goto(sys.argv[1] + "?v=stage74")
+        p.goto(sys.argv[1] + "?v=animalvoice-1")
         p.wait_for_selector("body[data-view]")
         out = {}
         for lang in p.evaluate("languages"):

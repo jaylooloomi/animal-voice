@@ -62,7 +62,7 @@ with sync_playwright() as pw:
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.set_default_timeout(35000)
-        p.goto(sys.argv[1] + "?v=stage74&lang=zh-Hant")
+        p.goto(sys.argv[1] + "?v=animalvoice-1&lang=zh-Hant")
         hit = p.tap if mobile else p.click
         p.wait_for_selector("main .plushTile")
         check_art(p, "main .plushTile", "faces")
@@ -109,7 +109,7 @@ with sync_playwright() as pw:
                 p.screenshot(path="/tmp/wild65%d.png" % mobile)
             p.evaluate("document.querySelector('dialog[open]').close()")
         print("dialogs", mobile, errors, flush=True)
-        p.goto(sys.argv[1] + "synth.html?v=stage74&lang=zh-Hant")
+        p.goto(sys.argv[1] + "synth.html?v=animalvoice-1&lang=zh-Hant")
         hit("#rabbit")
         p.screenshot(path="/tmp/synth65%d.png" % mobile)
         for key in p.evaluate("groups"):
