@@ -216,6 +216,7 @@
         const del=makeButton(word('remove')+' '+name,'✕',()=>{
           changeHistory(recent.filter(item=>item!==id));
         });
+        del.classList.add("removeItem");
         tile.append(del);
       }
       const saved = favorites.has(id);

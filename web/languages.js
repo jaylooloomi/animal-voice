@@ -507,9 +507,13 @@ function restPuppets(){
   #choice71 div:first-child{display:flex;align-items:center;justify-content:space-between;padding-left:10px;gap:10px}
   #choice71 button,#choice71 input{min-height:46px;box-sizing:border-box;padding:9px 13px;border-radius:14px;border:0;
     background:transparent;color:inherit;box-shadow:none;font:inherit;overflow-wrap:anywhere;white-space:normal;text-align:left}
-  #choice71 input{background:#e8f4fa;color:#142748;width:100%}
+  #choice71 input{flex:none;background:#e8f4fa;color:#142748;width:100%}
   #choice71 .choices{display:grid;gap:4px;overflow:auto;overscroll-behavior:contain;min-height:0;padding:3px}
   #choice71 button{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+  #choice71 div:first-child button{justify-content:center;min-width:46px;font-size:22px;background:#85b4db24}
+  #choice71 strong{overflow-wrap:anywhere}
+  #choice71 .choices button{min-width:0}
+  #choice71 .choices{grid-template-columns:minmax(0,1fr)}
   #choice71 button:hover,#choice71 button:focus-visible{background:#d8eff9;color:#132849}
   #choice71 button[aria-pressed=true]{background:#ffe277;color:#132849}
   #choice71 button[aria-pressed=true]::after{content:"✓"}
@@ -517,6 +521,9 @@ function restPuppets(){
   .nightSky #choice71{background:#203959;color:#fff}
   html:has(#choice71[open]){overflow:hidden}
   #choice71 p{margin:12px}
+  #choice71 input::placeholder{opacity:1;color:#4a5d72}
+  #choice71 button[aria-pressed=true]:focus-visible{outline:2px solid #236789;outline-offset:-3px}
+  #choice71 div:first-child button:focus-visible{outline-offset:-3px}
   `;
   document.head.append(style);
   const picker=document.createElement("dialog");
@@ -527,6 +534,30 @@ function restPuppets(){
     search=picker.querySelector("input"), list=picker.lastElementChild;
   const text=line=>line.split("|")[Math.max(0,languages.indexOf(document.documentElement.lang))];
   const eligible=s=>s instanceof HTMLSelectElement && !s.disabled && !s.multiple && !s.hasAttribute("size");
+  // Follow split-screen changes, orientation and the on-screen keyboard.
+  let anchor;
+  function positionPicker(){
+    if(!picker.open||!anchor)return;
+    const viewport=window.visualViewport;
+    const width=viewport?.width||innerWidth, height=viewport?.height||innerHeight;
+    const x=viewport?.offsetLeft||0, y=viewport?.offsetTop||0;
+    const rect=anchor.getBoundingClientRect();
+    const sheet=width<=600||height<480;
+    const maxHeight=Math.min(height-20,Math.max(310,height*.75));
+    const size=Math.min(width-24,sheet?460:Math.min(490,Math.max(rect.width,305)));
+    picker.style.width=size+"px";
+    picker.style.maxHeight=maxHeight+"px";
+    const left=sheet?(width-size)/2:Math.max(12,Math.min(rect.left-x,width-size-12));
+    const end=height-picker.offsetHeight-10;
+    const top=sheet?end:Math.max(10,Math.min(rect.bottom-y+8,end));
+    picker.style.left=(x+left)+"px";
+    picker.style.top=(y+top)+"px";
+    if(list.contains(document.activeElement))document.activeElement.scrollIntoView({block:"nearest"});
+  }
+  picker.addEventListener("close",()=>{if(!picker.open)anchor=null});
+  window.addEventListener("resize",positionPicker);
+  window.visualViewport?.addEventListener("resize",positionPicker);
+  window.visualViewport?.addEventListener("scroll",positionPicker);
   function open(s){
     if(picker.open||!s.options.length)return;
     if(!picker.isConnected)document.body.append(picker);
@@ -537,7 +568,7 @@ function restPuppets(){
     search.hidden=s.options.length<12;
     search.value="";
     search.ariaLabel=search.placeholder=text("搜尋|Search|検索|검색|搜索|Buscar|Rechercher|Suchen|Pesquisar|Cari|Tìm kiếm|ค้นหา");
-    const options=Array.from(s.options).filter(o=>!o.hidden);
+    const options=Array.from(s.options).filter(o=>!o.hidden && (s.id!=="favorites" || o.value));
     function render(){
       const q=search.value.trim().toLowerCase();
       const fragment=document.createDocumentFragment();
@@ -564,20 +595,13 @@ function restPuppets(){
       list.replaceChildren(fragment);
       list.scrollTop=0;
     }
-    search.oninput=render;
+    search.oninput=()=>{render();positionPicker()};
     render();
     picker.showModal();
-    const rect=s.getBoundingClientRect();
-    if(innerWidth<=600){
-      picker.style.cssText="bottom:max(12px,env(safe-area-inset-bottom));left:4vw";
-    }else{
-      const top=rect.bottom+8;
-      picker.style.cssText="width:"+Math.min(490,Math.max(rect.width,305))+"px";
-      picker.style.left=Math.max(10,Math.min(rect.left,innerWidth-picker.offsetWidth-10))+"px";
-      picker.style.top=Math.max(10,Math.min(top,innerHeight-picker.offsetHeight-12))+"px";
-    }
+    anchor=s;
+    positionPicker();
     const chosen=list.querySelector('[aria-pressed=true]');
-    (chosen||close).focus({preventScroll:true});
+    (chosen||list.querySelector("button:enabled")||close).focus({preventScroll:true});
     chosen?.scrollIntoView({block:"nearest"});
   }
   close.onclick=()=>picker.close();

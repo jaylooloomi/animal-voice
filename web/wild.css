@@ -29,3 +29,10 @@ svg.portrait63{display:block;max-width:100%;height:auto;margin:auto;filter:drop-
 #wildCalls svg.portrait63{width:clamp(48px,15vw,64px)}
 #grove .wildIcon svg.portrait63{width:1.2em}
 #guide .guideEmoji svg.portrait63{width:100%}
+
+/* Keep Close within reach while browsing the calls and spectrum. */
+@media (min-height:500px) {
+  #wildBank {padding-top:0}
+  #wildBank .quizHead {position:sticky;top:0;z-index:2;background:#caf3ff}
+  .nightSky #wildBank .quizHead {background:#223f62}
+}

@@ -2088,3 +2088,14 @@ body[data-view] #hub-mine .preferences label.languageRow{grid-template-columns:2
 body[data-view] #hub-mine .preferences label.languageRow #lang{text-align-last:right;width:100%;font-size:15px}
 body[data-view] #hub-mine .preferences #match{width:44px;height:26px}
 body[data-view] .tray #stopBtn{display:inline-flex;justify-content:center;align-items:center;gap:7px;line-height:1.15}
+
+/* Keep the brand and all destinations fixed as scrollbars appear. */
+html{scrollbar-gutter:stable}
+body[data-view] #dock button:not([aria-current]):is(:hover,:focus-visible){
+  background:#d8efff;color:#11294b;box-shadow:none;transform:none
+}
+/* A hidden search button still reserves its toolbar slot on other views. */
+body[data-view]:not([data-view=library]) header #searchBoard{
+  display:grid;visibility:hidden;pointer-events:none
+}
+@media(max-width:999px){html{overflow-x:hidden;overflow-y:scroll;scrollbar-gutter:auto}}

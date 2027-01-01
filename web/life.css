@@ -155,3 +155,22 @@ body #hub-mine .preferences .languageRow{--glyph:url("data:image/svg+xml,%3Csvg 
   body[data-view] #hub-mine .preferences :is(#nightMode,#reduceMotion,.volume,.github,.languageRow){font-size:14px;padding:8px 10px;gap:9px;min-height:56px}
 }
 @media(forced-colors:active){body input[type=checkbox]{appearance:auto}}
+
+/* Unified modal exits. */
+body dialog :is(button[id$="Close"],.top63>button),body #choice71>div:first-child>button{
+  box-sizing:border-box!important;display:grid!important;place-items:center!important;
+  width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;
+  flex:0 0 46px!important;padding:0!important;margin:0!important;
+  background:var(--control-face)!important;color:var(--control-ink)!important;
+  border:var(--control-edge)!important;border-radius:50%!important;
+  box-shadow:var(--control-shadow)!important;font-size:0!important;line-height:0!important;
+  cursor:pointer;touch-action:manipulation
+}
+body dialog :is(button[id$="Close"],.top63>button)::before,body #choice71>div:first-child>button::before{
+  content:"";display:block;width:23px;height:23px;grid-area:1/1;
+  background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M5 19 19 5' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat
+}
+body dialog :is(button[id$="Close"],.top63>button):is(:hover,:active),
+body #choice71>div:first-child>button:is(:hover,:active){background:var(--control-sun)!important}
+body dialog :is(button[id$="Close"],.top63>button):focus-visible,
+body #choice71>div:first-child>button:focus-visible{outline:3px solid #2681bd;outline-offset:-3px}

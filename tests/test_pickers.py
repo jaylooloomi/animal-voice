@@ -17,7 +17,7 @@ with sync_playwright() as w:
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.set_default_timeout(9000)
-        p.goto(sys.argv[1] + "?lang=zh-Hant&v=stage72")
+        p.goto(sys.argv[1] + "?lang=zh-Hant&v=stage73")
         hit = p.tap if mob else p.click
 
         def snap(name):
@@ -58,6 +58,15 @@ with sync_playwright() as w:
         hit("#lab .labPlayer select")
         p.wait_for_selector("#choice71[open]")
         snap("picker")
+        original = p.viewport_size
+        for width, height in [(320, 670), (844, 390), (390, 300), (1200, 800)]:
+            p.set_viewport_size(dict(width=width, height=height))
+            p.wait_for_function(
+                """()=>{const r=document.querySelector('#choice71').getBoundingClientRect();
+              return r.x>=0 && r.y>=0 && r.right<=innerWidth && r.bottom<=innerHeight
+                && document.querySelector('#choice71 .choices').clientHeight>=44}"""
+            )
+        p.set_viewport_size(original)
         p.fill("#choice71 input", "dog03")
         hit("#choice71 .choices button")
         assert p.input_value("#lab .labPlayer select") == "dog03"
@@ -74,7 +83,7 @@ with sync_playwright() as w:
         p.fill("#choice71 input", "English")
         hit("#choice71 .choices button")
         assert p.evaluate("locale") == "en"
-        p.goto(sys.argv[1] + "synth.html?v=stage72")
+        p.goto(sys.argv[1] + "synth.html?v=stage73")
         p.wait_for_selector("#play:enabled")
         hit("#call")
         p.wait_for_selector("#choice71[open]")

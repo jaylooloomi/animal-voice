@@ -90,15 +90,18 @@
       const who = t(
         "本機使用者|Local profile|ローカル利用者|로컬 사용자|本机用户|Perfil local|Profil local|Lokales Profil|Perfil local|Profil lokal|Hồ sơ cục bộ|โปรไฟล์ในเครื่อง",
       );
+      const avatarLabel = t("頭像|Avatar|アバター|아바타|头像|Avatar|Avatar|Avatar|Avatar|Avatar|Ảnh đại diện|รูปประจำตัว");
       const avatars = ["cat","dog","owl","hamster","pig","frog","fox","lion"];
       const picture = key => Object.hasOwn(categories,key) ? animalArt(Object.keys(categories).indexOf(key)) : wildPortrait(key);
       const avatar = picture(avatars[read("voice.avatar", 0)] || avatars[0]);
       const total = week.map((k) => log[k] || { ids: [], scores: [] });
       const count = new Set(total.flatMap((x) => x.ids)).size;
       box.innerHTML =
-        '<div class="bar63"><label>' +
+        '<div class="bar63 journalProfile"><label><span>' +
         who +
-        '<select></select></label><select aria-label="👤"></select></div><div class="sheet63"><h2>' +
+        '</span><select></select></label><label><span>' +
+        avatarLabel +
+        '</span><select></select></label></div><div class="sheet63"><h2>' +
         avatar +
         " " +
         all.size +
@@ -125,13 +128,13 @@
         week
           .map(
             (k, i) =>
-              "<div>" +
+              '<div class="journalDay"><span>' +
               k +
-              " · 🎧 " +
+              "</span><span>🎧 " +
               total[i].ids.length +
-              " · 🕹️ " +
+              "</span><span>🕹️ " +
               (total[i].scores.length ? Math.max(...total[i].scores) : "—") +
-              "</div>",
+              "</span></div>",
           )
           .join("") +
         '</div><div class="sheet63"><b>' +
