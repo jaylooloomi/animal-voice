@@ -356,9 +356,10 @@ function synthLink(animal, slot) {
 function updateDesignCall() {
   const slot = Number(selectedId.slice(-2));
   const link = $("#designCall");
+  link.dataset.action = tr("synth");
   link.href = synthLink(group, slot ?? curated[group][0]);
   link.textContent = slot
-    ? tr("slot").replace("#", String(slot).padStart(2, "0"))
+    ? animalName(group)+" · "+tr("slot").replace("#", String(slot).padStart(2, "0"))
     : tr("tune");
 }
 function show(next, translating = false) {
@@ -1180,15 +1181,70 @@ function hubLanguage(){
 }
 hubLanguage();
 new MutationObserver(hubLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-for(const btn of document.querySelectorAll("#dock button")){
-  btn.onclick=()=>{
-    const key=btn.dataset.hub;
-    if(key==="mine")return $("#collectionOpen").click();
-    const target=key==="library"?$(".groups"):$("#hub-"+key);
-    target.scrollIntoView({block:key==="library"?"start":"center"});
-    if(key!=="library")target.querySelector("button").focus({preventScroll:true});
-  };
+// Independent, bookmarkable views. Keep the player and its controls mounted.
+function setupViews(){
+  const tabs=[...document.querySelectorAll("#dock button")];
+  const mine=$("#hub-mine"), create=$("#hub-create");
+  $(".filters").append($("#star"));
+  // Surface the existing wild bank from the end of the animal rail.
+  const more=document.createElement("button");
+  more.id="moreAnimals";
+  more.setAttribute("aria-haspopup","dialog");
+  more.innerHTML='<i class="toy friend" aria-hidden="true">'+wildPortrait("owl")+'</i><b></b>';
+  const labelMore=()=>more.querySelector("b").textContent=$("#wildOpen").textContent.replace(/^🦉\s*/u,"");
+  new MutationObserver(labelMore).observe($("#wildOpen"),{childList:true});
+  labelMore();
+  more.onclick=()=>$("#wildOpen").click();
+  $(".groups").append(more);
+  mine.querySelector("h2").after($(".shelf"), $(".order"));
+  mine.append($("#match").parentElement);
+  create.querySelector("h2").after($("#designCall"));
+  const positions=new Map();
+  let active;
+  function render(){
+    const requested=location.hash.slice(5);
+    const key=location.hash.startsWith("#hub-") && tabs.some(t=>t.dataset.hub===requested)
+      ? requested : "library";
+    if(active===key)return;
+    const first=!active;
+    if(active){positions.set(active,scrollY);halt();}
+    active=key;
+    document.body.dataset.view=key;
+    for(const tab of tabs){
+      const id=tab.dataset.hub;
+      const panel=$(id==="library"?"#library":"#hub-"+id);
+      panel.hidden=id!==key;
+      tab.setAttribute("aria-controls",panel.id);
+      if(id===key)tab.setAttribute("aria-current","page");
+      else tab.removeAttribute("aria-current");
+    }
+    $(".activities").hidden=key==="library";
+    $(".feature").hidden=key!=="explore";
+    if(!first||key!=="library")scrollTo({top:positions.get(key)||0,behavior:"instant"});
+    if(key==="library"){
+      const rail=$(".groups"), chip=$(".groups [aria-pressed=true]");
+      if(chip && rail.scrollWidth>rail.clientWidth){
+        const c=chip.getBoundingClientRect(),r=rail.getBoundingClientRect();
+        if(c.left<r.left||c.right>r.right)rail.scrollLeft+=c.left-r.left-(r.width-c.width)/2;
+      }
+    }
+  }
+  function go(key){
+    if(active===key){scrollTo({top:0,behavior:"smooth"});return}
+    history.pushState(null,"",key==="library"?location.pathname+location.search:"#hub-"+key);
+    render();
+  }
+  for(const tab of tabs)tab.onclick=()=>go(tab.dataset.hub);
+  $('nav a[href="#library"]').onclick=e=>{e.preventDefault();go("library")};
+  for(const id of ["favorites","runList"])
+    $("#"+id).addEventListener(id==="favorites"?"change":"click",()=>go("library"),true);
+  $(".brand").onclick=e=>{e.preventDefault();go("library")};
+  addEventListener("popstate",render);
+  addEventListener("hashchange",render);
+  history.scrollRestoration="manual";
+  render();
 }
+document.addEventListener("DOMContentLoaded",setupViews,{once:true});
 // Offer a modest volume explicitly. Never unmute on entry or start playback.
 new MutationObserver(changes=>{
   for(const {target:d} of changes){
