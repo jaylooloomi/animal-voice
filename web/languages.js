@@ -434,117 +434,51 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 
-// The pile is procedural so the same layered puppet works in the offline HTML.
-let puppetSerial = 0;
-function animalArt(group, variant=0) {
-  const id="plush"+(++puppetSerial);
-  const [light,coat,rim]=[
-    ["#ffda97","#f99a39","#ad4f20"],["#aad9ff","#548adb","#263872"],
-    ["#ffedd1","#dd985c","#934522"],["#fff","#fff3ed","#d1aaa0"],
-    ["#f5c08b","#ce8645","#854023"],["#fffbd4","#ffdd52","#d38a25"],
-    ["#fff9f0","#eca153","#9f4b28"],["#fff","#fff1e8","#cd948d"],
-    ["#fff3cd","#efaf66","#ae5726"],["#fff","#fffcdb","#cf9b54"],
-    ["#fffcc2","#ffdf46","#e49319"],["#fff0ce","#f7d19c","#a85c35"]
-  ][group];
-  const bird=[1,3,5,9,10].includes(group);
-  const tilt=[0,7,-6,4,0,-9,10,-4,5,-8][variant];
-  const fill=name=>'url(#'+id+name+')';
-  const ellipse=(x,y,a,b,c,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'" '+extra+'/>';
-  const shape=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>';
-  const pair=s=>s+'<g transform="translate(160 0) scale(-1 1)">'+s+'</g>';
-  const gradient=(name,a,b,c)=>'<radialGradient id="'+id+name+'" cx=".38" cy=".27" r=".77"><stop stop-color="'+a+'"/><stop offset=".54" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
-  const fur=fill('coat'),cream=fill('milk'),pink=fill('rose');
-  let ears=ellipse(40,57,21,22,fur)+ellipse(40,57,13,14,pink);
-  if(group===7) ears='<g transform="rotate(-14 55 62)">'+ellipse(55,41,15,36,fur)+ellipse(55,42,9,27,pink)+'</g>';
-  if(group===0) ears=shape('M20 79Q17 5 35 22L68 48Z',fur)+shape('M28 62L30 32L53 49Z',pink);
-  if(group===2) ears=ellipse(32,77,21,36,fill("brown"),'transform="rotate(26 32 77)"');
-  if(bird) ears=shape('M73 56Q49 21 77 35Q76 12 92 25L85 55',fur);
-  if(group===3||group===1)ears="";
-  if(group===5)ears=shape("M65 51Q30 44 28 19Q54 39 70 30L47 8Q101 16 96 52",fur);
-  if(group===4)ears=ellipse(35,58,13,14,fill('brown'));
-  if(group===6)ears=ellipse(34,61,18,12,fill('brown'));
-  if(group===11){
-    ears='';
-    for(let i=0;i<17;i++) ears+='<g transform="rotate('+(-100+i*12.5)+' 80 93)">'+shape('M57 63Q58 43 74 '+(16+6*(i%2))+'Q91 34 95 65Z',fill('brown'))+'</g>';
-  }
-  const markings=[
-    pair(shape("M55 43Q66 62 59 62L48 46M74 40L80 61L80 39",rim)+shape("M17 83L37 89L16 92M16 95L38 96L19 101",rim)),
-    shape("M18 101Q25 83 60 85Q117 82 142 106Q81 153 18 101",fill("milk")),
-    ellipse(48,76,25,30,fill("brown"))+shape("M67 40Q85 36 93 40L86 84H73Z",cream),
-    pair(ellipse(41,87,18,20,cream)),
-    ellipse(80,99,38,27,fill("brown")),
-    pair(ellipse(36,97,13,14,fill("bill"))),
-    shape("M37 64Q49 41 78 40L63 94L23 94Z",fill("brown"))
-  ][group]||"";
-  const muzzle=bird||group===4?'':pair(ellipse(67,102,23,18,cream));
-  const eyes=[2,4,8].includes(variant)?'<path d="M43 85Q51 73 60 82" fill="none" stroke="#462722" stroke-linecap="round" stroke-width="5"/>':
-    ellipse(52,80,7,9,fill("eye"))+ellipse(50,77,2.1,2.5,'white');
-  const lip=bird?ellipse(80,97,group===9?23:14,group===3?11:8,group===3?pink:fill("bill")):
-    ellipse(80,94,group===11?10:7,5,group===7?pink:fill("eye"));
-  const mouth=bird ? ellipse(80,103,group===9?19:12,10,"#cb5624")+ellipse(80,101,group===9?17:10,6,"#76271d"):
-    shape("M69 100Q80 104 91 100Q92 118 80 118Q68 118 69 100","#69222b")+ellipse(80,112,8,5,"#ff8a86");
-  const bib=[0,2,6,8,11].includes(group)?shape('M21 102Q37 87 58 92Q76 50 92 84Q132 89 139 104Q125 129 80 129Q33 128 21 102',cream):'';
-  return '<svg aria-hidden="true" viewBox="0 0 160 140"><defs>'+
-    gradient("coat",light,coat,rim)+gradient("milk","#fffefa","#fff1d9","#d8ac86")+
-    gradient("brown","#c08960","#894a2e","#46291e")+gradient("rose","#ffd1c3","#ff9888","#bc5d4d")+
-    gradient("bill","#ffe880","#ffa429","#e46519")+gradient("eye","#613e35","#321d20","#140a11")+
-    '<filter id="'+id+'pile" color-interpolation-filters="sRGB"><feTurbulence baseFrequency=".53" numOctaves="3" type="fractalNoise" seed="8" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="wool"/><feColorMatrix in="grain" type="saturate" values="0"/><feComposite in2="wool" operator="in"/><feBlend in2="wool" mode="soft-light"/></filter></defs>'+
-    '<g transform="rotate('+tilt+' 80 75)"><g filter="'+fill("pile")+'">'+
-    (group===11?ears:pair('<g class="ear">'+ears+'</g>'))+
-    shape("M15 94C15 24 145 20 145 94C145 143 15 143 15 94",fur)+markings+bib+muzzle+
-    pair('<g class="cheek">'+ellipse(36,97,10,6,pink)+'</g>')+'</g>'+
-    pair('<g class="lid">'+eyes+'</g>')+
-    '<g class="jaw" style="--rest:'+(variant%3===0?.69:.12)+'">'+mouth+'</g><g class="snout">'+lip+'</g>'+'</g></svg>';
+// The core catalog is in synthesis order. The original sheet is in display order.
+function animalArt(group, variant=0){
+  const row=[0,6,1,2,3,4,5][group];
+  return row===undefined ? plushTile("friends",group-7,variant) : plushTile("faces",row,variant);
 }
 
+// Position classes survive the puzzle game's per-piece inline sizing.
+function plushTile(sheet,row,pose){
+  const column=pose%10;
+  const cls=sheet==="wildArt"?" portrait63":"";
+  return '<svg aria-hidden="true" viewBox="0 0 100 100" class="plushTile '+sheet+' r'+row+' c'+column+cls+'"></svg>';
+}
 const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
 const puppetStyle=document.createElement("style");
 puppetStyle.textContent=`
-.cheek{opacity:.46;transform-origin:36px 97px}
-.performing .cheek{opacity:var(--blush);transform:scale(var(--puff))}
-.performing .lid{translate:0 var(--gaze)}
-.jaw{transform-origin:80px 97px;transform:scaleY(var(--rest))}
-.performing{background-image:none!important}
-.performing svg{display:block;width:100%;height:100%}
-.performing .jaw{transform:scale(var(--width),var(--jaw))}
-.performing .lid{transform-origin:52px 81px;animation:blink var(--blink) .04s infinite}
-.performing .ear{transform-origin:52px 62px;transform:rotate(var(--angle));transition:transform 85ms ease-out}
-@keyframes blink{0%,10%,22%,100%{transform:scaleY(1)}16%{transform:scaleY(.1)}}
-.performing .snout{transform:translateY(var(--lift))}
-@media(prefers-reduced-motion:reduce){.performing *{animation:none!important;transition:none!important}}
+.plushTile{display:block;width:100%;background-repeat:no-repeat;overflow:hidden}
+.plushTile.faces{background-image:var(--originalFaces);background-size:1000% 700%}
+.plushTile.friends{background-image:var(--friendFaces);background-size:1000% 500%}
+.plushTile.wildArt{background-image:var(--wildFaces);background-size:1000% 1200%}
+.performing .plushTile{translate:0 var(--lift);scale:1 var(--puff);rotate:var(--angle);transform-origin:center bottom}
 `;
+for(const [sheet,count] of Object.entries({faces:7,friends:5,wildArt:12})){
+  for(let i=0;i<count;i++)puppetStyle.textContent+='.plushTile.'+sheet+'.r'+i+'{background-position-y:'+i*100/(count-1)+'%}';
+}
+for(let i=0;i<10;i++)puppetStyle.textContent+='.plushTile.c'+i+'{background-position-x:'+i*100/9+'%}';
 document.head.append(puppetStyle);
+
 function perform(el,index,energy){
-  if(!el || motionPreference.matches)return;
-  if(!el.classList.contains("performing")){
-    if(!el.firstElementChild){
-      el.innerHTML=animalArt(Math.floor(index/50),Math.floor(index/5)%10);
-      el.dataset.temporary="1";
-    }
-    el.style.setProperty("--blink",1.1+(index%9)*.12+"s");
-    el.classList.add("performing");
-  }
-  // Fast attack, slower jaw release. Use elapsed time, independent of display rate.
+  if(!el || motionPreference.matches || document.documentElement.classList.contains("stillToys"))return;
+  el.classList.add("performing");
+  // Animate the same plush portrait throughout the call, following its envelope.
   const now=performance.now(), prev=el.motion || {time:now-20,value:0};
   const target=Math.sqrt(Math.min(1,Math.max(0,energy-.018)));
   const bird=[1,3,5,9,10].includes(Math.floor(index/50));
   const tau=target>prev.value ? (bird?10:20) : (bird?37:74);
   const v=target+(prev.value-target)*Math.exp((prev.time-now)/tau);
   el.motion={time:now,value:v};
-  // Cheeks swell on mammal calls, birds lift their eyes on sharp attacks.
-  el.style.setProperty("--puff",1+v*(bird?.16:.39));
-  el.style.setProperty("--blush",.46+v*.45);
-  el.style.setProperty("--gaze",(-v*(bird?3:1.8))+"px");
-  el.style.setProperty("--jaw",.08+v);
-  el.style.setProperty("--width",1.02-v*.2);
-  el.style.setProperty("--angle",(v*12-4)+"deg");
-  el.style.setProperty("--lift",(-v*(bird?4:1.8))+"px");
+  el.style.setProperty("--puff",1+v*.06);
+  el.style.setProperty("--angle",(v*(index%2?1:-1)*4)+"deg");
+  el.style.setProperty("--lift",(-v*(bird?7:5))+"px");
 }
 function restPuppets(){
   document.querySelectorAll(".performing").forEach(el=>{
     el.classList.remove("performing");
     delete el.motion;
-    for(const key of ["jaw","width","angle","lift","blink","puff","blush","gaze"])el.style.removeProperty("--"+key);
-    if(el.dataset.temporary){el.replaceChildren();delete el.dataset.temporary}
+    for(const key of ["angle","lift","puff"])el.style.removeProperty("--"+key);
   });
 }

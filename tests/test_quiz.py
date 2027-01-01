@@ -15,7 +15,7 @@ with sync_playwright() as pw:
         hit=page.tap if mobile else page.click
         page.goto(url+"?lang=zh-Hant&animal=hedgehog")
         hit("main [data-call=hedgehog48]")
-        page.wait_for_selector(".performing .jaw",state="attached")
+        page.wait_for_selector(".performing .plushTile",state="attached")
         hit("#stopBtn")
         assert not page.locator(".performing").count()
         previous=page.evaluate("selectedId")

@@ -90,8 +90,9 @@
       const who = t(
         "本機使用者|Local profile|ローカル利用者|로컬 사용자|本机用户|Perfil local|Profil local|Lokales Profil|Perfil local|Profil lokal|Hồ sơ cục bộ|โปรไฟล์ในเครื่อง",
       );
-      const avatars = ["🐱", "🐶", "🦉", "🐹", "🐷", "🐸", "🦊", "🦁"];
-      const avatar = avatars[read("voice.avatar", 0)] || avatars[0];
+      const avatars = ["cat","dog","owl","hamster","pig","frog","fox","lion"];
+      const picture = key => Object.hasOwn(categories,key) ? animalArt(Object.keys(categories).indexOf(key)) : wildPortrait(key);
+      const avatar = picture(avatars[read("voice.avatar", 0)] || avatars[0]);
       const total = week.map((k) => log[k] || { ids: [], scores: [] });
       const count = new Set(total.flatMap((x) => x.ids)).size;
       box.innerHTML =
@@ -141,7 +142,7 @@
         file = box.querySelector("input"),
         out = box.querySelector("output");
       for (let i = 1; i <= 4; i++) user.add(new Option("👤 " + i, i));
-      avatars.forEach((a, i) => face.add(new Option(a, i)));
+      avatars.forEach((a, i) => face.add(new Option(voiceWild.keys.includes(a)?voiceWild.name(a):animalName(a), i)));
       user.value = active;
       face.value = read("voice.avatar", 0);
       user.onchange = () => {
@@ -154,8 +155,8 @@
       };
       face.onchange = () => {
         write("voice.avatar", +face.value);
-        box.querySelector("h2").textContent =
-          face.selectedOptions[0].text + " " + all.size + " / 1200";
+        box.querySelector("h2").innerHTML =
+          picture(avatars[+face.value]) + " " + all.size + " / 1200";
       };
       for (const song of read("voice.songs.v1", [])) {
         const li = document.createElement("li");
