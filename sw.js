@@ -1,6 +1,6 @@
 // Only serve the two app pages and their fixed dependencies offline.
 const prefix = "voices-shell-" + self.registration.scope;
-const version = prefix + "stage74-align";
+const version = prefix + "stage74-gap";
 const files = [
   "./", "index.html", "synth.html", "pets.js", "web/languages.js",
   ...["collection","guide","band","tones","park","life","wild","arcade","studio"].flatMap(name => ["web/"+name+".js","web/"+name+".css"]),

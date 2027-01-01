@@ -44,7 +44,7 @@ with sync_playwright() as pw:
             r = btn.bounding_box()
             assert r and r["width"] == r["height"] == 46, (btn, r)
             assert btn.evaluate(
-                "e=>getComputedStyle(e,'::before').width==='22px' && !!e.getAttribute('aria-label')"
+                "e=>getComputedStyle(e,'::before').width==='22px' && getComputedStyle(e).fontSize==='0px' && !!e.getAttribute('aria-label')"
             ), btn
             btn.click()
 
