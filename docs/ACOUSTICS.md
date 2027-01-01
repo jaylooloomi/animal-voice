@@ -4,7 +4,7 @@
 
 # 合成音的頻帶比較
 
-[新舊試聽](https://jaylooloomi.github.io/animal-voice/#compare) · [逐組結果](../reports/comparison.csv) · [參考錄音索引](../reports/sources.csv)
+[現行聲音實驗室](https://jaylooloomi.github.io/animal-voice/#lab) · [逐組結果](../reports/comparison.csv) · [參考錄音索引](../reports/sources.csv)
 
 ## 結果與限制
 
