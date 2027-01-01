@@ -187,9 +187,9 @@ body[data-view] #hub-mine .shelf:has(#favorites:disabled){grid-template-columns:
 body[data-view] #hub-mine #favorites:disabled{background-image:none!important;padding-inline:14px!important;opacity:1;text-align:center}
 #lab>div:last-child{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 #lab .labPlayer,#lab .sheet63{margin:0;min-width:0}
-#lab .labPlayer{display:grid;grid-template-columns:68px minmax(0,1fr) 52px 52px;gap:12px;grid-column:1/-1;max-width:590px}
+#lab .labPlayer{display:grid;grid-template-columns:68px minmax(0,1fr) 60px 60px;gap:14px;grid-column:1/-1;max-width:640px}
 #lab .labPlayer select{width:100%;min-width:0}
-#lab .labPlayer button{height:50px;border-radius:50%;font-size:19px}
+#lab .labPlayer button{height:60px;border-radius:22px;display:grid;place-items:center;padding:0}
 #lab .sheet63:not(.labUpload){grid-column:1/-1;padding:0;background:none}
 #lab dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 #lab dl div{display:flex;flex-direction:column;justify-content:space-between;padding:17px;border-radius:18px;background:#fffdf6;gap:8px}
@@ -214,9 +214,9 @@ body[data-view] #hub-mine #favorites:disabled{background-image:none!important;pa
   body[data-view] .activities section{gap:16px 10px}
   body[data-view] .activities section>button{padding:12px 6px}
   #lab>div:last-child{grid-template-columns:minmax(0,1fr);gap:14px}
-  #lab .labPlayer{grid-template-columns:minmax(0,1fr) 46px 46px;gap:8px}
+  #lab .labPlayer{grid-template-columns:minmax(0,1fr) 52px 52px;gap:9px}
   #lab .labPlayer i{display:none}
-  #lab .labPlayer button{height:46px}
+  #lab .labPlayer button{height:52px;border-radius:18px}
   #lab dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   #lab dl div{padding:12px;gap:4px}
   #lab dl div:nth-child(n+4){grid-column:span 1}
@@ -233,3 +233,8 @@ body[data-view] .activities #designCall:before{grid-row:2;font-size:17px}
 body[data-view] .activities #designCall .hubArt{grid-row:1}
 #lab .labPlayer button,#lab .labCompare button{font-variant-emoji:text}
 #lab .labUpload input{min-width:0;font-size:14px}
+#lab .labPlayer button svg{width:28px;height:28px;display:block}
+@media(max-width:360px){
+  #lab .labPlayer{grid-template-columns:1fr 1fr}
+  #lab .labPlayer select{grid-column:1/-1}
+}

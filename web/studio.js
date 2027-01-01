@@ -92,7 +92,10 @@
       const player=box.querySelector(".labPlayer");
       const portrait=()=>{const n=petIndex.get(s.value);player.querySelector("i").innerHTML=animalArt(Math.floor(n/50),Math.floor(n/5)%10)};
       portrait();
-      play.ariaLabel=tr("library")+" ▶";
+      const transport=shape=>'<svg viewBox="0 0 28 28" aria-hidden="true" fill="currentColor">'+shape+'</svg>';
+      play.innerHTML=transport('<path d="M5 3Q5 1 7 2L26 13Q28 14 26 15L7 26Q5 27 5 25Z"/>');
+      stop.innerHTML=transport('<rect x="3" y="3" width="22" height="22" rx="3"/>');
+      play.ariaLabel=t("播放|Play|再生|재생|播放|Reproducir|Lire|Abspielen|Reproduzir|Putar|Phát|เล่น");
       stop.ariaLabel=tr("stop");
       const upload=box.lastElementChild;
       upload.classList.add("labUpload");
