@@ -290,6 +290,13 @@ html:is(:lang(fr),:lang(vi),:lang(pt),:lang(id),:lang(es),:lang(de)) #lang {
  #takes b{font-size:11px}
  #designer h2{font-size:15px}
 }
+main{gap:clamp(16px,2vw,28px)}
+article,aside,#designer{padding:clamp(14px,2vw,26px)}
+article,aside{gap:20px}
+#designControls{gap:12px;margin-block:18px}
+#knobs{row-gap:22px}
+.files{padding-block:14px;flex-wrap:wrap}
+@media(max-width:760px){#designControls{grid-template-columns:repeat(2,minmax(0,1fr))}#toneName{grid-column:1/-1}#call{min-width:0}}
 </style>
 <header><div class="brand"><svg width="38" height="36" viewBox="0 0 42 36" aria-hidden="true">
           <path
@@ -303,7 +310,7 @@ html:is(:lang(fr),:lang(vi),:lang(pt),:lang(id),:lang(es),:lang(de)) #lang {
         <b>動物之聲</b><small>VOICE OF<br />ALL THINGS</small>
       </div>
 <select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
-<a class="home" href="./?v=stage70"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
+<a class="home" href="./?v=stage71"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
 <h1>動物合成器</h1>
 <div id="animals" role="group" aria-label="選擇動物"></div>
 <nav><button id="play" disabled>▶︎ 試聽</button><button id="stop">■ 停止</button>
@@ -328,7 +335,7 @@ html:is(:lang(fr),:lang(vi),:lang(pt),:lang(id),:lang(es),:lang(de)) #lang {
 <button id="share"></button>
 </div>
 <section id="designer">
- <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=stage70#collection"></a></div>
+ <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=stage71#collection"></a></div>
  <div id="designControls">
   <input type="text" maxlength="40" id="toneName">
   <button id="pinTone" disabled></button>
@@ -852,6 +859,156 @@ function restPuppets(){
   });
 }
 
+// Keep the native select for forms, assistive technology and direct type-ahead.
+// Open a shared picker for single-choice fields, including dynamic dialogs.
+;(() => {
+  if (!window.HTMLDialogElement?.prototype.showModal) return;
+  const style=document.createElement("style");
+  style.textContent=`
+  body select:not([multiple]):not([size]){
+    appearance:none!important;cursor:pointer;min-height:44px;max-width:100%;
+    border:1px solid #aecddd!important;border-radius:16px!important;
+    padding-inline:13px 38px!important;background-color:#fffdf7!important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='13' fill='%23e0f2fa'/%3E%3Cpath d='m8 11 5 5 5-5' stroke='%231c4765' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E")!important;
+    background-size:25px!important;background-position:right 7px center!important;background-repeat:no-repeat!important;
+    color:#15284b!important;box-shadow:0 2px 0 #82abc04d!important;text-overflow:ellipsis}
+  body select:disabled{cursor:default;opacity:.7;background-image:none!important}
+  body select:focus-visible{outline:3px solid #1686bf;outline-offset:2px}
+  #choice71{position:fixed;margin:0;inset:auto;box-sizing:border-box;max-width:96vw;
+    width:min(92vw,410px);max-height:75dvh;padding:10px;border:1px solid #fff9;
+    background:#fffdf7;color:#15284b;border-radius:22px;box-shadow:0 14px 50px #09264e42;
+    font:600 16px/1.4 system-ui;overflow:hidden}
+  #choice71[open]{display:flex;flex-direction:column;gap:8px}
+  #choice71::backdrop{background:#0a234443}
+  #choice71 div:first-child{display:flex;align-items:center;justify-content:space-between;padding-left:10px;gap:10px}
+  #choice71 button,#choice71 input{min-height:46px;box-sizing:border-box;padding:9px 13px;border-radius:14px;border:0;
+    background:transparent;color:inherit;box-shadow:none;font:inherit;overflow-wrap:anywhere;white-space:normal;text-align:left}
+  #choice71 input{background:#e8f4fa;color:#142748;width:100%}
+  #choice71 .choices{display:grid;gap:4px;overflow:auto;overscroll-behavior:contain;min-height:0;padding:3px}
+  #choice71 button{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+  #choice71 button:hover,#choice71 button:focus-visible{background:#d8eff9;color:#132849}
+  #choice71 button[aria-pressed=true]{background:#ffe277;color:#132849}
+  #choice71 button[aria-pressed=true]::after{content:"✓"}
+  #choice71 button:disabled{opacity:.5}
+  .nightSky #choice71{background:#203959;color:#fff}
+  html:has(#choice71[open]){overflow:hidden}
+  #choice71 p{margin:12px}
+  `;
+  document.head.append(style);
+  const picker=document.createElement("dialog");
+  picker.id="choice71";
+  picker.innerHTML='<div><strong id="choiceTitle"></strong><button type="button">×</button></div><input type="search"><div class="choices"></div>';
+  picker.setAttribute("aria-labelledby","choiceTitle");
+  const title=picker.querySelector("strong"), close=picker.querySelector("button"),
+    search=picker.querySelector("input"), list=picker.lastElementChild;
+  const text=line=>line.split("|")[Math.max(0,languages.indexOf(document.documentElement.lang))];
+  const eligible=s=>s instanceof HTMLSelectElement && !s.disabled && !s.multiple && !s.hasAttribute("size");
+  function open(s){
+    if(picker.open||!s.options.length)return;
+    if(!picker.isConnected)document.body.append(picker);
+    s.focus({preventScroll:true});
+    const current=s.selectedOptions[0]?.label;
+    title.textContent=s.getAttribute("aria-label")||s.labels?.[0]?.querySelector("span")?.textContent||current;
+    close.ariaLabel=text("關閉|Close|閉じる|닫기|关闭|Cerrar|Fermer|Schließen|Fechar|Tutup|Đóng|ปิด");
+    search.hidden=s.options.length<12;
+    search.value="";
+    search.ariaLabel=search.placeholder=text("搜尋|Search|検索|검색|搜索|Buscar|Rechercher|Suchen|Pesquisar|Cari|Tìm kiếm|ค้นหา");
+    const options=Array.from(s.options).filter(o=>!o.hidden);
+    function render(){
+      const q=search.value.trim().toLowerCase();
+      const fragment=document.createDocumentFragment();
+      for(const o of options){
+        if(!o.label.toLowerCase().includes(q))continue;
+        const item=document.createElement("button");
+        item.type="button";
+        item.textContent=o.label;
+        item.disabled=o.disabled||o.parentElement?.disabled&&o.parentElement!==s;
+        item.setAttribute("aria-pressed",o.selected);
+        item.onclick=()=>{
+          picker.close();
+          if(!s.isConnected||s.selectedIndex===o.index)return;
+          s.selectedIndex=o.index;
+          for(const event of ["input","change"])s.dispatchEvent(new Event(event,{bubbles:true}));
+        };
+        fragment.append(item);
+      }
+      if(!fragment.childElementCount){
+        const empty=document.createElement("p");
+        empty.textContent=text("沒有符合的選項|No results|該当なし|결과 없음|没有结果|Sin resultados|Aucun résultat|Keine Treffer|Sem resultados|Tidak ditemukan|Không có kết quả|ไม่พบผลลัพธ์");
+        fragment.append(empty);
+      }
+      list.replaceChildren(fragment);
+      list.scrollTop=0;
+    }
+    search.oninput=render;
+    render();
+    picker.showModal();
+    const rect=s.getBoundingClientRect();
+    if(innerWidth<=600){
+      picker.style.cssText="bottom:max(12px,env(safe-area-inset-bottom));left:4vw";
+    }else{
+      const top=rect.bottom+8;
+      picker.style.cssText="width:"+Math.min(490,Math.max(rect.width,305))+"px";
+      picker.style.left=Math.max(10,Math.min(rect.left,innerWidth-picker.offsetWidth-10))+"px";
+      picker.style.top=Math.max(10,Math.min(top,innerHeight-picker.offsetHeight-12))+"px";
+    }
+    const chosen=list.querySelector('[aria-pressed=true]');
+    (chosen||close).focus({preventScroll:true});
+    chosen?.scrollIntoView({block:"nearest"});
+  }
+  close.onclick=()=>picker.close();
+  picker.onclick=e=>{if(e.target===picker){
+    const r=picker.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker.close();
+  }};
+  picker.onkeydown=e=>{
+    e.stopPropagation();
+    if(e.isComposing)return;
+    if(e.target===search && e.key==="Enter"){e.preventDefault();list.querySelector("button:enabled")?.click();return}
+    if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;
+    if(e.target===search && !e.key.startsWith("Arrow"))return;
+    e.preventDefault();
+    const rows=[...list.querySelectorAll("button:enabled")],i=rows.indexOf(e.target);
+    const next=e.key==="Home"?0:e.key==="End"?rows.length-1:i+(e.key==="ArrowDown"?1:-1);
+    rows[Math.max(0,Math.min(rows.length-1,next))]?.focus();
+  };
+  document.addEventListener("mousedown",e=>{if(eligible(e.target)&&e.button===0)e.preventDefault()},true);
+  document.addEventListener("click",e=>{if(eligible(e.target)){e.preventDefault();open(e.target)}},true);
+  document.addEventListener("keydown",e=>{
+    if(eligible(e.target)&&["Enter"," ","F4"].includes(e.key)){
+      e.preventDefault();open(e.target);
+    }
+  },true);
+  window.addEventListener("popstate",()=>picker.close());
+})();
+
+// Shared by the standalone synth, board, dialogs and horizontal rails.
+;(() => {
+  const skin=document.createElement("style");
+  skin.textContent=`
+  @media (forced-colors:none){
+    :root{--rail71:#164e7314;--thumb71:#4785a6;--drag71:#195e85}
+    :root.nightSky{--rail71:#95ceff24;--thumb71:#83bdde;--drag71:#ffe074}
+    @supports selector(::-webkit-scrollbar){
+      html,body *,#library .groups{scrollbar-width:auto;scrollbar-color:auto}
+      ::-webkit-scrollbar{width:14px;height:14px;background:transparent}
+      ::-webkit-scrollbar-button{display:none;width:0;height:0}
+      ::-webkit-scrollbar-corner{background:transparent}
+      ::-webkit-scrollbar-track,::-webkit-scrollbar-thumb{
+        border:3px solid transparent;border-radius:999px;background-clip:padding-box}
+      ::-webkit-scrollbar-track{background-color:var(--rail71)}
+      ::-webkit-scrollbar-track:vertical{margin-block:16px}
+      ::-webkit-scrollbar-track:horizontal{margin-inline:12px}
+      ::-webkit-scrollbar-thumb{background-color:var(--thumb71);min-height:40px;min-width:40px}
+      ::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background-color:var(--drag71)}
+    }
+    @supports not selector(::-webkit-scrollbar){
+      html,body *{scrollbar-width:thin;scrollbar-color:var(--thumb71) var(--rail71)}
+    }
+  }`;
+  document.head.append(skin);
+})();
+
 let locale='zh-Hant',statusKey='idle',noticeKey='loading'
 function tr(key){return translations[key][languages.indexOf(locale)]}
 let playFrame
@@ -968,7 +1125,7 @@ function localizeDesigner(){
  $('pinTone').textContent='♥ '+designText('pinTone')
  $('makeBatch').textContent=designText('makeBatch')
  $('myTones').textContent=tr('home')+' ↗'
- $('myTones').href='./?v=stage70&lang='+locale+'#collection'
+ $('myTones').href='./?v=stage71&lang='+locale+'#collection'
  $('toneName').placeholder=designText('toneName')
  $('toneName').setAttribute('aria-label',designText('toneName'))
  $('rights').textContent=designText('rights')
@@ -1122,7 +1279,7 @@ function stop(){
 }
 function updateHomeLink(){
  const id=params[0]
- document.querySelector('.home').href='./?v=stage70&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
+ document.querySelector('.home').href='./?v=stage71&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
 }
 function refresh(){
  if(engine && !openingSynth){

@@ -77,7 +77,7 @@
         "參考錄音|Reference audio|参照音源|참조 녹음|参考录音|Referencia|Référence|Referenz|Referência|Referensi|Tham chiếu|เสียงอ้างอิง",
       );
       box.innerHTML =
-        '<div class="bar63"><select aria-label="' +
+        '<div class="bar63 labPlayer"><i aria-hidden="true"></i><select aria-label="' +
         tr("animals") +
         '"></select><button class="gold">▶</button><button>■</button></div><div class="sheet63">…</div><a href="reports/spectral.json" download>↓ JSON · 600</a><div class="sheet63"><label>' +
         label +
@@ -89,6 +89,20 @@
         file = box.querySelector("input"),
         out = box.querySelector("output");
       menu(s, selectedId);
+      const player=box.querySelector(".labPlayer");
+      const portrait=()=>{const n=petIndex.get(s.value);player.querySelector("i").innerHTML=animalArt(Math.floor(n/50),Math.floor(n/5)%10)};
+      portrait();
+      const transport=shape=>'<svg viewBox="0 0 28 28" aria-hidden="true" fill="currentColor">'+shape+'</svg>';
+      play.innerHTML=transport('<path d="M5 3Q5 1 7 2L26 13Q28 14 26 15L7 26Q5 27 5 25Z"/>');
+      stop.innerHTML=transport('<rect x="3" y="3" width="22" height="22" rx="3"/>');
+      play.ariaLabel=t("播放|Play|再生|재생|播放|Reproducir|Lire|Abspielen|Reproduzir|Putar|Phát|เล่น");
+      stop.ariaLabel=tr("stop");
+      const upload=box.lastElementChild;
+      upload.classList.add("labUpload");
+      upload.after(box.querySelector("a"));
+      const duration=t("時長|Duration|長さ|길이|时长|Duración|Durée|Dauer|Duração|Durasi|Thời lượng|ระยะเวลา");
+      const pitch=t("基頻|Pitch|基本周波数|기본 주파수|基频|Frecuencia base|Fréquence de base|Grundfrequenz|Frequência base|Frekuensi dasar|Tần số cơ bản|ความถี่พื้นฐาน");
+      const similar=t("相近叫聲|Similar call|似た声|비슷한 소리|相似叫声|Sonido similar|Son similaire|Ähnlicher Ruf|Som parecido|Suara mirip|Âm tương tự|เสียงคล้ายกัน");
       let audio,
         source,
         ref,
@@ -165,12 +179,13 @@
         reset();
         shuffleAB();
         if (!rows) return;
+        portrait();
         const r = rows.find((x) => x.id === s.value);
         box.querySelector(".sheet63").innerHTML =
           "<dl>" +
           [
-            ["⏱", r.ms + " ms"],
-            ["F₀ ≈", (r.pitch || "—") + " Hz"],
+            [duration, r.ms + " ms"],
+            [pitch+" · F₀", (r.pitch || "—") + " Hz"],
             ["FFT ↑ Hz", r.peaks.join(" · ")],
             [
               t(
@@ -182,11 +197,11 @@
             ["P10 / max", r.floor + " dB"],
             ["≥ 0 dBFS", r.clip],
             ["|x| ↔", r.edge],
-            ["≈ " + r.similarity + "%", r.nearest],
+
           ]
-            .map(([k, v]) => "<dt>" + k + "</dt><dd>" + v + "</dd>")
+            .map(([k, v]) => '<div><dt>' + k + "</dt><dd>" + v + "</dd></div>")
             .join("") +
-          '</dl><div class="bar63"><button>▶ ' +
+          '</dl><div class="bar63 labCompare"><span>'+similar+" · "+r.similarity+'%</span><button>▶ ' +
           r.nearest +
           "</button><label>" +
           t(

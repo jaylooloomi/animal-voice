@@ -345,7 +345,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=stage70&lang=" +
+    "synth.html?v=stage71&lang=" +
     locale +
     "&animal=" +
     animal +
@@ -662,6 +662,8 @@ function refreshShelf() {
   const menu = $("#favorites");
   menu.setAttribute("aria-label",tr("list"));
   menu.replaceChildren(new Option(tr("list")+" ("+favorites.size+")",""));
+  menu.disabled=!favorites.size;
+  if(menu.disabled)menu.options[0].textContent=tr("list")+" · ♡ "+("點愛心加入|Tap ♡ to save|ハートで追加|하트로 추가|点爱心添加|Toca para guardar|Touchez pour ajouter|Herz antippen|Toque para salvar|Ketuk hati|Chạm để lưu|แตะเพื่อบันทึก").split("|")[languages.indexOf(locale)];
   for (const id of favorites) {
     const i = petIndex.get(id);
     menu.add(new Option(animalName(id.slice(0,-2))+" "+id.slice(-2)+" · "+callNames[locale][Math.floor(i/5)],id));
@@ -1255,6 +1257,36 @@ function setupViews(){
   mine.querySelector("h2").after($(".shelf"), $(".order"));
 
   create.querySelector("h2").after($("#designCall"));
+  // Keep localized button labels intact, with decorative portraits of their own.
+  const art={guide:0,kids:7,park:4,passport:2,wild:"owl",piano:3,scene:9,band:5,lab:0,timeline:1,
+    quiz:2,daily:10,rhythm:6,memory:8,arcade:"lion",collection:0,journal:11};
+  for(const [key,index] of Object.entries(art)){
+    const button=$("#"+key+"Open");
+    if(!button)continue;
+    const decorate=()=>{
+      if(button.querySelector(".hubArt"))return;
+      const label=button.textContent.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,"");
+      const badge=document.createElement("i");
+      badge.className="hubArt";
+      badge.ariaHidden="true";
+      badge.innerHTML=typeof index==="string"?wildPortrait(index):animalArt(index,key.length%10);
+      button.replaceChildren(badge,document.createTextNode(label));
+    };
+    decorate();
+    new MutationObserver(decorate).observe(button,{childList:true});
+  }
+  const shortcut=$("#designCall");
+  function designPortrait(){
+    if(shortcut.querySelector("i"))return;
+    const n=petIndex.get(selectedId);
+    const badge=document.createElement("i");
+    badge.className="hubArt";
+    badge.ariaHidden="true";
+    badge.innerHTML=animalArt(Math.floor(n/50),Math.floor(n/5)%10);
+    shortcut.prepend(badge);
+  }
+  designPortrait();
+  new MutationObserver(designPortrait).observe(shortcut,{childList:true});
   const positions=new Map();
   let active;
   function render(){
