@@ -605,3 +605,30 @@ function restPuppets(){
   },true);
   window.addEventListener("popstate",()=>picker.close());
 })();
+
+// Shared by the standalone synth, board, dialogs and horizontal rails.
+;(() => {
+  const skin=document.createElement("style");
+  skin.textContent=`
+  @media (forced-colors:none){
+    :root{--rail71:#164e7314;--thumb71:#4785a6;--drag71:#195e85}
+    :root.nightSky{--rail71:#95ceff24;--thumb71:#83bdde;--drag71:#ffe074}
+    @supports selector(::-webkit-scrollbar){
+      html,body *,#library .groups{scrollbar-width:auto;scrollbar-color:auto}
+      ::-webkit-scrollbar{width:14px;height:14px;background:transparent}
+      ::-webkit-scrollbar-button{display:none;width:0;height:0}
+      ::-webkit-scrollbar-corner{background:transparent}
+      ::-webkit-scrollbar-track,::-webkit-scrollbar-thumb{
+        border:3px solid transparent;border-radius:999px;background-clip:padding-box}
+      ::-webkit-scrollbar-track{background-color:var(--rail71)}
+      ::-webkit-scrollbar-track:vertical{margin-block:16px}
+      ::-webkit-scrollbar-track:horizontal{margin-inline:12px}
+      ::-webkit-scrollbar-thumb{background-color:var(--thumb71);min-height:40px;min-width:40px}
+      ::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background-color:var(--drag71)}
+    }
+    @supports not selector(::-webkit-scrollbar){
+      html,body *{scrollbar-width:thin;scrollbar-color:var(--thumb71) var(--rail71)}
+    }
+  }`;
+  document.head.append(skin);
+})();

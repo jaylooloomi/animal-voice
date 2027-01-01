@@ -2081,3 +2081,6 @@ body[data-view] .preferences #lang{padding-right:32px}
 body[data-view] .preferences #nightMode{width:auto;min-width:48px;justify-self:stretch}
 body[data-view] .preferences #nightMode[aria-pressed=true]{background:#ffdf4c}
 body[data-view].device-volume #hub-mine .preferences .volume{display:none}
+
+/* Center the capped tray inside the wider sticky control area. */
+body[data-view] #library .controls,body[data-view] #library .tray{margin-inline:auto}
