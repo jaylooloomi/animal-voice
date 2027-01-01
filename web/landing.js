@@ -345,7 +345,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=stage68&lang=" +
+    "synth.html?v=stage70&lang=" +
     locale +
     "&animal=" +
     animal +
@@ -356,9 +356,10 @@ function synthLink(animal, slot) {
 function updateDesignCall() {
   const slot = Number(selectedId.slice(-2));
   const link = $("#designCall");
+  link.dataset.action = tr("synth");
   link.href = synthLink(group, slot ?? curated[group][0]);
   link.textContent = slot
-    ? tr("slot").replace("#", String(slot).padStart(2, "0"))
+    ? animalName(group)+" · "+tr("slot").replace("#", String(slot).padStart(2, "0"))
     : tr("tune");
 }
 function show(next, translating = false) {
@@ -423,18 +424,29 @@ function show(next, translating = false) {
       " ms</span><span>" +
       (expanded ? tr("variant") + " " + ((preset % 5) + 1) : id) +
       "</span></span>";
-    grid.append(
+    const tile=document.createElement("div");
+    tile.className="soundTile";
+    const save=document.createElement("button");
+    save.className="saveCall";
+    save.dataset.save=id;
+    save.setAttribute("aria-label",tr("favorite")+" "+id);
+    save.setAttribute("aria-pressed",favorites.has(id));
+    save.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 5 6-2 12 5c6-7 15 0 9 7Z"/></svg>';
+    save.onclick=()=>toggleSaved(id);
+    grid.append(tile);
+    tile.append(
       clip(
         id,
         html,
         "call",
         name + " " + tr(kind) + " " + species + "，" + ms + " ms",
       ),
+      save,
     );
   }
   const total = grid.children.length;
   if(total===1){
-    selectedId=grid.firstElementChild.dataset.call;
+    selectedId=grid.querySelector(".call").dataset.call;
     refreshShelf();
     updateDesignCall();
     $(".primary").href=$("#designCall").href;
@@ -471,6 +483,7 @@ for (const mode of ["picks", "variants"]) {
     query.value = "";
     lengthFilter.value = "";
     show(group);
+    $("#"+(allVariants?"picks":"variants")).focus({preventScroll:true});
   };
 }
 // A full library ID can come from another animal or a synth export.
@@ -633,6 +646,8 @@ function readShelf() {
 }
 let favorites = readShelf();
 function refreshShelf() {
+  for(const btn of grid.querySelectorAll(".saveCall"))
+    btn.setAttribute("aria-pressed",favorites.has(btn.dataset.save));
   const saved = favorites.has(selectedId);
   const star = $("#star");
   star.textContent = (saved ? "♥ " : "♡ ") + selectedId;
@@ -658,9 +673,10 @@ function refreshShelf() {
   $("#runList").title = tr("sequence");
   $("#runList").setAttribute("aria-label",tr("sequence"));
 }
-$("#star").onclick = () => {
-  if (favorites.has(selectedId)) favorites.delete(selectedId);
-  else favorites.add(selectedId);
+$("#star").onclick = () => toggleSaved(selectedId);
+function toggleSaved(id) {
+  if (favorites.has(id)) favorites.delete(id);
+  else favorites.add(id);
   try {localStorage.setItem(favoriteKey,JSON.stringify([...favorites]));} catch {}
   refreshShelf();
 };
@@ -1180,15 +1196,111 @@ function hubLanguage(){
 }
 hubLanguage();
 new MutationObserver(hubLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-for(const btn of document.querySelectorAll("#dock button")){
-  btn.onclick=()=>{
-    const key=btn.dataset.hub;
-    if(key==="mine")return $("#collectionOpen").click();
-    const target=key==="library"?$(".groups"):$("#hub-"+key);
-    target.scrollIntoView({block:key==="library"?"start":"center"});
-    if(key!=="library")target.querySelector("button").focus({preventScroll:true});
+// Independent, bookmarkable views. Keep the player and its controls mounted.
+function setupViews(){
+  const tabs=[...document.querySelectorAll("#dock button")];
+  const mine=$("#hub-mine"), create=$("#hub-create");
+  const nav=$("header nav"), filters=$(".filters");
+  const paths={
+    library:"M3 10v4M7.5 5v14M12 2v20M16.5 6v12M21 9v6",
+    explore:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-2.5 5.5L8 16l2.5-5.5Z",
+    create:"M4 3v4m0 5v9M12 3v10m0 5v3M20 3v4m0 5v9M6.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M14.5 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M22.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
+    games:"M7 5h10q3 0 4 5l1 7q0 5-6-1H8q-6 6-6 1l1-7q1-5 4-5ZM6 11h4m-2-2v4m7-1h.2m2-2h.2",
+    mine:"M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0Z",
+    search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"
   };
+  const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+  for(const tab of tabs)tab.firstElementChild.innerHTML=icon(tab.dataset.hub);
+  const settings=document.createElement("div");
+  settings.className="preferences";
+  settings.append($("#lang"),$("#nightMode"),$("#reduceMotion"),$("#match").parentElement,$(".github"));
+  settings.querySelector(".github").append(" GitHub");
+  mine.append(settings);
+  const search=document.createElement("button");
+  search.id="searchBoard";
+  search.innerHTML=icon("search");
+  nav.append(search);
+  filters.id="boardFilters";
+  search.setAttribute("aria-controls",filters.id);
+  function searchMode(on){
+    filters.hidden=!on;
+    search.setAttribute("aria-expanded",on);
+  }
+  searchMode(!!query.value);
+  search.onclick=()=>{
+    const open=filters.hidden;
+    if(!open && (query.value||lengthFilter.value)){
+      query.value=lengthFilter.value="";
+      show(group);
+    }
+    searchMode(open);
+    if(open)query.focus();
+  };
+  filters.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&!e.isComposing){search.click();search.focus()}
+  });
+  const labelSearch=()=>search.setAttribute("aria-label",tr("query"));
+  labelSearch();
+  new MutationObserver(labelSearch).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  // Surface the existing wild bank from the end of the animal rail.
+  const more=document.createElement("button");
+  more.id="moreAnimals";
+  more.setAttribute("aria-haspopup","dialog");
+  more.innerHTML='<i class="toy friend" aria-hidden="true">'+wildPortrait("owl")+'</i><b></b>';
+  const labelMore=()=>more.querySelector("b").textContent=$("#wildOpen").textContent.replace(/^🦉\s*/u,"");
+  new MutationObserver(labelMore).observe($("#wildOpen"),{childList:true});
+  labelMore();
+  more.onclick=()=>$("#wildOpen").click();
+  $(".groups").append(more);
+  mine.querySelector("h2").after($(".shelf"), $(".order"));
+
+  create.querySelector("h2").after($("#designCall"));
+  const positions=new Map();
+  let active;
+  function render(){
+    const requested=location.hash.slice(5);
+    const key=location.hash.startsWith("#hub-") && tabs.some(t=>t.dataset.hub===requested)
+      ? requested : "library";
+    if(active===key)return;
+    const first=!active;
+    if(active){positions.set(active,scrollY);halt();}
+    active=key;
+    document.body.dataset.view=key;
+    for(const tab of tabs){
+      const id=tab.dataset.hub;
+      const panel=$(id==="library"?"#library":"#hub-"+id);
+      panel.hidden=id!==key;
+      tab.setAttribute("aria-controls",panel.id);
+      if(id===key)tab.setAttribute("aria-current","page");
+      else tab.removeAttribute("aria-current");
+    }
+    $(".activities").hidden=key==="library";
+    $(".feature").hidden=key!=="explore";
+    if(!first||key!=="library")scrollTo({top:positions.get(key)||0,behavior:"instant"});
+    if(key==="library"){
+      const rail=$(".groups"), chip=$(".groups [aria-pressed=true]");
+      if(chip && rail.scrollWidth>rail.clientWidth){
+        const c=chip.getBoundingClientRect(),r=rail.getBoundingClientRect();
+        if(c.left<r.left||c.right>r.right)rail.scrollLeft+=c.left-r.left-(r.width-c.width)/2;
+      }
+    }
+  }
+  function go(key){
+    if(active===key){scrollTo({top:0,behavior:"smooth"});return}
+    history.pushState(null,"",key==="library"?location.pathname+location.search:"#hub-"+key);
+    render();
+  }
+  for(const tab of tabs)tab.onclick=()=>go(tab.dataset.hub);
+  $('nav a[href="#library"]').onclick=e=>{e.preventDefault();go("library")};
+  for(const id of ["favorites","runList"])
+    $("#"+id).addEventListener(id==="favorites"?"change":"click",()=>go("library"),true);
+  $(".brand").onclick=e=>{e.preventDefault();go("library")};
+  addEventListener("popstate",render);
+  addEventListener("hashchange",render);
+  history.scrollRestoration="manual";
+  render();
 }
+document.addEventListener("DOMContentLoaded",setupViews,{once:true});
 // Offer a modest volume explicitly. Never unmute on entry or start playback.
 new MutationObserver(changes=>{
   for(const {target:d} of changes){
