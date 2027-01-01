@@ -52,7 +52,8 @@ def main():
     for pitch in (1, 0.65, 1.5):
         with tempfile.TemporaryDirectory() as tmp:
             directory = pathlib.Path(tmp)
-            (directory / 'voices.txt').write_bytes((root / 'voices.txt').read_bytes())
+            (directory / 'legacy/models').mkdir(parents=True)
+            (directory / 'legacy/models/voices.txt').write_bytes((root / 'legacy/models/voices.txt').read_bytes())
             data = render(directory, pitch)
             if baseline is None:
                 baseline = data

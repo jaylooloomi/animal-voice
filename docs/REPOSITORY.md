@@ -10,7 +10,7 @@
 | 重跑檢查 | [tests/](../tests/) 放測試，[tools/](../tools/) 放建置和分析程式，[reports/](../reports/) 放測量結果。 |
 | 查閱實驗與授權 | [開發紀錄](PROJECT-NOTES.md)、[CREDITS](../CREDITS)、[LICENSE](../LICENSE) |
 
-## 根目錄的檔案
+## 根目錄與舊版檔案
 
 - `index.html`、`synth.html` 是公開入口。分享連結會指定動物、編號、語系或分頁。移動前須保留原網址。
 - `sw.js`、`manifest.webmanifest` 管理離線快取與安裝範圍。`pets.js` 是首頁直接引用的建置產物。調整路徑時要同步檢查快取清單與建置腳本。
@@ -19,10 +19,10 @@
 
 | 舊版檔案 | 目前用途與相依項目 |
 | --- | --- |
-| `voices.txt`、`detail.txt` | 舊版模型。CMake、命令列、壓力測試和分析工具會讀寫這兩個路徑。 |
-| `catalog.txt`、`catalog.js` | `make render` 產生的音庫索引。分析和驗證工具仍會讀取文字索引。 |
-| `levels.js`、`waveforms.js` | 由 `tools/profile_calls.py` 和 `tools/waveforms.py` 產生。 |
-| `review.html` | 獨立的早期介面體驗報告。 |
+| `legacy/models/voices.txt`、`legacy/models/detail.txt` | 舊版模型。CMake、命令列、壓力測試和分析工具會讀寫這兩個路徑。 |
+| `legacy/data/catalog.txt`、`legacy/data/catalog.js` | `make render` 產生的音庫索引。分析和驗證工具仍會讀取文字索引。 |
+| `legacy/data/levels.js`、`legacy/data/waveforms.js` | 由 `tools/profile_calls.py` 和 `tools/waveforms.py` 產生。 |
+| `reports/review.html` | 獨立的早期介面體驗報告。 |
 
 ## 分支與發布
 

@@ -44,7 +44,7 @@ def reference(key, root):
         start = int(loc[:-1]) * 110
         ms = next(
             l.split()[1]
-            for l in Path("catalog.txt").read_text().splitlines()
+            for l in Path("legacy/data/catalog.txt").read_text().splitlines()
             if l.split()[5:] == [file, loc[:-1]]
         )
         return read(root / "ref" / file)[start : start + round(float(ms) * 22.05)]

@@ -47,7 +47,8 @@ with tempfile.TemporaryDirectory() as directory:
     for hz in (440, 3500):
         frames = [f'1 {hz} 9000 {round(1000*np.angle(np.exp(2j*np.pi*hz*i*220/44100)))}'
                   for i in range(200)]
-        (out/'voices.txt').write_text('cat01 test 0 200 440\n'+'\n'.join(frames)+'\n')
+        (out / 'legacy/models').mkdir(parents=True, exist_ok=True)
+        (out/'legacy/models/voices.txt').write_text('cat01 test 0 200 440\n'+'\n'.join(frames)+'\n')
         for pitch in (.65, 1, 1.5):
             run('cat01', pitch, '--stretch', 1.3, '--rate', 48000, cwd=out)
             rate, x = wavfile.read(out/'sounds/cat01.wav')

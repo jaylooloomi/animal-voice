@@ -148,11 +148,11 @@ int main(int argc, char **argv) try {
   }
   auto bank = proceduralBank();
 #else
-  ifstream in("voices.txt"), detail("detail.txt");
+  ifstream in("legacy/models/voices.txt"), detail("legacy/models/detail.txt");
   if (!in)
-    throw runtime_error("missing voices.txt");
+    throw runtime_error("missing legacy/models/voices.txt");
   if (p.breath && !detail)
-    throw runtime_error("missing detail.txt");
+    throw runtime_error("missing legacy/models/detail.txt");
   auto bank = load(in, p.breath ? &detail : nullptr);
 #endif
   int total = 0;

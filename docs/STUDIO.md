@@ -48,7 +48,7 @@ python3 tests/test_plugin.py "build/AnimalStudio_artefacts/Release/VST3/Animal S
 build/stress 1800
 ~~~
 
-更換音庫後需執行 README 的重建流程，再執行下列指令。請先備份人工審核紀錄，tools/profile_calls.py 會重寫 reports/review.csv、detail.txt 與 levels.js。edge_review 標為 check 代表首尾 10 ms 有樣本超過 0.1，需聽測確認是否截尾。手動欄位為 pending 的項目尚未審核。額外模型分析以原始錄音和重建音訊的頻譜差估算每個頻帶的包絡。修改音庫後需重新建置外掛，並維持編號及排序以相容既有專案。
+更換音庫後需執行 README 的重建流程，再執行下列指令。請先備份人工審核紀錄，tools/profile_calls.py 會重寫 reports/review.csv、legacy/models/detail.txt 與 legacy/data/levels.js。edge_review 標為 check 代表首尾 10 ms 有樣本超過 0.1，需聽測確認是否截尾。手動欄位為 pending 的項目尚未審核。額外模型分析以原始錄音和重建音訊的頻譜差估算每個頻帶的包絡。修改音庫後需重新建置外掛，並維持編號及排序以相容既有專案。
 
 ~~~sh
 python3 tools/profile_calls.py /path/to/ESC-50/audio

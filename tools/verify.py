@@ -18,7 +18,7 @@ for group in ('cat','bird'):
         assert max(abs(y.astype(float)))==12000 and y[0]==0 and abs(int(y[-1]))<150
         seen.add(hashlib.sha256(y.tobytes()).digest())
         if len(sys.argv)==1: continue
-        row=next(r.split() for r in Path('catalog.txt').read_text().splitlines() if r.startswith(name+' '))
+        row=next(r.split() for r in Path('legacy/data/catalog.txt').read_text().splitlines() if r.startswith(name+' '))
         x=wavfile.read(Path(sys.argv[1])/row[5])[1]
         start=int(row[6])*HOP
         x=x[start:start+len(y)-2*HOP+1024]

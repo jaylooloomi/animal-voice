@@ -16,11 +16,11 @@ def active_level(samples):
 
 def profile(folder):
     records = {}
-    with open('detail.txt', 'w') as detail, open('reports/review.csv', 'w') as review:
+    with open('legacy/models/detail.txt', 'w') as detail, open('reports/review.csv', 'w') as review:
         rows = csv.writer(review, lineterminator='\n')
         rows.writerow(['id','source','start_sample','duration_ms','dominant_hz','active_dbfs',
                        'level_gain','edge_review','background','human_voice','listening'])
-        for line in Path('catalog.txt').read_text().splitlines():
+        for line in Path('legacy/data/catalog.txt').read_text().splitlines():
             key, ms, _, hz, _, filename, start = line.split()
             start = int(start)*HOP
             y = wavfile.read('sounds/'+key+'.wav')[1].astype(float)/32768
@@ -44,7 +44,7 @@ def profile(folder):
             records[key] = round(float(gain), 6)
             rows.writerow([key,filename,start,ms,hz,round(20*np.log10(active_level(y)),3),
                            records[key], 'check' if edges else 'low','pending','pending','pending'])
-    Path('levels.js').write_text('const levels='+json.dumps(records, indent=2)+';\n')
+    Path('legacy/data/levels.js').write_text('const levels='+json.dumps(records, indent=2)+';\n')
 
 
 if __name__ == '__main__':

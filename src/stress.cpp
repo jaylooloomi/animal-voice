@@ -10,7 +10,7 @@ int main(int argc, char **argv) {
 #ifdef PROCEDURAL_ONLY
   auto bank = proceduralBank();
 #else
-  std::ifstream data("voices.txt"), detail("detail.txt");
+  std::ifstream data("legacy/models/voices.txt"), detail("legacy/models/detail.txt");
   auto bank = load(data, &detail);
 #endif
   using Clock = std::chrono::steady_clock;
