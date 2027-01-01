@@ -34,7 +34,7 @@ def loss(d):
     return d[0]+.46*d[1]+.21*d[2]
 
 pool = {k:{} for k in ['feline','avian','java','budgie','cockatiel','purr']}
-for line in Path('catalog.txt').read_text().splitlines():
+for line in Path('legacy/data/catalog.txt').read_text().splitlines():
     name, ms, _, _, _, file, start = line.split()
     if '161303' in file: continue
     i = int(start)*110

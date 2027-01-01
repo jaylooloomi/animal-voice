@@ -4,8 +4,8 @@ voice: src/main.cpp src/engine.h
 
 .PHONY: render
 render: voice
-	./voice all > catalog.txt
-	awk 'BEGIN{print "const calls=["}{printf "[\"%s\",%s,%s],\n",$$1,$$2,$$4}END{print "]"}' catalog.txt > catalog.js
+	./voice all > legacy/data/catalog.txt
+	awk 'BEGIN{print "const calls=["}{printf "[\"%s\",%s,%s],\n",$$1,$$2,$$4}END{print "]"}' legacy/data/catalog.txt > legacy/data/catalog.js
 	python3 tools/waveforms.py
 
 synth: src/main.cpp src/engine.h src/procedural.h src/meow.h src/bark.h src/articulation.h src/vocal.h

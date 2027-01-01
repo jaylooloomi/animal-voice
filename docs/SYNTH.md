@@ -62,7 +62,7 @@ python3 tests/test_synth_web.py
 
 ## 發布前檢查
 
-- 在不含 voices.txt、detail.txt、sounds/ 的目錄執行測試。tests/test_procedural.py 比較完全空白目錄和放入無效模型檔兩種情境，檢查 350 個檔案的格式、音量、頭尾、唯一性和逐位元重現。
+- 在不含 legacy/models/voices.txt、legacy/models/detail.txt、sounds/ 的目錄執行測試。tests/test_procedural.py 比較完全空白目錄和放入無效模型檔兩種情境，檢查 350 個檔案的格式、音量、頭尾、唯一性和逐位元重現。
 - 使用 tests/test_plugin.py 的 --other 加入另一款外掛路徑，驗證預設不會跨音庫套用。Web 測試覆蓋手機和桌面寬度、斷網操作、參數還原、24 位元匯出及全部 350 組預設。
 - 以上屬於功能測試。聲音是否自然、不同裝置聽感及動物的行為反應仍需要獨立評估。
 - 專案程式碼的授權由權利人決定。JUCE、WASI SDK 與工具鏈的授權也須在散布前分別核實。本文件未授予商用權利。

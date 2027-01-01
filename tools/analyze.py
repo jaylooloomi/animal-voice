@@ -53,7 +53,7 @@ def encode(block):
         yield ' '.join(map(str,[len(top)]+pairs))
 
 if __name__=='__main__':
-    with open('voices.txt','w') as out:
+    with open('legacy/models/voices.txt','w') as out:
         for group,tag in [('cat',5),('bird',14)]:
             pool=[]
             for path in sorted(Path(sys.argv[1]).glob(f'*-{tag}.wav')):

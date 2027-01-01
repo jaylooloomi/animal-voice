@@ -24,6 +24,6 @@ def peaks(path, count=52):
 
 
 if __name__ == '__main__':
-    names = [line.split()[0] for line in Path('catalog.txt').read_text().splitlines()]
+    names = [line.split()[0] for line in Path('legacy/data/catalog.txt').read_text().splitlines()]
     shapes = {name: peaks(Path('sounds') / (name + '.wav')) for name in names}
-    Path('waveforms.js').write_text('const waveforms = ' + json.dumps(shapes) + ';\n')
+    Path('legacy/data/waveforms.js').write_text('const waveforms = ' + json.dumps(shapes) + ';\n')

@@ -25,7 +25,7 @@ if(STUDIO)
     list(APPEND formats AU)
   endif()
   if(NOT PROCEDURAL_ONLY)
-    juce_add_binary_data(Models SOURCES voices.txt detail.txt)
+    juce_add_binary_data(Models SOURCES legacy/models/voices.txt legacy/models/detail.txt)
     set_target_properties(Models PROPERTIES POSITION_INDEPENDENT_CODE ON)
   endif()
   juce_add_plugin(AnimalStudio COMPANY_NAME "AnimalVoice"

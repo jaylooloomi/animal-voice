@@ -35,7 +35,8 @@ with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp)
     original=render(root)
     # Invalid sentinel files must have no influence on the asset-free build.
-    for name in ('voices.txt','detail.txt'):
+    (root / 'legacy/models').mkdir(parents=True)
+    for name in ('legacy/models/voices.txt','legacy/models/detail.txt'):
         (root/name).write_text('invalid')
     assert original==render(root)
     print('PASS: 350 unique calls, no recorded bank needed, deterministic output')
