@@ -20,7 +20,7 @@ with sync_playwright() as w:
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.set_default_timeout(12000)
-        p.goto(sys.argv[1] + "?v=stage73")
+        p.goto(sys.argv[1] + "?v=stage74")
         p.wait_for_selector("body[data-view]")
 
         def tab(key):
@@ -39,7 +39,8 @@ with sync_playwright() as w:
                     trouble = p.evaluate(
                         """()=>[document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('header a,#dock button,.activities button,.groups b,.call .label,.tray button')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+3).map(e=>e.id||e.textContent)]"""
                     )
-                    if trouble != [0]:
+                    # A reserved scrollbar gutter reduces the document width on desktop.
+                    if trouble[0] > 0 or trouble[1:]:
                         errors.append((width, lang, key, trouble))
                 p.evaluate("""()=>{
      const save=document.querySelector('.saveCall');

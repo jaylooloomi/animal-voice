@@ -1789,7 +1789,7 @@ html:has(#quiz[open]){overflow:hidden}
   box-shadow:0 4px #dbab72,0 8px 10px #16497b28;border-radius:24px;
   color:var(--ink);font:bold 16px/1.2 system-ui;padding:6px;overflow-wrap:anywhere;
 }
-.activities #quizOpen,#studio #ambience,#studio button[aria-pressed=true],#difficulty button[aria-pressed=true]{
+#studio #ambience,#studio button[aria-pressed=true],#difficulty button[aria-pressed=true]{
   background:linear-gradient(#fffba4,#ffce10);box-shadow:0 4px #db8810,0 8px 10px #16497b33;
 }
 #studio{margin:auto;border-radius:32px;border:3px solid white;padding:20px;width:min(580px,96vw);
@@ -1878,9 +1878,6 @@ main:not(.featured) {padding-bottom:84px}
 /* Two rows of destinations. Keep labels readable across languages. */
 .activities{width:min(100%,840px);grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 9px}
 .activities button{min-height:58px;text-wrap:balance}
-#collectionOpen{color:#98214b;background:linear-gradient(#fffaf4,#ffd7dc)}
-#bandOpen{background:linear-gradient(#f0fff6,#bcf3de)}
-#guideOpen{background:linear-gradient(#fff,#d7e9ff)}
 #dailyOpen{background:linear-gradient(#fffbd7,#ffe394)}
 #difficulty[hidden]{display:none}
 #dailyBest{margin:12px 0;padding:8px;background:#ffffff80;border-radius:14px;font:bold 15px system-ui}

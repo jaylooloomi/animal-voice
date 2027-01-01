@@ -319,7 +319,7 @@ body #reduceMotion[aria-pressed=true]{background:var(--control-sun)}
         <b>動物之聲</b><small>VOICE OF<br />ALL THINGS</small>
       </div>
 <select id="lang" aria-label="Language"><option value="zh-Hant">繁中</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
-<a class="home" href="./?v=stage73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
+<a class="home" href="./?v=stage74"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>返回音效板</a><a class="github" href="https://github.com/jaylooloomi/voice-of-all-things" aria-label="GitHub 專案" title="GitHub 專案" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
 <h1>動物合成器</h1>
 <div id="animals" role="group" aria-label="選擇動物"></div>
 <nav><button id="play" disabled>▶︎ 試聽</button><button id="stop">■ 停止</button>
@@ -344,7 +344,7 @@ body #reduceMotion[aria-pressed=true]{background:var(--control-sun)}
 <button id="share"></button>
 </div>
 <section id="designer">
- <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=stage73#collection"></a></div>
+ <div class="line"><h2 id="designerTitle"></h2><a id="myTones" href="./?v=stage74#collection"></a></div>
  <div id="designControls">
   <input type="text" maxlength="40" id="toneName">
   <button id="pinTone" disabled></button>
@@ -500,7 +500,7 @@ function localizeDesigner(){
  $('pinTone').textContent='♥ '+designText('pinTone')
  $('makeBatch').textContent=designText('makeBatch')
  $('myTones').textContent=tr('home')+' ↗'
- $('myTones').href='./?v=stage73&lang='+locale+'#collection'
+ $('myTones').href='./?v=stage74&lang='+locale+'#collection'
  $('toneName').placeholder=designText('toneName')
  $('toneName').setAttribute('aria-label',designText('toneName'))
  $('rights').textContent=designText('rights')
@@ -654,7 +654,7 @@ function stop(){
 }
 function updateHomeLink(){
  const id=params[0]
- document.querySelector('.home').href='./?v=stage73&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
+ document.querySelector('.home').href='./?v=stage74&lang='+locale+'&animal='+groups[Math.floor(id/50)]+'&preset='+(id%50+1)
 }
 function refresh(){
  if(engine && !openingSynth){
@@ -1053,22 +1053,23 @@ body #hub-mine .preferences .languageRow{--glyph:url("data:image/svg+xml,%3Csvg 
 
 /* Unified modal exits. */
 body dialog :is(button[id$="Close"],.top63>button),body #choice71>div:first-child>button{
-  box-sizing:border-box!important;display:grid!important;place-items:center!important;
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;gap:0!important;letter-spacing:0!important;
   width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;
   flex:0 0 46px!important;padding:0!important;margin:0!important;
-  background:var(--control-face)!important;color:var(--control-ink)!important;
-  border:var(--control-edge)!important;border-radius:50%!important;
-  box-shadow:var(--control-shadow)!important;font-size:0!important;line-height:0!important;
+  background:linear-gradient(#fffda3,#ffdc19 68%,#ffc600)!important;color:#102342!important;
+  border:2px solid #fff!important;border-radius:50%!important;
+  box-shadow:0 3px 0 #eaa540!important;font-size:0!important;line-height:0!important;
   cursor:pointer;touch-action:manipulation
 }
 body dialog :is(button[id$="Close"],.top63>button)::before,body #choice71>div:first-child>button::before{
-  content:"";display:block;width:23px;height:23px;grid-area:1/1;
-  background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M5 19 19 5' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat
+  content:"";display:block;width:22px;height:22px;flex:none;
+  background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M5 19 19 5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat
 }
 body dialog :is(button[id$="Close"],.top63>button):is(:hover,:active),
 body #choice71>div:first-child>button:is(:hover,:active){background:var(--control-sun)!important}
 body dialog :is(button[id$="Close"],.top63>button):focus-visible,
-body #choice71>div:first-child>button:focus-visible{outline:3px solid #2681bd;outline-offset:-3px}
+body #choice71>div:first-child>button:focus-visible{outline:2px solid #143263;outline-offset:-4px}
 </style><script>// Shared by the board and the standalone synthesizer. No audio connections.
 ;(() => {
   const root = document.documentElement;

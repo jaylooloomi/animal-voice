@@ -345,7 +345,7 @@ let allVariants = false;
 const lastPlayed = new Map();
 function synthLink(animal, slot) {
   return (
-    "synth.html?v=stage73&lang=" +
+    "synth.html?v=stage74&lang=" +
     locale +
     "&animal=" +
     animal +
@@ -515,6 +515,9 @@ let locale = "zh-Hant",
   lastMessage = ["", ""];
 const copy = {
   "favorite": ["收藏", "Save", "お気に入り", "즐겨찾기", "收藏", "Guardar", "Favori", "Merken", "Salvar", "Simpan", "Lưu", "บันทึก"],
+  "meetVoices": ["認識 24 種動物","Meet 24 animals","24 種の動物を知ろう","동물 24종 만나기","认识 24 种动物","Conoce 24 animales","Découvre 24 animaux","24 Tiere entdecken","Conheça 24 animais","Kenali 24 hewan","Khám phá 24 loài","รู้จักสัตว์ 24 ชนิด"],
+  "listenGuess": ["聽聲音猜動物","Listen and guess","鳴き声で当てよう","소리로 맞혀요","听声音猜动物","Escucha y adivina","Écoute et devine","Lauschen und raten","Ouça e adivinhe","Dengar dan tebak","Nghe và đoán","ฟังแล้วทาย"],
+  "savedRecent": ["收藏與最近播放","Favorites and history","お気に入りと履歴","즐겨찾기와 재생 기록","收藏与最近播放","Favoritos e historial","Favoris et historique","Favoriten und Verlauf","Favoritos e histórico","Favorit dan riwayat","Yêu thích và lịch sử","รายการโปรดและประวัติ"],
   "list": ["我的收藏", "Favorites", "お気に入り", "즐겨찾기", "我的收藏", "Favoritos", "Favoris", "Favoriten", "Favoritos", "Favorit", "Đã lưu", "รายการโปรด"],
   "sequence": ["依序播放收藏", "Play favorites", "順番に再生", "순서대로 재생", "依序播放收藏", "Oír favoritos", "Lire les favoris", "Favoriten abspielen", "Ouvir favoritos", "Putar favorit", "Phát mục đã lưu", "เล่นรายการโปรด"],
   "banner": ["日系可愛設計玩具音效板", "Animal Soundboard", "どうぶつサウンドボード", "동물 사운드보드", "动物音效板", "Voces animales", "Voix animales", "Tierstimmen", "Vozes animais", "Suara hewan", "Tiếng động vật", "เสียงสัตว์"],
@@ -1267,7 +1270,32 @@ function setupViews(){
   labelMore();
   more.onclick=()=>$("#wildOpen").click();
   $(".groups").append(more);
-  mine.querySelector("h2").after($(".shelf"), $(".order"));
+  const captions={guide:"meetVoices",daily:"listenGuess",collection:"savedRecent"};
+  for(const key of Object.keys(captions)){
+    const entry=$("#"+key+"Open");
+    entry.parentElement.querySelector("h2").after(entry);
+    entry.classList.add("featuredTool");
+  }
+  $(".preferences").before($(".shelf"), $(".order"));
+  const saved=document.createElement("button");
+  saved.id="savedCard";
+  saved.onclick=()=>{
+    if(!favorites.size) return $('[data-hub="library"]').click();
+    $("#favorites").focus();
+    $("#favorites").click();
+  };
+  $("#journalOpen").after(saved);
+  function savedLabel(){
+    saved.innerHTML=animalArt(1,2);
+    saved.append(document.createTextNode(tr("list")+" · "+favorites.size));
+    if(!favorites.size){
+      const hint=document.createElement("small");
+      hint.textContent=$("#favorites").options[0].textContent.split(" · ").pop();
+      saved.append(hint);
+    }
+  }
+  savedLabel();
+  new MutationObserver(savedLabel).observe($("#favorites"),{childList:true});
 
   create.querySelector("h2").after($("#designCall"));
   // Keep localized button labels intact, with decorative portraits of their own.
@@ -1283,12 +1311,18 @@ function setupViews(){
       badge.className="hubArt";
       badge.ariaHidden="true";
       badge.innerHTML=typeof index==="string"?wildPortrait(index):animalArt(index,key.length%10);
-      button.replaceChildren(badge,document.createTextNode(label));
+      button.replaceChildren(badge,document.createTextNode(label.replace(/^[♫♬]\s*/u,"")));
+      if(captions[key]){
+        const hint=document.createElement("small");
+        hint.textContent=tr(captions[key]);
+        button.append(hint);
+      }
     };
     decorate();
     new MutationObserver(decorate).observe(button,{childList:true});
   }
   const shortcut=$("#designCall");
+  shortcut.classList.add("featuredTool");
   function designPortrait(){
     if(shortcut.querySelector("i"))return;
     const n=petIndex.get(selectedId);
@@ -1296,7 +1330,9 @@ function setupViews(){
     badge.className="hubArt";
     badge.ariaHidden="true";
     badge.innerHTML=animalArt(Math.floor(n/50),Math.floor(n/5)%10);
-    shortcut.prepend(badge);
+    const hint=document.createElement("small");
+    hint.textContent=shortcut.textContent;
+    shortcut.replaceChildren(badge,document.createTextNode(shortcut.dataset.action),hint);
   }
   designPortrait();
   new MutationObserver(designPortrait).observe(shortcut,{childList:true});
